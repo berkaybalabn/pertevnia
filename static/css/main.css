@@ -1,0 +1,46 @@
+:root {
+  --bg: #FAF9F6;
+  --text: #1E2024;
+  --primary: #1B2A4A;
+  --accent: #C68B2C;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151C;
+    --text: #EAE6DF;
+    --primary: #EAE6DF;
+    --accent: #E0A948;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.topbar {
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.brand, h1 {
+  font-family: Newsreader, Lora, Georgia, serif;
+  color: var(--primary);
+}
+
+.brand {
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}

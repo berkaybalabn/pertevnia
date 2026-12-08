@@ -1,0 +1,25 @@
+# Pertevnia
+
+Ana spesifikasyon: @docs/pertevnia_mimari_spesifikasyonu_v1.md
+
+Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçerlidir.
+
+## Kararlar
+- E-posta + şifre ile herkese açık kayıt, benzersiz kullanıcı adı, zorunlu e-posta doğrulama, parola sıfırlama (Gmail SMTP; yoksa konsol).
+- Güvenlik: 5 hatalı girişte 15 dk kilit; kayıt ve sıfırlamaya da sınır (sayaçlar veritabanında); kullanıcı başına günde 30 AI isteği; Supabase tablolarında RLS açık.
+- Puan: ünite 100, checkpoint 200, zamanı gelen kelime tekrarında doğru 2, okuma 20, speaking 10 (günde en fazla 5). Aynı ünite ikinci kez puan vermez. Cevaplar sunucuda kontrol edilir.
+- Liderlik tablosu (haftalık ve tüm zamanlar); yalnızca kullanıcı adı ve puan görünür.
+- İlk içerik: EN ve DE için A1, A2, B1'de birer ünite. Özgün yazılır, Cambridge'den kopyalanmaz.
+- Okumada bilinmeyen kelime Gemini'den alınıp kaydedilir (`VocabularyItem.unit` boş olabilir).
+- Speaking görevi yeterli uzunlukta cevapla (sesli veya yazılı) tamamlanır. Kayıt ekranında Gemini ücretsiz katmanının veri kullanımı belirtilir.
+- Seviye testi B2/C1 çıkarsa "üniteler yakında" gösterilir.
+- Hesaplar `accounts` uygulamasında (`accounts.User`), geri kalanı `core` içinde.
+
+## Çalışma şekli
+- Aşamalar: 1) iskelet 2) modeller + hesap sistemi 3) müfredat verisi 4) iş mantığı + AI 5) arayüz 6) Supabase + Vercel.
+- Her aşama sonunda kullanıcı test eder; **onaydan sonra** commit ve push edilir.
+- Yerelde SQLite, canlıda Supabase.
+
+## Komutlar
+- Sunucu: `.venv/bin/python manage.py runserver`
+- Test: `.venv/bin/python manage.py test`
