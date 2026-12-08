@@ -30,3 +30,4 @@ Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçer
 ## Komutlar
 - Sunucu: `.venv/bin/python manage.py runserver`
 - Test: `.venv/bin/python manage.py test`
+- Müfredatı yükle (tekrarı güvenli): `.venv/bin/python manage.py seed_curriculum`; içerik ve biçim kuralları `core/curriculum/` içinde.
