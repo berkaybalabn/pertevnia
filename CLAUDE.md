@@ -5,7 +5,7 @@ Ana spesifikasyon: @docs/pertevnia_mimari_spesifikasyonu_v1.md
 Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçerlidir.
 
 ## Kararlar
-- E-posta + şifre ile herkese açık kayıt, benzersiz kullanıcı adı, zorunlu e-posta doğrulama, parola sıfırlama (Gmail SMTP; yoksa konsol).
+- E-posta + şifre ile herkese açık kayıt, benzersiz kullanıcı adı, e-posta doğrulama şimdilik kapalı (`EMAIL_VERIFICATION=True` ile açılır), parola sıfırlama (Gmail SMTP; yoksa konsol ve giriş ekranında bağlantı gizli).
 - Güvenlik: 5 hatalı girişte 15 dk kilit; kayıt ve sıfırlamaya da sınır (sayaçlar veritabanında); kullanıcı başına günde 30 AI isteği; Supabase tablolarında RLS açık.
 - Puan: ünite 100, checkpoint 200, zamanı gelen kelime tekrarında doğru 2, okuma 20, speaking 10 (günde en fazla 5). Aynı ünite ikinci kez puan vermez. Cevaplar sunucuda kontrol edilir.
 - Liderlik tablosu (haftalık ve tüm zamanlar); yalnızca kullanıcı adı ve puan görünür.
@@ -27,7 +27,8 @@ Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçer
 ## Çalışma şekli
 - Aşamalar: 1) iskelet 2) modeller + hesap sistemi 3) müfredat verisi 4) iş mantığı + AI 5) arayüz 6) Supabase + Vercel.
 - Her aşama sonunda kullanıcı test eder; **onaydan sonra** commit ve push edilir.
-- Yerelde SQLite, canlıda Supabase.
+- Yerelde SQLite, canlıda Supabase (proje `pertevnia`, Frankfurt). Canlı komutlar `ENV_FILE=.env.prod` ile; adımlar `README.md` içinde.
+- Vercel Django'yu kendisi tanır (spesifikasyon §4.3'teki `builds` yapılandırması kullanılmaz); `vercel.json` yalnızca bölgeyi seçer. RLS her `migrate` sonrası otomatik açılır (`core/rls.py`).
 
 ## Komutlar
 - Sunucu: `.venv/bin/python manage.py runserver`

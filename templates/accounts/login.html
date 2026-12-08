@@ -8,6 +8,6 @@
   <button class="button button-wide">Giriş yap</button>
 </form>
 {% if form.show_resend %}<p class="alt"><a href="{% url 'resend_verification' %}">Doğrulama e-postasını yeniden gönder</a></p>{% endif %}
-<p class="alt"><a href="{% url 'password_reset' %}">Parolamı unuttum</a></p>
+{% if can_reset_password %}<p class="alt"><a href="{% url 'password_reset' %}">Parolamı unuttum</a></p>{% endif %}
 <p class="alt">Hesabın yok mu? <a href="{% url 'signup' %}">Hesap aç</a></p>
 {% endblock %}

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.backends import ModelBackend
 from django.core.exceptions import PermissionDenied
 
@@ -40,7 +41,7 @@ class EmailOrUsernameBackend(ModelBackend):
             return None
 
         ratelimit.reset("login", account, ip)
-        if not user.email_verified:
+        if settings.EMAIL_VERIFICATION and not user.email_verified:
             if request is not None:
                 request.unverified_email = True
             return None

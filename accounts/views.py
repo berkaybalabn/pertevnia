@@ -1,4 +1,6 @@
+from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth import login
 from django.contrib.auth import views as auth_views
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
@@ -24,15 +26,18 @@ def signup(request):
             form.add_error(None, TOO_MANY)
         else:
             purge_stale_signups()
-            if form.is_valid() and _register(form):
-                return redirect("signup_done")
+            if form.is_valid() and _register(request, form):
+                return redirect("signup_done" if settings.EMAIL_VERIFICATION else "dashboard")
     return render(request, "accounts/signup.html", {"form": form})
 
 
-def _register(form):
+def _register(request, form):
     data = form.cleaned_data
     # Kayıtlı bir adres için ekranda fark gösterilmez; yalnızca adres sahibine e-posta gider.
     if User.objects.filter(email__iexact=data["email"]).exists():
+        if not settings.EMAIL_VERIFICATION:  # e-posta gönderilemiyorsa kullanıcıya ekranda söylenir
+            form.add_error("email", "Bu e-postayla bir hesap zaten var.")
+            return False
         emails.send_already_registered(data["email"])
         return True
     try:
@@ -41,7 +46,10 @@ def _register(form):
     except IntegrityError:
         form.add_error(None, "Kayıt tamamlanamadı, lütfen tekrar dene.")
         return False
-    emails.send_verification(user)
+    if settings.EMAIL_VERIFICATION:
+        emails.send_verification(user)
+    else:
+        login(request, user, backend=settings.AUTHENTICATION_BACKENDS[0])
     return True
 
 
@@ -87,6 +95,9 @@ class LoginView(auth_views.LoginView):
     template_name = "accounts/login.html"
     authentication_form = LoginForm
     redirect_authenticated_user = True
+    # Gönderici hesap yoksa sıfırlama e-postası ulaşmaz; bağlantı gösterilmez.
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(can_reset_password=bool(settings.EMAIL_HOST_USER), **kwargs)
 
 
 class PasswordResetView(auth_views.PasswordResetView):

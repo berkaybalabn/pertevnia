@@ -6,6 +6,9 @@ import dj_database_url
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Canlı veritabanında komut çalıştırmak için: ENV_FILE=.env.prod. Orada olmayanlar .env'den gelir.
+if os.environ.get("ENV_FILE"):
+    load_dotenv(BASE_DIR / os.environ["ENV_FILE"])
 load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.environ["SECRET_KEY"]
@@ -114,6 +117,9 @@ STORAGES = {
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Şimdilik kapalı. Gmail bağlanınca EMAIL_VERIFICATION=True ile açılır.
+EMAIL_VERIFICATION = os.environ.get("EMAIL_VERIFICATION", "False").lower() == "true"
 
 # E-posta: Gmail bilgisi yoksa mesajlar terminale yazılır.
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")

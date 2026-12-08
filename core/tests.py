@@ -1,4 +1,5 @@
 from io import StringIO
+from unittest import mock
 
 from django.core.management import call_command
 from django.db import IntegrityError
@@ -7,6 +8,7 @@ from django.urls import reverse
 
 from accounts.models import User
 
+from . import rls
 from .models import PointEvent, Question, ReadingPassage, Unit, VocabularyItem
 
 
@@ -108,3 +110,18 @@ class SeedCurriculumTests(TestCase):
                 pool = Question.objects.filter(unit=None, language=language, level=level)
                 self.assertGreaterEqual(pool.exclude(skill_type="speaking_prompt").count(), minimum, (language, level))
                 self.assertTrue(pool.filter(skill_type="speaking_prompt").exists())
+
+
+class RowLevelSecurityTests(TestCase):
+    def test_enables_rls_on_every_open_postgres_table(self):
+        connection = mock.MagicMock(vendor="postgresql")
+        connection.ops.quote_name = lambda name: f'"{name}"'
+        cursor = connection.cursor.return_value.__enter__.return_value
+        cursor.fetchall.return_value = [("core_unit",), ("accounts_user",)]
+        with mock.patch.object(rls, "connections", {"default": connection}):
+            rls.enable_rls()
+        statements = [call.args[0] for call in cursor.execute.call_args_list[1:]]
+        self.assertEqual(statements, [
+            'ALTER TABLE public."core_unit" ENABLE ROW LEVEL SECURITY',
+            'ALTER TABLE public."accounts_user" ENABLE ROW LEVEL SECURITY',
+        ])

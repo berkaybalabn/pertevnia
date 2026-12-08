@@ -32,7 +32,7 @@ class UserUniquenessTests(TestCase):
             User.objects.create_user("baska", "AYSE@example.com", PASSWORD)
 
 
-@override_settings(SITE_URL="http://testsite.local")
+@override_settings(SITE_URL="http://testsite.local", EMAIL_VERIFICATION=True)
 class SignupTests(TestCase):
     def signup(self, username="deniz", email="deniz@example.com", password=PASSWORD):
         return self.client.post(
@@ -77,6 +77,29 @@ class SignupTests(TestCase):
         User.objects.update(date_joined=timezone.now() - timedelta(days=4))
         self.signup(email="yeni@example.com")
         self.assertEqual(User.objects.get().email, "yeni@example.com")
+
+
+@override_settings(EMAIL_VERIFICATION=False)
+class SignupWithoutVerificationTests(TestCase):
+    def signup(self, username="deniz", email="deniz@example.com"):
+        return self.client.post(
+            reverse("signup"), {"username": username, "email": email, "password": PASSWORD}
+        )
+
+    def test_signup_logs_in_without_mail(self):
+        self.assertRedirects(self.signup(), reverse("dashboard"))
+        self.assertIn("_auth_user_id", self.client.session)
+        self.assertEqual(mail.outbox, [])
+        self.client.logout()
+        login = self.client.post(reverse("login"), {"username": "deniz", "password": PASSWORD})
+        self.assertRedirects(login, reverse("dashboard"))
+
+    def test_existing_email_is_refused_on_screen(self):
+        self.signup()
+        self.client.logout()
+        self.assertContains(self.signup(username="baska"), "hesap zaten var")
+        self.assertEqual(User.objects.count(), 1)
+        self.assertNotIn("_auth_user_id", self.client.session)
 
 
 class LoginLockTests(TestCase):
