@@ -22,6 +22,8 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    # Geliştirme sunucusunda da statik dosyaları WhiteNoise verir; tarayıcı eski dosyayı tutmaz.
+    "whitenoise.runserver_nostatic",
     "django.contrib.staticfiles",
     "accounts",
     "core",
@@ -51,6 +53,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "core.context.navigation",
             ],
         },
     },

@@ -10,22 +10,43 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
   <script type="module" src="{% static 'js/ui.js' %}"></script>
+  {% block scripts %}{% endblock %}
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="{% url 'dashboard' %}"><span class="brand-sun" aria-hidden="true"></span>Pertevnia</a>
-    <nav class="topbar-actions" aria-label="Hesap">
+    {% if user.is_authenticated %}
+      <div class="lang-switch" role="group" aria-label="Çalışma dili">
+        <a href="{% url 'set_language' 'en' %}?next={{ request.path|urlencode }}"{% if study_language == "en" %} aria-current="true"{% endif %}>EN</a>
+        <a href="{% url 'set_language' 'de' %}?next={{ request.path|urlencode }}"{% if study_language == "de" %} aria-current="true"{% endif %}>DE</a>
+      </div>
+    {% endif %}
+    <div class="topbar-actions">
+      {% if user.is_authenticated %}
+        <span class="level-badge">{{ study_language|upper }} {{ study_level }}</span>
+        <a class="button button-quiet" href="{% url 'placement' %}">Seviye sınavı</a>
+      {% endif %}
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Açık veya koyu temaya geç"></button>
       {% if user.is_authenticated %}
-        <span class="who">{{ user.username }}</span>
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
-          <button class="button button-quiet">Çıkış yap</button>
+          <button class="button button-quiet">Çıkış</button>
         </form>
       {% else %}
         <a class="button button-quiet" href="{% url 'login' %}">Giriş yap</a>
       {% endif %}
-    </nav>
+    </div>
+    {% if user.is_authenticated %}
+      <nav class="mainnav" aria-label="Bölümler">
+        {% with here=request.resolver_match.url_name %}
+          <a href="{% url 'dashboard' %}"{% if here == "dashboard" %} aria-current="page"{% endif %}>Panel</a>
+          <a href="{% url 'units' %}"{% if here == "units" or here == "unit" %} aria-current="page"{% endif %}>Üniteler</a>
+          <a href="{% url 'vocabulary' %}"{% if here == "vocabulary" %} aria-current="page"{% endif %}>Kelimeler</a>
+          <a href="{% url 'speaking' %}"{% if here == "speaking" %} aria-current="page"{% endif %}>Speaking</a>
+          <a href="{% url 'leaderboard' %}"{% if here == "leaderboard" %} aria-current="page"{% endif %}>Liderlik</a>
+        {% endwith %}
+      </nav>
+    {% endif %}
   </header>
   <main class="page">
     {% if messages %}

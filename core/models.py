@@ -179,6 +179,8 @@ class UserUnitProgress(models.Model):
     )
     unit = models.ForeignKey(Unit, on_delete=models.CASCADE, related_name="progress")
     story_read = models.BooleanField(default=False)
+    words_done = models.BooleanField(default=False)
+    grammar_done = models.BooleanField(default=False)
     exam_score = models.PositiveSmallIntegerField(default=0, validators=[MaxValueValidator(100)])
     speaking_completed = models.BooleanField(default=False)
     is_completed = models.BooleanField(default=False)

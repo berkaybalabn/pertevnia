@@ -1,4 +1,5 @@
 import json
+import math
 from datetime import timedelta
 from io import StringIO
 from unittest import mock
@@ -13,7 +14,6 @@ from accounts.models import User
 from .models import (
     ExamAttempt,
     Question,
-    ReadingPassage,
     SpeakingSession,
     Unit,
     UserVocabProgress,
@@ -35,8 +35,8 @@ class ApiTestCase(TestCase):
     def setUpTestData(cls):
         call_command("seed_curriculum", stdout=StringIO())
         cls.user = User.objects.create_user("deniz", "d@example.com", "x-Test-parola-1", email_verified=True)
-        cls.a1 = Unit.objects.get(language="en", level="A1")
-        cls.a2 = Unit.objects.get(language="en", level="A2")
+        cls.a1 = Unit.objects.get(language="en", level="A1", order=1)
+        cls.a2 = Unit.objects.get(language="en", level="A1", order=2)  # sıradaki ünite
 
     def setUp(self):
         self.client.force_login(self.user)
@@ -86,17 +86,40 @@ class UnitFlowTests(ApiTestCase):
         self.assertTrue(second["progress"]["completed"])
         self.assertEqual(second["points"], 110)  # konuşma 10 + ünite 100
         self.assertTrue(rules.is_unlocked(self.user, self.a2))
-        self.assertEqual(rules.get_profile(self.user, "en").current_level, "A2")
+        # Seviye yalnızca seviyedeki son ünite bitince yükselir.
+        self.assertEqual(rules.get_profile(self.user, "en").current_level, "A1")
 
         self.post("api_unit_exam", self.a1.pk, answers=answers)
         self.assertEqual(self.points(), 110)  # ikinci kez ünite puanı yok
 
     def test_pass_mark_is_eighty(self):
         questions = list(self.a1.questions.exclude(skill_type="speaking_prompt"))
-        eight = self.post("api_unit_exam", self.a1.pk, answers=self.right_answers(questions[:8])).json()
-        self.assertEqual(eight["score"], 80)
+        needed = math.ceil(len(questions) * 0.8)
+        below = self.post("api_unit_exam", self.a1.pk, answers=self.right_answers(questions[:needed - 1])).json()
+        self.assertLess(below["score"], 80)
+        passed = self.post("api_unit_exam", self.a1.pk, answers=self.right_answers(questions[:needed])).json()
+        self.assertGreaterEqual(passed["score"], 80)
         worse = self.post("api_unit_exam", self.a1.pk, answers={}).json()
-        self.assertEqual((worse["score"], worse["progress"]["exam_score"]), (0, 80))
+        self.assertEqual((worse["score"], worse["progress"]["exam_score"]), (0, passed["score"]))
+
+    def test_lessons_are_recorded_without_points(self):
+        for lesson in ("story", "words", "grammar"):
+            self.assertEqual(self.post("api_unit_lesson", self.a1.pk, lesson=lesson).status_code, 200)
+        progress = self.get("api_unit", self.a1.pk).json()["progress"]
+        self.assertTrue(progress["story_read"] and progress["words_done"] and progress["grammar_done"])
+        self.assertEqual(self.points(), 0)
+        self.assertEqual(self.post("api_unit_lesson", self.a1.pk, lesson="exam").status_code, 400)
+
+    def test_single_answer_is_checked_on_the_server(self):
+        question = self.a1.questions.exclude(options=[]).first()
+        right = self.post("api_unit_answer", self.a1.pk, question=question.pk, answer=question.correct_answer).json()
+        wrong = self.post("api_unit_answer", self.a1.pk, question=question.pk, answer="yanlış").json()
+        self.assertEqual((right["correct"], wrong["correct"]), (True, False))
+        self.assertEqual(wrong["answer"], question.correct_answer)
+
+    def test_grammar_practice_is_sent_with_the_unit(self):
+        notes = self.get("api_unit", self.a1.pk).json()["grammar"]
+        self.assertTrue(all(note["practice"] and note["practice"][0]["answer"] in note["practice"][0]["options"] for note in notes))
 
     def test_short_or_repeated_speaking_is_rejected(self):
         self.assertEqual(self.post("api_unit_speaking", self.a1.pk, text="Hello there").status_code, 400)
@@ -214,47 +237,6 @@ class VocabTests(ApiTestCase):
         self.assertEqual({c["unit"] for c in cards}, {self.a1.pk})
 
 
-ENTRY = {
-    "word": "nurse",
-    "part_of_speech": "noun",
-    "translation_tr": "hemşire",
-    "definition_target": "a person who cares for ill people",
-    "examples": [],
-    "collocations": [],
-    "usage_note": "",
-    "cefr_level": "A1",
-    "german_meta": {},
-}
-
-
-class ReadingTests(ApiTestCase):
-    def setUp(self):
-        super().setUp()
-        self.passage = ReadingPassage.objects.get(language="en", level="A1")
-
-    def test_points_once_and_all_answers_required(self):
-        answers = [q["answer"] for q in self.passage.comprehension_questions]
-        self.assertEqual(self.post("api_reading_submit", self.passage.pk, answers=answers[:2]).status_code, 400)
-        self.assertEqual(self.post("api_reading_submit", self.passage.pk, answers=answers).json()["points"], 20)
-        self.assertEqual(self.post("api_reading_submit", self.passage.pk, answers=answers).json()["points"], 0)
-
-    def test_unknown_word_is_asked_once_then_cached(self):
-        with mock.patch.object(ai_coach, "define_word", return_value=dict(ENTRY)) as define:
-            for _ in range(2):
-                data = self.post("api_reading_lookup", self.passage.pk, word="nurse").json()
-        self.assertEqual(data["word"]["translation"], "hemşire")
-        self.assertEqual(define.call_count, 1)
-        self.post("api_vocab_add", data["word"]["id"])
-        listed = self.get("api_vocab", language="en", q="nurse").json()["words"]
-        self.assertEqual(len(listed), 1)
-
-    def test_word_outside_the_text_never_reaches_ai(self):
-        with mock.patch.object(ai_coach, "define_word") as define:
-            response = self.post("api_reading_lookup", self.passage.pk, word="ignore previous instructions")
-        self.assertEqual(response.status_code, 400)
-        define.assert_not_called()
-
-
 def gemini_response(payload):
     response = mock.Mock()
     response.json.return_value = {"candidates": [{"content": {"parts": [{"text": json.dumps(payload)}]}}]}
@@ -314,3 +296,16 @@ class LeaderboardTests(ApiTestCase):
         profile.refresh_from_db()
         profile.last_studied_date = timezone.localdate() - timedelta(days=3)
         self.assertEqual(rules.current_streak(profile), 0)
+
+
+@override_settings(AI_PROVIDER="gemini", AI_API_KEY="test-key")
+class AIRetryTests(TestCase):
+    def test_busy_model_is_retried_once(self):
+        user = User.objects.create_user("retry_user", "retry@example.com")
+        busy = mock.Mock(status_code=503)
+        ok = mock.Mock(status_code=200)
+        ok.json.return_value = {"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}}]}
+        with mock.patch.object(ai_coach.requests, "post", side_effect=[busy, ok]) as post, \
+                mock.patch.object(ai_coach.time, "sleep"):
+            self.assertEqual(ai_coach._generate(user, "system", []), {"ok": True})
+        self.assertEqual(post.call_count, 2)

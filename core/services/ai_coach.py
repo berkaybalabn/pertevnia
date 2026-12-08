@@ -4,6 +4,7 @@ Model çıktısı güvenilmez veri sayılır: alanlar tek tek seçilir, tür ve 
 """
 import json
 import logging
+import time
 
 import requests
 from django.conf import settings
@@ -54,16 +55,21 @@ def _generate(user, system, contents):
         raise AIError("AI servisi henüz yapılandırılmamış.")
     _consume_quota(user)
     try:
-        response = requests.post(
-            ENDPOINT.format(model=settings.AI_MODEL),
-            headers={"x-goog-api-key": settings.AI_API_KEY},
-            json={
-                "systemInstruction": {"parts": [{"text": system}]},
-                "contents": contents,
-                "generationConfig": {"responseMimeType": "application/json"},
-            },
-            timeout=25,
-        )
+        for attempt in range(2):
+            response = requests.post(
+                ENDPOINT.format(model=settings.AI_MODEL),
+                headers={"x-goog-api-key": settings.AI_API_KEY},
+                json={
+                    "systemInstruction": {"parts": [{"text": system}]},
+                    "contents": contents,
+                    "generationConfig": {"responseMimeType": "application/json"},
+                },
+                timeout=25,
+            )
+            # 503 Google tarafındaki anlık yoğunluktur; bir kez daha denenir.
+            if response.status_code != 503 or attempt:
+                break
+            time.sleep(2)
         response.raise_for_status()
         parts = response.json()["candidates"][0]["content"]["parts"]
         data = json.loads("".join(part.get("text", "") for part in parts))

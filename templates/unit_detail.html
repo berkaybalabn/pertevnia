@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ unit.title }} | Pertevnia{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/unit_engine.js' %}"></script>{% endblock %}
+{% block content %}
+<h1>{{ unit.title }}</h1>
+<div id="app" data-language="{{ study_language }}" data-unit="{{ unit.pk }}" aria-live="polite"><p class="loading">Yükleniyor</p></div>
+<noscript><p>Bu sayfa için JavaScript açık olmalı.</p></noscript>
+{% endblock %}

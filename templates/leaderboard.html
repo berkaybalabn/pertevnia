@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Liderlik | Pertevnia{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/leaderboard.js' %}"></script>{% endblock %}
+{% block content %}
+<h1>Liderlik tablosu</h1>
+<div id="app" data-language="{{ study_language }}" aria-live="polite"><p class="loading">Yükleniyor</p></div>
+<noscript><p>Bu sayfa için JavaScript açık olmalı.</p></noscript>
+{% endblock %}

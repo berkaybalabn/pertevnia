@@ -14,11 +14,34 @@ class DashboardTests(TestCase):
     def test_visitor_sees_signup(self):
         self.assertContains(self.client.get(reverse("dashboard")), reverse("signup"))
 
-    def test_member_sees_points(self):
-        user = User.objects.create_user("deniz", "d@example.com", "x-Test-parola-1")
-        PointEvent.objects.create(user=user, points=137, reason="unit", reference="1")
-        self.client.force_login(user)
-        self.assertContains(self.client.get(reverse("dashboard")), "137")
+    def test_member_gets_the_app_shell(self):
+        self.client.force_login(User.objects.create_user("deniz", "d@example.com", "x-Test-parola-1"))
+        self.assertContains(self.client.get(reverse("dashboard")), "js/dashboard.js")
+
+
+class PageTests(TestCase):
+    PAGES = ["units", "placement", "vocabulary", "speaking", "leaderboard"]
+
+    def setUp(self):
+        self.user = User.objects.create_user("deniz", "d@example.com", "x-Test-parola-1")
+
+    def test_pages_need_login(self):
+        for name in self.PAGES:
+            response = self.client.get(reverse(name))
+            self.assertRedirects(response, f"{reverse('login')}?next={reverse(name)}")
+
+    def test_pages_render_with_language_and_csrf(self):
+        self.client.force_login(self.user)
+        for name in self.PAGES:
+            response = self.client.get(reverse(name))
+            self.assertContains(response, 'data-language="en"', msg_prefix=name)
+            self.assertIn("csrftoken", response.cookies)
+
+    def test_language_switch_is_remembered_and_stays_on_site(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("set_language", args=["de"]), {"next": "https://kotu.example/"})
+        self.assertRedirects(response, "/", fetch_redirect_response=False)
+        self.assertContains(self.client.get(reverse("vocabulary")), 'data-language="de"')
 
 
 class PointEventTests(TestCase):
@@ -43,13 +66,28 @@ class SeedCurriculumTests(TestCase):
         self.assertEqual(self.counts(), before)
 
     def test_every_unit_is_complete(self):
-        self.assertEqual(Unit.objects.count(), 6)
+        self.assertEqual(Unit.objects.count(), 48)
+        for language in ("en", "de"):
+            for level in ("A1", "A2", "B1"):
+                units = Unit.objects.filter(language=language, level=level)
+                self.assertEqual(units.count(), 8, (language, level))
+                self.assertEqual(list(units.filter(is_checkpoint=True).values_list("order", flat=True)), [8])
         for unit in Unit.objects.all():
             skills = list(unit.questions.values_list("skill_type", flat=True))
-            self.assertEqual(len(skills), 11, unit)
+            self.assertEqual(len(skills), 15, unit)
+            self.assertGreaterEqual(unit.vocabularies.count(), 20, unit)
             self.assertEqual(skills.count("speaking_prompt"), 1, unit)
             self.assertIn("listening_dictation", skills, unit)
-            self.assertTrue(3 <= len(unit.passages.get().comprehension_questions) <= 5, unit)
+            for passage in unit.passages.all():
+                self.assertTrue(3 <= len(passage.comprehension_questions) <= 5, unit)
+
+    def test_removed_items_are_pruned(self):
+        unit = Unit.objects.first()
+        VocabularyItem.objects.create(unit=unit, language=unit.language, word="eskimiş kelime")
+        Question.objects.create(unit=unit, language=unit.language, level=unit.level, prompt_text="eski soru")
+        call_command("seed_curriculum", stdout=StringIO())
+        self.assertFalse(unit.vocabularies.filter(word="eskimiş kelime").exists())
+        self.assertFalse(unit.questions.filter(prompt_text="eski soru").exists())
 
     def test_choices_are_distinct_and_contain_the_answer(self):
         for question in Question.objects.exclude(options=[]):

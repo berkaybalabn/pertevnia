@@ -4,7 +4,16 @@ Biçim kuralları:
 - Hikâyede hedef kelimeler [[başlık]] veya [[metindeki biçim|başlık]] olarak işaretlenir.
 - Çoktan seçmeli sorularda ilk şık doğru cevaptır; yükleyici şıkları karıştırır.
 - Yazarak cevaplanan sorularda kabul edilen biçimler " | " ile ayrılır.
+- Her dil bir pakettir (en/, de/); her seviye kendi dosyasındadır ve UNITS listesi sırayla 8 ünite içerir.
+  Seviyenin son ünitesi checkpoint sayılır.
 """
+
+
+# Almanca kelime türleri
+M = "Substantiv (maskulin)"
+F = "Substantiv (feminin)"
+N = "Substantiv (neutral)"
+PL = "Substantiv (Plural)"
 
 
 def word(headword, pos, translation, definition, examples, collocations=(), note="", **german_meta):
@@ -20,8 +29,18 @@ def word(headword, pos, translation, definition, examples, collocations=(), note
     }
 
 
-def grammar(title, explanation, pattern, *examples):
-    return {"title": title, "explanation": explanation, "pattern": pattern, "examples": list(examples)}
+def grammar(title, explanation, pattern, *examples, practice=()):
+    """practice: (soru, [doğru şık, diğerleri…], açıklama?) — ders içi alıştırma, puan vermez."""
+    return {
+        "title": title,
+        "explanation": explanation,
+        "pattern": pattern,
+        "examples": list(examples),
+        "practice": [
+            {"prompt": item[0], "options": list(item[1]), "answer": item[1][0], "explanation": item[2] if len(item) > 2 else ""}
+            for item in practice
+        ],
+    }
 
 
 def _question(skill, prompt, answer, explanation="", options=(), audio=""):

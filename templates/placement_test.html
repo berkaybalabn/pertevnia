@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Seviye sınavı | Pertevnia{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/placement.js' %}"></script>{% endblock %}
+{% block content %}
+<h1>Seviye sınavı</h1>
+<div id="app" data-language="{{ study_language }}" aria-live="polite"><p class="loading">Yükleniyor</p></div>
+<noscript><p>Bu sayfa için JavaScript açık olmalı.</p></noscript>
+{% endblock %}

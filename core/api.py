@@ -1,10 +1,8 @@
 """JSON uç noktaları. Hepsi oturum ister; POST istekleri CSRF korumalıdır."""
 import json
-import re
 from datetime import timedelta
 from functools import wraps
 
-from django.db import IntegrityError, transaction
 from django.db.models import Q, Sum
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404
@@ -19,12 +17,10 @@ from .models import (
     Level,
     PointEvent,
     Question,
-    ReadingPassage,
     SpeakingSession,
     Unit,
     UserVocabProgress,
     VocabularyItem,
-    WordForm,
 )
 from .services import adaptive_test, ai_coach, exams, srs
 from .services import progress as rules
@@ -162,6 +158,8 @@ def overview(request):
             {
                 "id": unit.pk,
                 "level": unit.level,
+                "order": unit.order,
+                "checkpoint": unit.is_checkpoint,
                 "title": unit.title,
                 "unlocked": unlocked,
                 "completed": bool(progress and progress.is_completed),
@@ -250,6 +248,8 @@ def open_unit(request, unit_id):
 def progress_json(progress):
     return {
         "story_read": progress.story_read,
+        "words_done": progress.words_done,
+        "grammar_done": progress.grammar_done,
         "exam_score": progress.exam_score,
         "speaking_completed": progress.speaking_completed,
         "completed": progress.is_completed,
@@ -276,13 +276,35 @@ def unit_detail(request, unit_id):
     }
 
 
+LESSON_FIELDS = {"story": "story_read", "words": "words_done", "grammar": "grammar_done"}
+
+
 @post_api
-def unit_story_read(request, unit_id):
+def unit_lesson(request, unit_id):
+    """Hikâye, kelime ve dilbilgisi dersinin bittiğini kaydeder (puan vermez)."""
+    field = LESSON_FIELDS.get(body(request).get("lesson"))
+    if not field:
+        raise ApiError("Bilinmeyen ders.")
     progress = rules.unit_progress(request.user, open_unit(request, unit_id))
-    progress.story_read = True
-    progress.save(update_fields=["story_read"])
+    setattr(progress, field, True)
+    progress.save(update_fields=[field])
     rules.record_study(request.user, progress.unit.language)
     return {"progress": progress_json(progress)}
+
+
+@post_api
+def unit_answer(request, unit_id):
+    """Sınavda tek bir soruyu anında kontrol eder; puan yalnızca sınav bitince hesaplanır."""
+    unit = open_unit(request, unit_id)
+    data = body(request)
+    question = get_object_or_404(exams.graded_questions(unit), pk=data.get("question"))
+    answer = data.get("answer")
+    answer = answer[:MAX_TEXT] if isinstance(answer, str) else ""
+    return {
+        "correct": is_correct(question, answer),
+        "answer": question.correct_answer.split(" | ")[0],
+        "explanation": question.explanation,
+    }
 
 
 @post_api
@@ -432,101 +454,6 @@ def vocab_add(request, vocab_id):
     item = get_object_or_404(VocabularyItem, pk=vocab_id)
     _, created = UserVocabProgress.objects.get_or_create(user=request.user, vocab=item)
     return {"added": created}
-
-
-# --- okuma ---
-
-@get_api
-def reading_list(request):
-    language = language_of(request.GET)
-    read = set(request.user.point_events.filter(reason="reading").values_list("reference", flat=True))
-    passages = sorted(
-        ReadingPassage.objects.filter(language=language), key=lambda p: (rules.level_index(p.level), p.pk)
-    )
-    return {
-        "passages": [
-            {
-                "id": p.pk,
-                "level": p.level,
-                "title": p.title,
-                "minutes": p.estimated_minutes,
-                "done": str(p.pk) in read,
-            }
-            for p in passages
-        ]
-    }
-
-
-@get_api
-def reading_detail(request, passage_id):
-    passage = get_object_or_404(ReadingPassage, pk=passage_id)
-    return {
-        "id": passage.pk,
-        "language": passage.language,
-        "level": passage.level,
-        "title": passage.title,
-        "content": passage.content,
-        "questions": [
-            {"prompt": q["prompt"], "options": q["options"]} for q in passage.comprehension_questions
-        ],
-    }
-
-
-@post_api
-def reading_submit(request, passage_id):
-    passage = get_object_or_404(ReadingPassage, pk=passage_id)
-    answers = body(request).get("answers")
-    questions = passage.comprehension_questions
-    if not isinstance(answers, list) or len(answers) != len(questions) or not all(answers):
-        raise ApiError("Tüm soruları cevapla.")
-    results = [
-        {"correct": given == q["answer"], "answer": q["answer"], "explanation": q["explanation"]}
-        for given, q in zip(answers, questions)
-    ]
-    points = rules.award(request.user, "reading", passage.pk)
-    rules.record_study(request.user, passage.language)
-    return {"results": results, "points": points}
-
-
-@post_api
-def reading_lookup(request, passage_id):
-    passage = get_object_or_404(ReadingPassage, pk=passage_id)
-    word = text_of(body(request), "word")
-    form = word.casefold()
-    # Yalnızca metinde geçen kelimeler: sonuçlar tüm kullanıcılarla paylaşılan sözlüğe yazılır.
-    sentences = re.split(r"(?<=[.!?“”])\s+", passage.content)
-    sentence = next((s for s in sentences if form in (w.casefold() for w in words_in(s))), None)
-    if sentence is None or len(word) > 40:
-        raise ApiError("Bu kelime metinde geçmiyor.")
-
-    item = _find_word(passage.language, form)
-    if item is None:
-        entry = ai_coach.define_word(request.user, passage.language, word, sentence)
-        item = _store_word(passage, form, entry)
-    progress = request.user.vocab_progress.filter(vocab=item).first()
-    return {"word": vocab_json(item, progress)}
-
-
-def _find_word(language, form):
-    known = WordForm.objects.filter(language=language, form=form).select_related("vocab").first()
-    if known:
-        return known.vocab
-    return VocabularyItem.objects.filter(language=language, word__iexact=form).first()
-
-
-def _store_word(passage, form, entry):
-    item = VocabularyItem.objects.filter(language=passage.language, word__iexact=entry["word"]).first()
-    if item is None:
-        entry["cefr_level"] = entry["cefr_level"] or passage.level
-        try:
-            with transaction.atomic():
-                item = VocabularyItem.objects.create(language=passage.language, unit=None, **entry)
-        except IntegrityError:  # aynı anda başka biri ekledi
-            item = VocabularyItem.objects.get(
-                language=passage.language, unit=None, word__iexact=entry["word"]
-            )
-    WordForm.objects.get_or_create(language=passage.language, form=form, defaults={"vocab": item})
-    return item
 
 
 # --- speaking ---

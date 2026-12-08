@@ -1,15 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
+{% block scripts %}{% if user.is_authenticated %}<script type="module" src="{% static 'js/dashboard.js' %}"></script>{% endif %}{% endblock %}
 
 {% block content %}
 {% if user.is_authenticated %}
-  <section class="welcome">
-    <h1>Hoş geldin, {{ user.username }}</h1>
-    <p class="lead">Hesabın hazır. Üniteler, kelime çalışması ve konuşma pratiği sonraki aşamalarda burada açılacak.</p>
-    <dl class="stats">
-      <div class="stat stat-butter"><dt>Toplam puan</dt><dd>{{ total_points }}</dd></div>
-      <div class="stat stat-mint"><dt>Çalışma dilleri</dt><dd>EN, DE</dd></div>
-    </dl>
-  </section>
+  <h1>Merhaba, {{ user.username }}</h1>
+  <div id="app" data-language="{{ study_language }}" aria-live="polite"><p class="loading">Yükleniyor</p></div>
 {% else %}
   <section class="hero">
     <div>

@@ -9,8 +9,10 @@ Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçer
 - Güvenlik: 5 hatalı girişte 15 dk kilit; kayıt ve sıfırlamaya da sınır (sayaçlar veritabanında); kullanıcı başına günde 30 AI isteği; Supabase tablolarında RLS açık.
 - Puan: ünite 100, checkpoint 200, zamanı gelen kelime tekrarında doğru 2, okuma 20, speaking 10 (günde en fazla 5). Aynı ünite ikinci kez puan vermez. Cevaplar sunucuda kontrol edilir.
 - Liderlik tablosu (haftalık ve tüm zamanlar); yalnızca kullanıcı adı ve puan görünür.
-- İlk içerik: EN ve DE için A1, A2, B1'de birer ünite. Özgün yazılır, Cambridge'den kopyalanmaz.
-- Okumada bilinmeyen kelime Gemini'den alınıp kaydedilir (`VocabularyItem.unit` boş olabilir).
+- İçerik: EN ve DE için A1, A2, B1'de seviye başına 8 ünite (son ünite checkpoint). Özgün yazılır, Cambridge'den kopyalanmaz; bir dilde aynı kelime iki ünitede yer almaz.
+- Ünite başına 20–30 kelime ve 15 sınav sorusu; hikâyeler gerçekçi, tutarlı ve seviyeye uygun anlatılardır.
+- Ünite 4 kısa dersle ilerler (Busuu/Duolingo tarzı, abartısız geçişler): 1) parça parça hikâye 2) kart kart kelimeler + mini sorular 3) gramer + alıştırma 4) soru soru sınav + speaking.
+- Okuma bölümü şimdilik kaldırıldı (sayfa ve API yok). İleride arka planda günlük parça çeken bir sistemle yeniden tasarlanacak; modeller, tohum verisi ve `ai_coach.define_word` bu yüzden duruyor.
 - Speaking görevi yeterli uzunlukta cevapla (sesli veya yazılı) tamamlanır. Kayıt ekranında Gemini ücretsiz katmanının veri kullanımı belirtilir.
 - Seviye testi B2/C1 çıkarsa "üniteler yakında" gösterilir.
 - Hesaplar `accounts` uygulamasında (`accounts.User`), geri kalanı `core` içinde.
@@ -30,7 +32,7 @@ Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçer
 ## Komutlar
 - Sunucu: `.venv/bin/python manage.py runserver`
 - Test: `.venv/bin/python manage.py test`
-- Müfredatı yükle (tekrarı güvenli): `.venv/bin/python manage.py seed_curriculum`; içerik ve biçim kuralları `core/curriculum/` içinde.
+- Müfredatı yükle (tekrarı güvenli): `.venv/bin/python manage.py seed_curriculum`; içerik ve biçim kuralları `core/curriculum/` içinde. Müfredattan çıkarılan kelime ve sorular veritabanından da silinir.
 - Gemini anahtarını dene: `.venv/bin/python manage.py ai_check`
 
 ## Kod haritası

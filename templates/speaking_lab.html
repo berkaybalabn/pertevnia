@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Speaking | Pertevnia{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/speaking_app.js' %}"></script>{% endblock %}
+{% block content %}
+<h1>Speaking stüdyosu</h1>
+<div id="app" data-language="{{ study_language }}" aria-live="polite"><p class="loading">Yükleniyor</p></div>
+<noscript><p>Bu sayfa için JavaScript açık olmalı.</p></noscript>
+{% endblock %}
