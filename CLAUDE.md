@@ -15,6 +15,13 @@ Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçer
 - Seviye testi B2/C1 çıkarsa "üniteler yakında" gösterilir.
 - Hesaplar `accounts` uygulamasında (`accounts.User`), geri kalanı `core` içinde.
 
+## Görsel yön (spesifikasyon §7'deki renklerin yerine geçer)
+- Sade ama canlı pastel palet (lavanta, şeftali, nane, gök mavisi, tereyağı); tokenlar `static/css/main.css` içinde, açık ve koyu tema.
+- Canlı, yaylı animasyonlar; `prefers-reduced-motion` her zaman gözetilir.
+- Yazı tipleri: Newsreader, Plus Jakarta Sans.
+- Arayüzde yazılı telaffuz (IPA) **gösterilmez** (spesifikasyondaki IPA ve JetBrains Mono maddelerinin yerine geçer); telaffuz yalnızca "Dinle" düğmesiyle verilir. `VocabularyItem.ipa` alanı modelde kalır.
+- Kelime türü kısaltılmadan, kelimenin kendi dilinde yazılır (EN: noun, verb, adjective, adverb; DE: Substantiv (maskulin/feminin/neutral), Verb, Adjektiv, Adverb).
+
 ## Çalışma şekli
 - Aşamalar: 1) iskelet 2) modeller + hesap sistemi 3) müfredat verisi 4) iş mantığı + AI 5) arayüz 6) Supabase + Vercel.
 - Her aşama sonunda kullanıcı test eder; **onaydan sonra** commit ve push edilir.

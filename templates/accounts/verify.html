@@ -1,0 +1,13 @@
+{% extends "accounts/_panel.html" %}
+{% block heading_title %}E-posta doğrulama{% endblock %}
+{% block panel %}
+{% if valid %}
+  <h1>E-postanı doğrula</h1>
+  <p><strong>{{ account.email }}</strong> adresini {{ account.username }} hesabı için doğrula. Bu hesabı sen açmadıysan bu sayfayı kapat.</p>
+  <form method="post">{% csrf_token %}<button class="button button-wide">E-postamı doğrula</button></form>
+{% else %}
+  <h1>Bağlantı geçersiz</h1>
+  <p>Bağlantının süresi dolmuş ya da daha önce kullanılmış. Hesabın doğrulandıysa giriş yapabilirsin.</p>
+  <p class="alt"><a href="{% url 'resend_verification' %}">Yeni bağlantı iste</a></p>
+{% endif %}
+{% endblock %}

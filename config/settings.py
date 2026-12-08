@@ -76,6 +76,20 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
+AUTHENTICATION_BACKENDS = ["accounts.backends.EmailOrUsernameBackend"]
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "dashboard"
+LOGOUT_REDIRECT_URL = "dashboard"
+# Doğrulama ve parola sıfırlama bağlantılarının ömrü.
+PASSWORD_RESET_TIMEOUT = 3 * 24 * 60 * 60
+
+# E-postalardaki bağlantıların kökü. Vercel'de otomatik gelen üretim alan adı yedek olur.
+_vercel_domain = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", "")
+SITE_URL = os.environ.get("SITE_URL") or (
+    f"https://{_vercel_domain}" if _vercel_domain else "http://localhost:8000"
+)
+TRUST_PROXY_HEADERS = bool(os.environ.get("VERCEL"))
+
 LANGUAGE_CODE = "tr"
 TIME_ZONE = "Europe/Istanbul"
 USE_I18N = True

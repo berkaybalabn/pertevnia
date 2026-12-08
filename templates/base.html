@@ -4,13 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Pertevnia{% endblock %}</title>
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <script type="module" src="{% static 'js/ui.js' %}"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{% url 'dashboard' %}">Pertevnia</a>
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-sun" aria-hidden="true"></span>Pertevnia</a>
+    <nav class="topbar-actions" aria-label="Hesap">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Açık veya koyu temaya geç"></button>
+      {% if user.is_authenticated %}
+        <span class="who">{{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="button button-quiet">Çıkış yap</button>
+        </form>
+      {% else %}
+        <a class="button button-quiet" href="{% url 'login' %}">Giriş yap</a>
+      {% endif %}
+    </nav>
   </header>
   <main class="page">
+    {% if messages %}
+      <ul class="notices">
+        {% for message in messages %}<li class="notice notice-{{ message.tags }}" role="status">{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 </body>

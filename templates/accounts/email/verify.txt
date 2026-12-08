@@ -1,0 +1,7 @@
+{% autoescape off %}Merhaba {{ username }},
+
+Pertevnia hesabını açmak için e-posta adresini doğrula:
+{{ link }}
+
+Bağlantı 3 gün geçerlidir. Bu hesabı sen açmadıysan bağlantıya tıklama.
+{% endautoescape %}

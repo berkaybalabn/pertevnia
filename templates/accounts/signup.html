@@ -1,0 +1,12 @@
+{% extends "accounts/_panel.html" %}
+{% block heading_title %}Hesap aç{% endblock %}
+{% block panel %}
+<h1>Hesap aç</h1>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <button class="button button-wide">Hesap aç</button>
+</form>
+<p class="fineprint">Konuşma ve yazı cevapların geri bildirim için Google Gemini'ye gönderilir. Ücretsiz katmanda Google bu içeriği ürünlerini geliştirmek için kullanabilir; kişisel veya gizli bilgi paylaşma.</p>
+<p class="alt">Hesabın var mı? <a href="{% url 'login' %}">Giriş yap</a></p>
+{% endblock %}

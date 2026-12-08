@@ -1,0 +1,8 @@
+{% autoescape off %}Merhaba,
+
+Bu e-posta adresiyle yeni bir Pertevnia kaydı denendi, ama zaten bir hesabın var.
+Parolanı hatırlamıyorsan buradan sıfırlayabilirsin:
+{{ link }}
+
+Bunu sen yapmadıysan bir şey yapmana gerek yok.
+{% endautoescape %}

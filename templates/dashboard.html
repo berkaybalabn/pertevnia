@@ -1,6 +1,64 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>Pertevnia</h1>
-  <p>İngilizce ve Almanca için günlük çalışma alanı. Kurulum tamamlandı; hesap sistemi sıradaki aşamada gelecek.</p>
+{% if user.is_authenticated %}
+  <section class="welcome">
+    <h1>Hoş geldin, {{ user.username }}</h1>
+    <p class="lead">Hesabın hazır. Üniteler, kelime çalışması ve konuşma pratiği sonraki aşamalarda burada açılacak.</p>
+    <dl class="stats">
+      <div class="stat stat-butter"><dt>Toplam puan</dt><dd>{{ total_points }}</dd></div>
+      <div class="stat stat-mint"><dt>Çalışma dilleri</dt><dd>EN, DE</dd></div>
+    </dl>
+  </section>
+{% else %}
+  <section class="hero">
+    <div>
+      <h1>Her gün biraz ışık</h1>
+      <p class="lead">İngilizce ve Almancayı hikâyelerle, derin kelime kartlarıyla ve konuşarak çalış.</p>
+      <p class="hero-actions">
+        <a class="button" href="{% url 'signup' %}">Ücretsiz hesap aç</a>
+        <a class="button button-quiet" href="{% url 'login' %}">Giriş yap</a>
+      </p>
+    </div>
+    <div class="deck" data-deck>
+      <article class="word-card is-active tone-lavender">
+        <p class="word" lang="en">glimmer</p>
+        <p class="word-meta">
+          <span class="pos" lang="en">noun</span>
+          <button type="button" class="listen" data-speak="glimmer" data-lang="en-GB" aria-label="glimmer kelimesini dinle" hidden>Dinle</button>
+        </p>
+        <p lang="en">a weak light that is not steady</p>
+        <p class="meaning">hafif, titrek ışık</p>
+      </article>
+      <article class="word-card tone-peach">
+        <p class="word" lang="de">die Morgenröte</p>
+        <p class="word-meta">
+          <span class="pos" lang="de">Substantiv (feminin)</span>
+          <button type="button" class="listen" data-speak="die Morgenröte" data-lang="de-DE" aria-label="die Morgenröte kelimesini dinle" hidden>Dinle</button>
+        </p>
+        <p lang="de">das rote Licht am Himmel vor Sonnenaufgang</p>
+        <p class="meaning">şafak kızıllığı</p>
+      </article>
+      <article class="word-card tone-mint">
+        <p class="word" lang="en">thrive</p>
+        <p class="word-meta">
+          <span class="pos" lang="en">verb</span>
+          <button type="button" class="listen" data-speak="thrive" data-lang="en-GB" aria-label="thrive kelimesini dinle" hidden>Dinle</button>
+        </p>
+        <p lang="en">to grow and develop very well</p>
+        <p class="meaning">serpilmek, gelişmek</p>
+      </article>
+      <article class="word-card tone-sky">
+        <p class="word" lang="de">zuversichtlich</p>
+        <p class="word-meta">
+          <span class="pos" lang="de">Adjektiv</span>
+          <button type="button" class="listen" data-speak="zuversichtlich" data-lang="de-DE" aria-label="zuversichtlich kelimesini dinle" hidden>Dinle</button>
+        </p>
+        <p lang="de">fest daran glaubend, dass etwas gut wird</p>
+        <p class="meaning">umutlu, iyimser</p>
+      </article>
+      <button type="button" class="deck-next" data-deck-next>Sonraki kelime</button>
+    </div>
+  </section>
+{% endif %}
 {% endblock %}
