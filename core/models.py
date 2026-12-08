@@ -240,3 +240,41 @@ class PointEvent(models.Model):
                 name="pointevent_once_per_reference",
             ),
         ]
+
+
+class ExamAttempt(models.Model):
+    """Seviye testi ve checkpoint sınavının sunucuda tutulan durumu."""
+
+    class Kind(models.TextChoices):
+        PLACEMENT = "placement", "Seviye testi"
+        CHECKPOINT = "checkpoint", "Checkpoint"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="exam_attempts"
+    )
+    kind = models.CharField(max_length=12, choices=Kind.choices)
+    language = language_field()
+    level = level_field(help_text="Checkpoint için sınanan seviye; seviye testinde güncel basamak.")
+    state = models.JSONField(default=dict, blank=True)
+    result_level = level_field("sonuç", blank=True)
+    score = models.PositiveSmallIntegerField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = "sınav denemesi"
+        verbose_name_plural = "sınav denemeleri"
+        ordering = ["-created_at"]
+
+
+class WordForm(models.Model):
+    """Okumada tıklanan biçimi sözlük başlığına bağlar; aynı kelime için AI'a tekrar gidilmez."""
+
+    language = language_field()
+    form = models.CharField(max_length=60)
+    vocab = models.ForeignKey(VocabularyItem, on_delete=models.CASCADE, related_name="forms")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["language", "form"], name="wordform_language_form_unique"),
+        ]

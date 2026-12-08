@@ -35,5 +35,6 @@ admin.site.register(
         models.UserUnitProgress,
         models.SpeakingSession,
         models.PointEvent,
+        models.ExamAttempt,
     ]
 )

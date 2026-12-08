@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -125,7 +126,11 @@ else:
 DEFAULT_FROM_EMAIL = f"Pertevnia <{EMAIL_HOST_USER or 'noreply@localhost'}>"
 
 AI_PROVIDER = os.environ.get("AI_PROVIDER", "gemini")
-AI_API_KEY = os.environ.get("AI_API_KEY", "")
+# Testler gerçek anahtarla ağa çıkmaz; AI testleri sahte anahtarı kendisi verir.
+TESTING = sys.argv[1:2] == ["test"]
+AI_API_KEY = "" if TESTING else os.environ.get("AI_API_KEY", "")
+# gemini-flash-latest ücretsiz katmanda yanıt süresi içinde dönmedi (Aralık 2026 ölçümü).
+AI_MODEL = os.environ.get("AI_MODEL") or "gemini-3.5-flash-lite"
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

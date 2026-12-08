@@ -31,3 +31,8 @@ Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçer
 - Sunucu: `.venv/bin/python manage.py runserver`
 - Test: `.venv/bin/python manage.py test`
 - Müfredatı yükle (tekrarı güvenli): `.venv/bin/python manage.py seed_curriculum`; içerik ve biçim kuralları `core/curriculum/` içinde.
+- Gemini anahtarını dene: `.venv/bin/python manage.py ai_check`
+
+## Kod haritası
+- İş kuralları `core/services/` (progress, srs, exams, adaptive_test, ai_coach); JSON uç noktaları `core/api.py` (`/api/...`).
+- Checkpoint sınavı günde 3, seviye testi dil başına günde 5 kez; checkpoint doğru cevapları göstermez.
