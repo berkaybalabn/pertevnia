@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Pertevnia{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
   <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +16,7 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-sun" aria-hidden="true"></span>Pertevnia</a>
+    <a class="brand" href="{% url 'dashboard' %}"><img class="brand-logo" src="{% static 'img/logo.png' %}" alt="" width="21" height="32">Pertevnia</a>
     {% if user.is_authenticated %}
       <div class="lang-switch" role="group" aria-label="Çalışma dili">
         <a href="{% url 'set_language' 'en' %}?next={{ request.path|urlencode }}"{% if study_language == "en" %} aria-current="true"{% endif %}>EN</a>

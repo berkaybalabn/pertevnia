@@ -24,6 +24,11 @@ Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçer
 - Arayüzde yazılı telaffuz (IPA) **gösterilmez** (spesifikasyondaki IPA ve JetBrains Mono maddelerinin yerine geçer); telaffuz yalnızca "Dinle" düğmesiyle verilir. `VocabularyItem.ipa` alanı modelde kalır.
 - Kelime türü kısaltılmadan, kelimenin kendi dilinde yazılır (EN: noun, verb, adjective, adverb; DE: Substantiv (maskulin/feminin/neutral), Verb, Adjektiv, Adverb).
 
+## Sonraya bırakılanlar
+- Uzun metin (hikâye) seslendirmesi kaldırıldı; doğal bir sesle yeniden yapılacak (aday: Piper ile önceden üretilmiş ses dosyaları). Kelime ve cümle "Dinle" düğmeleri duruyor.
+- Okuma bölümü: günlük parça çeken arka plan sistemi (BBC tam metni telifli; kullanımı serbest kaynak seçilmeli, EN için aday VOA Learning English).
+- E-posta: Gmail uygulama parolası bağlanınca doğrulama (`EMAIL_VERIFICATION=True`) ve parola sıfırlama.
+
 ## Çalışma şekli
 - Aşamalar: 1) iskelet 2) modeller + hesap sistemi 3) müfredat verisi 4) iş mantığı + AI 5) arayüz 6) Supabase + Vercel.
 - Her aşama sonunda kullanıcı test eder; **onaydan sonra** commit ve push edilir.

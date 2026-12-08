@@ -112,8 +112,7 @@ function storySteps() {
   const steps = chunks.map((group, i) => ({
     node: el("div", { class: "story-step" },
       i === 0 ? el("p", { class: "q-sub" }, "Altı çizili kelimelere dokunursan sözlük kartı açılır.") : null,
-      el("div", { class: "reading-text", lang: unit.language }, group.map(paragraph)),
-      listenPair(plain(group.join(" ")), unit.language)),
+      el("div", { class: "reading-text", lang: unit.language }, group.map(paragraph))),
   }));
   steps[steps.length - 1].cta = "Hikâyeyi bitir";
   steps.push({

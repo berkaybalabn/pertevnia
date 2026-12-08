@@ -105,15 +105,13 @@ a { color: var(--primary); text-underline-offset: .2em; }
   text-decoration: none;
 }
 
-.brand-sun {
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 50%;
-  background: conic-gradient(#FFB997, #FFE08A, #9FE6C6, #A9D4FF, #C3B4FF, #FFB997);
-  transition: transform .8s var(--spring);
+.brand-logo {
+  width: auto;
+  height: 2.1rem;
+  transition: transform .4s var(--spring);
 }
 
-.brand:hover .brand-sun { transform: rotate(240deg) scale(1.2); }
+.brand:hover .brand-logo { transform: scale(1.08); }
 
 .topbar-actions { display: flex; align-items: center; gap: .5rem; }
 .topbar-actions form { margin: 0; }
