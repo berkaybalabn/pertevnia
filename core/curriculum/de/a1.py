@@ -15,6 +15,7 @@ from .. import (
 )
 
 from .a1_grammar1 import CAFE, EINKAUF, FAMILIE, STADT
+from .a1_grammar2 import ARZT, FREIZEIT, TAGESABLAUF, WOCHENENDE
 
 U1 = {
     "order": 1,
@@ -700,51 +701,17 @@ U5 = {
     "story": """
 Lena arbeitet als Krankenpflegerin im Krankenhaus. Diese Woche hat sie [[Frühdienst]]. Ihr [[Wecker]] klingelt um Viertel nach fünf. Sie [[steht|aufstehen]] sofort [[auf|aufstehen]] — sonst schläft sie wieder ein.
 
-Zuerst [[duscht|duschen]] sie. Dann [[zieht|anziehen]] sie sich [[an|anziehen]] und trinkt schnell einen Kaffee. Zum [[Frühstück]] hat sie keine Zeit. Um sechs Uhr nimmt sie die [[Straßenbahn]]. Der [[Dienst]] [[fängt|anfangen]] um halb sieben [[an|anfangen]].
+Zuerst [[duscht|duschen]] sie. Dann [[zieht|anziehen]] sie ihre Uniform [[an|anziehen]] und trinkt schnell einen Kaffee. Zum [[Frühstück]] hat sie keine Zeit. Um sechs Uhr nimmt sie die [[Straßenbahn]]. Der [[Dienst]] [[fängt|anfangen]] um halb sieben [[an|anfangen]].
 
 Im Krankenhaus ist immer viel los. Lena misst Fieber, bringt Medikamente und spricht mit den [[Patienten|Patient]]. Um zehn Uhr macht sie eine kurze Pause. Sie isst ein Brötchen und [[ruft|anrufen]] ihre Mutter [[an|anrufen]].
 
-Um vierzehn Uhr ist der Dienst zu Ende. Lena [[kauft|einkaufen]] noch im Supermarkt [[ein|einkaufen]] und fährt nach Hause. Am Nachmittag ist sie oft [[müde]]. Sie legt sich eine halbe Stunde aufs Sofa. Dann geht sie [[spazieren]] oder trifft Defne.
+Um vierzehn Uhr ist der Dienst zu Ende. Lena [[kauft|einkaufen]] noch im Supermarkt [[ein|einkaufen]] und fährt nach Hause. Am Nachmittag ist sie oft [[müde]]. Sie liegt eine halbe Stunde auf dem Sofa. Dann geht sie [[spazieren]] oder trifft Defne.
 
 Am Abend kocht Lena etwas Einfaches, zum Beispiel Nudeln mit Gemüse. Sie [[sieht|fernsehen]] ein bisschen [[fern|fernsehen]] oder liest ein Buch. Um zehn Uhr geht sie ins [[Bett]]. Morgen klingelt der Wecker wieder um Viertel nach fünf.
 
 Nächste Woche hat sie [[Spätdienst]]. Dann [[schläft|ausschlafen]] sie [[aus|ausschlafen]], und der Dienst beginnt erst um vierzehn Uhr. „Das ist mein [[Lieblingsdienst]]“, sagt sie [[immer]].
 """,
-    "grammar": [
-        grammar(
-            "Ayrılabilen fiiller",
-            "Bazı fiillerin ön eki çekimli cümlede ayrılır ve cümlenin sonuna gider: aufstehen → Ich stehe um sechs auf.",
-            "aufstehen → ich stehe … auf · anrufen → sie ruft … an · einkaufen → er kauft … ein",
-            "Sie steht sofort auf.",
-            "Der Dienst fängt um halb sieben an.",
-            practice=[
-                ("Ich ___ um sieben Uhr ___.", ["stehe / auf", "aufstehe / —", "stehe / an"]),
-                ("Lena ___ ihre Mutter ___.", ["ruft / an", "anruft / —", "ruft / auf"]),
-            ],
-        ),
-        grammar(
-            "Saat: resmî olmayan söyleyiş",
-            "Günlük dilde saatler Viertel, halb, vor ve nach ile söylenir. halb sieben = 6:30 (yedinin yarısı).",
-            "Viertel nach fünf (5:15) · halb sieben (6:30) · Viertel vor acht (7:45) · zehn nach drei (3:10)",
-            "Ihr Wecker klingelt um Viertel nach fünf.",
-            "Der Dienst fängt um halb sieben an.",
-            practice=[
-                ("6:30 = halb ___", ["sieben", "sechs", "acht"]),
-                ("7:45 = Viertel ___ acht", ["vor", "nach", "halb"]),
-            ],
-        ),
-        grammar(
-            "Zaman ifadeleri ve devrik cümle",
-            "Cümle bir zaman ifadesiyle başlarsa fiil yine ikinci sırada kalır, özne fiilden sonra gelir.",
-            "Um zehn Uhr macht sie eine Pause. · Am Abend kocht Lena …",
-            "Am Nachmittag ist sie oft müde.",
-            "Um sechs Uhr nimmt sie die Straßenbahn.",
-            practice=[
-                ("Am Abend ___ Lena Nudeln.", ["kocht", "Lena kocht", "kochen"]),
-                ("Hangisi doğru?", ["Um acht Uhr frühstücke ich.", "Um acht Uhr ich frühstücke.", "Ich um acht Uhr frühstücke."]),
-            ],
-        ),
-    ],
+    "grammar": TAGESABLAUF,
     "words": [
         word("Frühdienst", M, "sabah vardiyası", "die Arbeitszeit am frühen Morgen",
              [("Diese Woche habe ich Frühdienst.", "Bu hafta sabah vardiyasındayım."),
@@ -768,8 +735,8 @@ Nächste Woche hat sie [[Spätdienst]]. Dann [[schläft|ausschlafen]] sie [[aus|
              [],
              auxiliary="hat", past_participle="geduscht"),
         word("anziehen", "Verb", "giyinmek, giymek", "Kleidung auf den Körper tun",
-             [("Sie zieht sich schnell an.", "Hızlıca giyiniyor."),
-              ("Zieh eine Jacke an!", "Bir ceket giy!")],
+             [("Sie zieht eine Jacke an.", "Bir ceket giyiyor."),
+              ("Ich ziehe meine Jacke an.", "Ceketimi giyiyorum.")],
              ["sich anziehen"],
              "Ayrılabilen fiildir.",
              auxiliary="hat", past_participle="angezogen"),
@@ -802,7 +769,7 @@ Nächste Woche hat sie [[Spätdienst]]. Dann [[schläft|ausschlafen]] sie [[aus|
              article="der", plural="die Patienten"),
         word("anrufen", "Verb", "telefonla aramak", "mit jemandem telefonieren",
              [("Ich rufe dich heute Abend an.", "Seni bu akşam ararım."),
-              ("Ruf mich an!", "Beni ara!")],
+              ("Wann rufst du mich an?", "Beni ne zaman arıyorsun?")],
              [],
              "Ayrılabilen fiildir ve Akkusativ alır: jemanden anrufen.",
              auxiliary="hat", past_participle="angerufen"),
@@ -839,7 +806,7 @@ Nächste Woche hat sie [[Spätdienst]]. Dann [[schläft|ausschlafen]] sie [[aus|
              article="der", plural="die Spätdienste"),
         word("ausschlafen", "Verb", "uykusunu almak, geç kalkmak", "so lange schlafen, wie man möchte",
              [("Am Sonntag schlafe ich aus.", "Pazar günü uykumu alıyorum."),
-              ("Hast du gut ausgeschlafen?", "Uykunu alabildin mi?")],
+              ("Schläfst du am Sonntag aus?", "Pazar günü uykunu alıyor musun?")],
              [],
              "Ayrılabilen fiildir.",
              auxiliary="hat", past_participle="ausgeschlafen"),
@@ -887,13 +854,13 @@ Es ist Mittwochabend. Defne und Lena sitzen in Lenas Küche und planen das [[Woc
 
 „Was [[willst|wollen]] du am Samstag machen?“, fragt Lena.
 
-„Ich möchte etwas [[draußen]] machen. Das [[Wetter]] soll schön werden. [[Kannst|können]] du [[Fahrrad]] fahren?“
+„Ich möchte etwas [[draußen]] machen. Das [[Wetter]] ist am Samstag schön. [[Kannst|können]] du [[Fahrrad]] fahren?“
 
 „Natürlich! Ich fahre jeden Tag mit dem Fahrrad zur Arbeit. Wir können am Rhein entlang nach Bonn fahren. Das sind ungefähr dreißig Kilometer.“
 
 „Dreißig Kilometer?“ Defne lacht. „Das kann ich nicht. Ich habe kein Fahrrad, und ich bin nicht so [[sportlich]].“
 
-„Dann [[leihen|leihen]] wir dir ein Fahrrad. Mein Bruder hat zwei. Und wir fahren [[langsam]].“
+„Mein Bruder hat zwei Fahrräder. Wir [[leihen|leihen]] ein Fahrrad. Und wir fahren [[langsam]].“
 
 „Okay. Und am Sonntag? Am Sonntag will ich [[lieber]] etwas Ruhiges machen.“
 
@@ -907,47 +874,13 @@ Es ist Mittwochabend. Defne und Lena sitzen in Lenas Küche und planen das [[Woc
 
 „Das ist egal. Der Kurs ist für [[Anfänger]]. Viele können am Anfang nicht tanzen.“
 
-Defne überlegt. „Gut, ich komme mit. Aber nur, wenn du mir am Sonntag im [[Museum]] hilfst. Es gibt eine neue [[Ausstellung]] über Malerei.“
+Defne überlegt. „Gut, ich komme mit. Aber am Sonntag gehen wir ins [[Museum]]. Es gibt eine neue [[Ausstellung]] über Malerei.“
 
-„Abgemacht!“, sagt Lena. „Samstag Fahrrad, Sonntag Museum, Donnerstag Salsa. Das wird eine [[tolle|toll]] Woche.“
+„Abgemacht!“, sagt Lena. „Samstag Fahrrad, Sonntag Museum, Donnerstag Salsa. Das ist eine [[tolle|toll]] Woche.“
 
-Am Samstagabend kann Defne kaum noch laufen. Aber sie ist [[glücklich]]. Sie hat zum ersten Mal den Rhein vom Fahrrad aus gesehen — und es war [[wunderschön]].
+Am Samstagabend kann Defne kaum noch laufen. Aber sie ist [[glücklich]]: Der Rhein vom Fahrrad aus ist [[wunderschön]]!
 """,
-    "grammar": [
-        grammar(
-            "Modalfiiller: können ve wollen",
-            "können yeteneği ve imkânı, wollen isteği anlatır. Modal fiil ikinci sırada çekimlenir, asıl fiil mastar hâlinde sona gider. ich ve er/sie biçimleri aynıdır.",
-            "ich kann/will · du kannst/willst · er/sie kann/will · wir können/wollen",
-            "Kannst du Fahrrad fahren?",
-            "Am Sonntag will ich etwas Ruhiges machen.",
-            practice=[
-                ("Ich ___ nicht tanzen.", ["kann", "kannst", "können"]),
-                ("Was ___ du am Samstag machen?", ["willst", "will", "wollt"]),
-            ],
-        ),
-        grammar(
-            "gern, lieber, am liebsten",
-            "Bir şeyi sevdiğimizi fiil + gern ile, daha çok sevdiğimizi lieber, en çok sevdiğimizi am liebsten ile söyleriz.",
-            "Ich male gern. · Ich lese lieber. · Am liebsten tanze ich.",
-            "Ich male gern.",
-            "Am Sonntag will ich lieber etwas Ruhiges machen.",
-            practice=[
-                ("Ich trinke gern Tee, aber ich trinke ___ Kaffee.", ["lieber", "gerner", "mehr gern"]),
-                ("___ spiele ich Gitarre.", ["Am liebsten", "Am lieber", "Am gernsten"]),
-            ],
-        ),
-        grammar(
-            "Modal fiille cümle köprüsü",
-            "Modal fiil ikinci sırada, asıl fiil cümlenin en sonundadır. Arada kalan her şey bu köprünün içindedir.",
-            "Wir können am Rhein entlang nach Bonn fahren.",
-            "Wir können am Rhein entlang nach Bonn fahren.",
-            "Willst du mal mitkommen?",
-            practice=[
-                ("Hangisi doğru?", ["Ich will heute ins Kino gehen.", "Ich will gehen heute ins Kino.", "Ich gehen will heute ins Kino."]),
-                ("Kannst du mir ___?", ["helfen", "hilfst", "hilft"]),
-            ],
-        ),
-    ],
+    "grammar": FREIZEIT,
     "words": [
         word("Wochenende", N, "hafta sonu", "Samstag und Sonntag",
              [("Was machst du am Wochenende?", "Hafta sonu ne yapıyorsun?"),
@@ -984,8 +917,8 @@ Am Samstagabend kann Defne kaum noch laufen. Aber sie ist [[glücklich]]. Sie ha
               ("Ich bin nicht sportlich.", "Sporla aram yok.")],
              []),
         word("leihen", "Verb", "ödünç vermek/almak", "jemandem etwas für kurze Zeit geben oder von jemandem bekommen",
-             [("Kannst du mir dein Fahrrad leihen?", "Bisikletini bana ödünç verebilir misin?"),
-              ("Ich leihe mir ein Buch aus der Bibliothek.", "Kütüphaneden bir kitap ödünç alıyorum.")],
+             [("Hier kann man Fahrräder leihen.", "Burada bisiklet kiralanabilir."),
+              ("Ich kann ein Fahrrad leihen.", "Bir bisiklet ödünç alabilirim.")],
              [],
              "„sich etwas leihen“ ödünç almaktır.",
              auxiliary="hat", past_participle="geliehen"),
@@ -995,7 +928,7 @@ Am Samstagabend kann Defne kaum noch laufen. Aber sie ist [[glücklich]]. Sie ha
              []),
         word("lieber", "Adverb", "tercihen, daha çok", "mit mehr Freude; Komparativ von „gern“",
              [("Ich trinke lieber Tee.", "Çayı tercih ederim."),
-              ("Bleiben wir lieber zu Hause.", "Evde kalsak daha iyi.")],
+              ("Wir bleiben lieber zu Hause.", "Evde kalmayı tercih ederiz.")],
              [],
              "gern → lieber → am liebsten."),
         word("Hobby", N, "hobi", "etwas, das man in der Freizeit gern macht",
@@ -1045,8 +978,8 @@ Am Samstagabend kann Defne kaum noch laufen. Aber sie ist [[glücklich]]. Sie ha
              [],
              article="die", plural="die Ausstellungen"),
         word("toll", "Adjektiv", "harika, süper", "sehr gut",
-             [("Das ist eine tolle Idee!", "Harika bir fikir!"),
-              ("Der Film war toll.", "Film harikaydı.")],
+             [("Die Idee ist toll!", "Fikir harika!"),
+              ("Der Film ist toll.", "Film harika.")],
              [],
              "Günlük dilde çok kullanılır."),
         word("glücklich", "Adjektiv", "mutlu", "sehr froh und zufrieden",
@@ -1055,7 +988,7 @@ Am Samstagabend kann Defne kaum noch laufen. Aber sie ist [[glücklich]]. Sie ha
              []),
         word("wunderschön", "Adjektiv", "çok güzel, muhteşem", "sehr, sehr schön",
              [("Die Aussicht ist wunderschön.", "Manzara muhteşem."),
-              ("Was für ein wunderschöner Tag!", "Ne güzel bir gün!")],
+              ("Der Tag ist wunderschön.", "Gün çok güzel.")],
              []),
     ],
     "questions": [
@@ -1096,7 +1029,7 @@ Im [[Wartezimmer]] sitzen schon fünf Leute. Nach zwanzig Minuten ruft die Arzth
 
 Der Arzt hört ihre Lunge ab und schaut in ihren Hals. „Machen Sie bitte den Mund auf. Ja, der Hals ist rot. Sie haben eine [[Erkältung]]. Das ist nicht schlimm, aber Sie [[müssen|müssen]] ein paar Tage zu Hause bleiben.“
 
-„Darf ich arbeiten? Ich habe am Mittwoch einen wichtigen Termin.“
+„Darf ich arbeiten? Ich habe am Mittwoch einen Termin.“
 
 „Nein, Sie [[dürfen|dürfen]] diese Woche nicht arbeiten. Sie bekommen eine [[Krankmeldung]] für fünf Tage. Sie müssen viel schlafen und viel trinken — Tee mit Honig ist gut. Hier ist ein [[Rezept]] für [[Tabletten|Tablette]] gegen die Schmerzen. Nehmen Sie [[dreimal]] am Tag eine Tablette nach dem Essen.“
 
@@ -1112,47 +1045,13 @@ Auf dem Weg nach Hause holt Defne die Tabletten in der Apotheke. Am Abend schrei
 
 Defne antwortet: „Ich bin krank. Bring mir bitte Orangen mit! Und [[sei|sein]] [[vorsichtig]] — [[komm|kommen]] nicht zu nah, ich will dich nicht [[anstecken]].“
 
-Lena kommt mit einer Tüte Orangen und stellt sie vor die Tür. „Gute Besserung!“, ruft sie durch die Tür. „[[Ruh|ausruhen]] dich [[aus|ausruhen]]!“
+Lena kommt mit einer Tüte Orangen und Sie bleibt vor der Tür. „Gute Besserung!“, ruft sie. „[[Ruh|ausruhen]] dich [[aus|ausruhen]]!“
 """,
-    "grammar": [
-        grammar(
-            "müssen ve dürfen",
-            "müssen zorunluluğu, dürfen izni anlatır. nicht dürfen yasaktır (yapmamalısın); nicht müssen ise gerek olmadığını söyler.",
-            "ich muss/darf · du musst/darfst · er/sie muss/darf",
-            "Sie müssen ein paar Tage zu Hause bleiben.",
-            "Sie dürfen diese Woche nicht arbeiten.",
-            practice=[
-                ("Du ___ viel trinken.", ["musst", "muss", "müsst"]),
-                ("Hier ___ man nicht rauchen.", ["darf", "muss", "kann"], "Yasak: nicht dürfen."),
-            ],
-        ),
-        grammar(
-            "du ile emir kipi",
-            "Samimi hitapta emir için fiilin du biçimi alınır ve -st eki atılır. sein fiilinin emri sei'dir.",
-            "du kommst → Komm! · du nimmst → Nimm! · du bist → Sei!",
-            "Komm nicht zu nah!",
-            "Sei vorsichtig!",
-            practice=[
-                ("(trinken) ___ viel Tee!", ["Trink", "Trinkst", "Trinken"]),
-                ("(nehmen) ___ die Tabletten!", ["Nimm", "Nehm", "Nimmst"]),
-            ],
-        ),
-        grammar(
-            "wehtun ile ağrı anlatmak",
-            "Bir yerimizin ağrıdığını … tut weh (tekil) ya da … tun weh (çoğul) ile anlatırız. Ya da -schmerzen ekli isimlerle: Ich habe Kopfschmerzen.",
-            "Mein Kopf tut weh. · Meine Füße tun weh. · Ich habe Halsschmerzen.",
-            "Ihr Hals tut weh.",
-            "Ich habe Kopfschmerzen.",
-            practice=[
-                ("Mein Bauch ___ weh.", ["tut", "tun", "ist"]),
-                ("Meine Beine ___ weh.", ["tun", "tut", "sind"]),
-            ],
-        ),
-    ],
+    "grammar": ARZT,
     "words": [
         word("Kopfschmerzen", PL, "baş ağrısı", "Schmerzen im Kopf",
              [("Ich habe Kopfschmerzen.", "Başım ağrıyor."),
-              ("Laute Musik macht mir Kopfschmerzen.", "Yüksek müzik başımı ağrıtıyor.")],
+              ("Ich habe heute Kopfschmerzen.", "Bugün başım ağrıyor.")],
              ["Kopfschmerzen haben"],
              "Genellikle çoğul kullanılır.",
              article="die", plural="die Kopfschmerzen"),
@@ -1162,7 +1061,7 @@ Lena kommt mit einer Tüte Orangen und stellt sie vor die Tür. „Gute Besserun
              ["Halsschmerzen haben"],
              article="der", plural="die Hälse"),
         word("Fieber", N, "ateş", "eine zu hohe Temperatur des Körpers",
-             [("Das Kind hat hohes Fieber.", "Çocuğun yüksek ateşi var."),
+             [("Der Patient hat Fieber.", "Hastanın ateşi var."),
               ("Hast du Fieber?", "Ateşin var mı?")],
              ["Fieber haben", "Fieber messen"],
              article="das", plural="—"),
@@ -1225,11 +1124,11 @@ Lena kommt mit einer Tüte Orangen und stellt sie vor die Tür. „Gute Besserun
              article="die", plural="die Tabletten"),
         word("dreimal", "Adverb", "üç kez", "drei Mal",
              [("Nehmen Sie das dreimal am Tag.", "Bunu günde üç kez alın."),
-              ("Ich war schon dreimal in Berlin.", "Berlin'e üç kez gittim.")],
+              ("Ich gehe dreimal in der Woche schwimmen.", "Haftada üç kez yüzmeye giderim.")],
              ["dreimal am Tag"]),
         word("Besserung", F, "iyileşme", "der Weg zurück zur Gesundheit",
              [("Gute Besserung!", "Geçmiş olsun!"),
-              ("Ich wünsche dir gute Besserung.", "Sana acil şifalar dilerim.")],
+              ("Gute Besserung, Lena!", "Geçmiş olsun, Lena!")],
              ["Gute Besserung!"],
              article="die", plural="—"),
         word("sein", "Verb", "olmak", "existieren; einen Zustand haben",
@@ -1249,7 +1148,7 @@ Lena kommt mit einer Tüte Orangen und stellt sie vor die Tür. „Gute Besserun
              auxiliary="ist", past_participle="gekommen"),
         word("anstecken", "Verb", "bulaştırmak", "eine Krankheit an eine andere Person weitergeben",
              [("Ich will dich nicht anstecken.", "Sana bulaştırmak istemiyorum."),
-              ("Er hat seine Kollegen angesteckt.", "İş arkadaşlarına bulaştırdı.")],
+              ("Ich möchte meine Kollegen nicht anstecken.", "İş arkadaşlarıma bulaştırmak istemiyorum.")],
              [],
              auxiliary="hat", past_participle="angesteckt"),
         word("ausruhen", "Verb", "dinlenmek", "eine Pause machen, um wieder Kraft zu bekommen",
@@ -1295,15 +1194,15 @@ Am Montag sitzen Lena und Defne wieder im Café Rosa. Lena war am Wochenende bei
 
 „Und was habt ihr am Samstag gemacht?“
 
-„Am Samstagmorgen sind wir zum [[Hafen]] gegangen. Da haben wir eine [[Hafenrundfahrt]] gemacht. Das Boot ist an den großen [[Schiffen|Schiff]] vorbeigefahren — sie sind riesig! Dann haben wir Fischbrötchen [[gegessen|essen]]. Das ist typisch für Hamburg.“
+„Am Samstagmorgen sind wir zum [[Hafen]] gegangen. Da haben wir eine [[Hafenrundfahrt]] gemacht. Das Boot ist an den [[Schiffen|Schiff]] vorbeigefahren — sie sind riesig! Dann haben wir Fischbrötchen [[gegessen|essen]]. Das ist typisch für Hamburg.“
 
 „Fischbrötchen? Zum Frühstück?“
 
-„Nein, zum Mittagessen!“, lacht Lena. „Am Nachmittag haben wir die Elbphilharmonie [[besucht|besuchen]]. Von oben hat man einen tollen [[Blick]] über die ganze Stadt.“
+„Nein, zum Mittagessen!“, lacht Lena. „Am Nachmittag haben wir die Elbphilharmonie [[besucht|besuchen]]. Von oben hat man einen [[Blick]] über die ganze Stadt.“
 
 „Und am Abend?“
 
-„Am Abend hat Jonas mit seiner [[Band]] in einer kleinen Bar gespielt. Ich habe viele seiner Freunde [[kennengelernt|kennenlernen]]. Wir haben bis zwei Uhr [[gefeiert|feiern]].“
+„Am Abend hat Jonas mit seiner [[Band]] in einer Bar gespielt. Ich habe viele Freunde von Jonas [[kennengelernt|kennenlernen]]. Wir haben bis zwei Uhr [[gefeiert|feiern]].“
 
 „Wow! Und am Sonntag?“
 
@@ -1311,47 +1210,13 @@ Am Montag sitzen Lena und Defne wieder im Café Rosa. Lena war am Wochenende bei
 
 „Hast du [[Fotos gemacht|Fotos machen]]?“
 
-„Natürlich!“ Lena zeigt ihr Handy. Defne sieht das Wasser, die Schiffe, die rote Backsteinstadt und Jonas mit seiner Gitarre.
+„Natürlich!“ Lena zeigt ihr Handy. Defne sieht das Wasser, die Schiffe und Jonas mit seiner Gitarre.
 
 „Das sieht [[schön]] aus. Ich war noch nie in Hamburg.“
 
 „Dann fahren wir im Sommer zusammen hin! Jonas hat [[gesagt|sagen]], du bist [[herzlich]] willkommen.“
 """,
-    "grammar": [
-        grammar(
-            "Perfekt: haben + Partizip II",
-            "Konuşma dilinde geçmiş genellikle Perfekt ile anlatılır. haben ikinci sırada çekimlenir, Partizip II sona gider.",
-            "ge- + kök + -t (gemacht) · ge- + kök + -en (gegessen)",
-            "Wir haben Fischbrötchen gegessen.",
-            "Jonas hat mit seiner Band gespielt.",
-            practice=[
-                ("Ich ___ einen Kaffee getrunken.", ["habe", "bin", "hat"]),
-                ("Wir haben viele Fotos ___.", ["gemacht", "machen", "gemachen"]),
-            ],
-        ),
-        grammar(
-            "Perfekt: sein + Partizip II",
-            "Yer değiştirme (gehen, fahren, kommen) ya da durum değişikliği bildiren fiiller Perfekt'i sein ile kurar.",
-            "Ich bin gefahren. · Wir sind gegangen. · Er ist gekommen.",
-            "Ich bin am Freitag mit dem Zug gefahren.",
-            "Am Samstagmorgen sind wir zum Hafen gegangen.",
-            practice=[
-                ("Lena ___ nach Hamburg gefahren.", ["ist", "hat", "sind"]),
-                ("Wir ___ lange geschlafen.", ["haben", "sind", "ist"], "schlafen yer değiştirme bildirmez."),
-            ],
-        ),
-        grammar(
-            "Ayrılabilen ve -ieren fiillerin Partizip'i",
-            "Ayrılabilen fiillerde ge- ön ekle kök arasına girer. -ieren ile biten ve be-, ver- gibi ayrılmayan ön ek alan fiiller ge- almaz.",
-            "abholen → abgeholt · kennenlernen → kennengelernt · besuchen → besucht · studieren → studiert",
-            "Jonas hat mich am Bahnhof abgeholt.",
-            "Wir haben die Elbphilharmonie besucht.",
-            practice=[
-                ("Ich habe meine Mutter ___.", ["angerufen", "geanrufen", "anrufen"]),
-                ("Er hat in Hamburg ___.", ["studiert", "gestudiert", "studieren"]),
-            ],
-        ),
-    ],
+    "grammar": WOCHENENDE,
     "words": [
         word("Zug", M, "tren", "ein Fahrzeug auf Schienen für viele Menschen",
              [("Der Zug hat Verspätung.", "Tren rötar yaptı."),
@@ -1407,7 +1272,7 @@ Am Montag sitzen Lena und Defne wieder im Café Rosa. Lena war am Wochenende bei
              "be- ön eki ayrılmaz; Partizip'te ge- almaz.",
              auxiliary="hat", past_participle="besucht"),
         word("Blick", M, "manzara, bakış", "das, was man von einem Ort aus sehen kann",
-             [("Von hier hat man einen tollen Blick.", "Buradan harika bir manzara var."),
+             [("Der Blick von hier ist toll.", "Buradan manzara harika."),
               ("Das Zimmer hat einen Blick aufs Meer.", "Odanın deniz manzarası var.")],
              ["einen Blick auf"],
              article="der", plural="die Blicke"),
