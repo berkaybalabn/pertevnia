@@ -3,6 +3,7 @@ import re
 
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.models import F
 
 from core.curriculum import de, en  # paketler: en/a1.py, en/a2.py …
 from core.models import Question, ReadingPassage, Unit, VocabularyItem
@@ -26,9 +27,12 @@ def check_unit(language, data):
         raise CommandError(f"{name}: kelime sayısı 20–30 olmalı ({len(headwords)}).")
     if referenced != set(headwords):
         raise CommandError(f"{name}: hikâye ile kelime listesi uyuşmuyor: {referenced ^ set(headwords)}")
-    for note in data["grammar"]:
-        if not note.get("practice"):
-            raise CommandError(f"{name}: “{note['title']}” için alıştırma gerekli.")
+    if any("kind" in block for block in data["grammar"]):
+        check_standard(name, data["grammar"])
+    else:
+        for note in data["grammar"]:
+            if not note.get("practice"):
+                raise CommandError(f"{name}: “{note['title']}” için alıştırma gerekli.")
     for item in data["words"]:
         if len(item["examples"]) < 2:
             raise CommandError(f"{name}: “{item['word']}” için en az 2 örnek gerekli.")
@@ -37,19 +41,40 @@ def check_unit(language, data):
                 raise CommandError(f"{name}: “{item['word']}” için artikel ve çoğul gerekli.")
 
 
+def check_standard(name, blocks):
+    """Yeni dilbilgisi biçimi: diyalog, kural, IPA'lı örnekler ve cevap anahtarlı alıştırmalar."""
+    kinds = [block.get("kind") for block in blocks]
+    if kinds[0] != "dialogue" or "rule" not in kinds or kinds[-2:] != ["examples", "exercises"]:
+        raise CommandError(f"{name}: sıra diyalog, kural(lar), örnekler, alıştırmalar olmalı.")
+    samples, tasks = blocks[-2]["items"], blocks[-1]["items"]
+    if len(samples) < 6 or not all(item["ipa"] for item in samples):
+        raise CommandError(f"{name}: IPA'lı en az 6 örnek gerekli.")
+    if len(tasks) < 8 or not {"gap", "fix"} <= {task["type"] for task in tasks}:
+        raise CommandError(f"{name}: boşluk doldurma ve düzeltme içeren en az 8 alıştırma gerekli.")
+    if not all(task["answers"] for task in tasks):
+        raise CommandError(f"{name}: her alıştırmanın cevabı olmalı.")
+    for block in blocks:
+        if block.get("kind") == "rule" and any(len(row) != len(block["head"]) for row in block["rows"]):
+            raise CommandError(f"{name}: “{block['title']}” tablosunda sütun sayısı tutmuyor.")
+
+
 class Command(BaseCommand):
     help = "Başlangıç müfredatını yükler. Tekrar çalıştırmak güvenlidir; ilerlemeyi silmez."
 
     @transaction.atomic
     def handle(self, *args, **options):
         for language, module in CONTENT.items():
-            last = {}
+            last, tags = {}, set()
             for data in module.UNITS:
                 key = (data["level"], data["order"])
-                if key in last:
-                    raise CommandError(f"{language} {key}: aynı sırada iki ünite var.")
+                tag = (data["level"], data["theme_tag"])
+                if key in last or tag in tags:
+                    raise CommandError(f"{language} {key}: aynı sıra veya theme_tag iki kez kullanılmış.")
                 last[key] = True
+                tags.add(tag)
             final = {level: max(o for lv, o in last if lv == level) for level, _ in last}
+            # Üniteler yer değiştirebilsin diye eski sıra numaraları geçici olarak kenara alınır.
+            Unit.objects.filter(language=language).update(order=F("order") + 1000)
             for data in module.UNITS:
                 check_unit(language, data)
                 self._load_unit(language, data, is_checkpoint=data["order"] == final[data["level"]])
@@ -68,13 +93,13 @@ class Command(BaseCommand):
         unit, _ = Unit.objects.update_or_create(
             language=language,
             level=level,
-            order=data["order"],
+            theme_tag=data["theme_tag"],
             defaults={
+                "order": data["order"],
                 "title": data["title"],
-                "theme_tag": data["theme_tag"],
                 "story_content": data["story"].strip(),
                 "grammar_notes": [
-                    {**note, "practice": [
+                    note if "kind" in note else {**note, "practice": [
                         {**item, "options": shuffled(item["options"], item["prompt"])} for item in note["practice"]
                     ]}
                     for note in data["grammar"]

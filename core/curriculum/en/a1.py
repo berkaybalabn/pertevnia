@@ -13,11 +13,12 @@ from .. import (
     vocab_q,
     word,
 )
+from .a1_hello import HELLO
 
 U1 = {
     "order": 1,
     "level": "A1",
-    "title": "Leeds'te ilk hafta",
+    "title": "Leeds'te günlük hayat",
     "theme_tag": "daily-routine",
     "story": """
 Elif Kaya is twenty-six and she is a graphic designer. Three weeks ago she moved from İzmir to Leeds for a new job. Her flat is small, but it is [[quiet]] and very [[near]] the city centre.
@@ -38,7 +39,7 @@ This morning there is a knock at the door. It is Tom, her [[neighbour]] from the
 
 The design studio is always [[busy]] on Mondays. Elif and her new colleagues have a meeting at ten, and they [[sometimes]] have [[lunch]] together in a small café on the corner. She [[finishes|finish]] work at half past five.
 
-In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her mother in İzmir and goes to bed at eleven. Life in a new city is not easy yet, but her first weeks are going well.
+In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her mother in İzmir and goes to bed at eleven. Life in a new city is still a bit difficult, but her first weeks are going well.
 """,
     "grammar": [
         grammar(
@@ -78,7 +79,7 @@ In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her m
     "words": [
         word("get up", "phrasal verb", "yataktan kalkmak", "to leave your bed after sleeping",
              [("I get up at half past six.", "Altı buçukta kalkarım."),
-              ("He never gets up before ten on Sundays.", "Pazar günleri ondan önce hiç kalkmaz.")],
+              ("He never gets up before ten on Sundays.", "Pazar günleri saat ondan önce hiç kalkmaz.")],
              ["get up early", "get up late"],
              "“Wake up” uyanmak, “get up” yataktan çıkmaktır."),
         word("breakfast", "noun", "kahvaltı", "the first meal of the day",
@@ -97,7 +98,7 @@ In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her m
              "Amerikan İngilizcesinde “neighbor” yazılır."),
         word("early", "adjective", "erken", "before the usual or expected time",
              [("It is too early to call her.", "Onu aramak için çok erken."),
-              ("I like early mornings.", "Erken sabah saatlerini severim.")],
+              ("I like early mornings.", "Sabahın erken saatlerini severim.")],
              ["early morning", "an early start"],
              "Zarf olarak da aynı biçimde kullanılır: get up early."),
         word("late", "adjective", "geç, geç kalmış", "after the usual or expected time",
@@ -145,7 +146,7 @@ In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her m
              "Günlük dilde tek başına “dress” yerine “get dressed” denir."),
         word("always", "adverb", "her zaman", "every time; at all times",
              [("I always drink water with lunch.", "Öğle yemeğinde her zaman su içerim."),
-              ("She is always on time.", "O her zaman dakiktir.")],
+              ("She is always on time.", "Her zaman dakiktir.")],
              ["almost always", "as always"],
              "Ana fiilden önce, “be” fiilinden sonra gelir."),
         word("never", "adverb", "hiçbir zaman, asla", "not at any time",
@@ -204,7 +205,7 @@ In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her m
         vocab_q("Hurry! We are ___ for the film.", ["late", "lately", "early"]),
         grammar_q("My brother ___ coffee.", ["doesn't drink", "don't drink", "not drinks"], "He → doesn't + yalın fiil."),
         build_q("Cümleyi sıraya diz: gets up / usually / she / at seven",
-                "She usually gets up at seven.", "Sıklık zarfı ana fiilden önce gelir."),
+                "She usually gets up at seven. | Usually she gets up at seven.", "Sıklık zarfı ana fiilden önce gelir."),
         build_q("Soru kur: you / do / to work / walk", "Do you walk to work?"),
         vocab_q("I'm ___ hungry in the morning. I only drink coffee.", ["never", "always", "usually"]),
         vocab_q("Shh! The baby is sleeping. Please be ___.", ["quiet", "busy", "hungry"]),
@@ -1453,4 +1454,5 @@ They all [[celebrate]] until midnight.
     ],
 }
 
-UNITS = [U1, U2, U3, U4, U5, U6, U7, U8]
+# Sıra numarası listedeki yerden gelir; ilerleme theme_tag ile eşlendiği için kaydırmak güvenlidir.
+UNITS = [{**unit, "order": order} for order, unit in enumerate([HELLO, U1, U2, U3, U4, U5, U6, U7, U8], 1)]

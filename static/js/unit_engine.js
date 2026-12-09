@@ -177,9 +177,55 @@ function wordSteps() {
 
 /* ---------- 3. dilbilgisi ---------- */
 
+const EXERCISE_LABEL = { gap: "Boşluğu doldur", fix: "Hatayı düzelt", order: "Sözcükleri sıraya diz" };
+// Sunucudaki karşılaştırmayla aynı: harf büyüklüğü, noktalama ve boşluk farkı sayılmaz.
+const normalize = (text) => text.normalize("NFC").replace(/[’‘]/g, "'")
+  .replace(/[.,!?;:"„“”«»…()\-–—]+/g, " ").toLowerCase().split(/\s+/).filter(Boolean).join(" ");
+
+const ruleScreen = (...children) => ({ node: el("div", { class: "rule" }, children) });
+
+// Yeni standart: diyalog, tablolu kurallar, okunuşlu örnekler ve yazmalı alıştırmalar.
+const BLOCKS = {
+  dialogue: (block) => [ruleScreen(
+    el("p", { class: "q-sub" }, "Diyalog"),
+    el("p", {}, block.intro),
+    el("dl", { class: "dialogue" }, block.lines.map((line) => [
+      el("dt", {}, line.speaker),
+      el("dd", {}, el("span", { lang: unit.language }, line.text), el("small", {}, line.tr)),
+    ])))],
+  rule: (block) => [ruleScreen(
+    el("p", { class: "q-sub" }, "Kural"),
+    el("h2", {}, block.title),
+    block.intro ? el("p", {}, block.intro) : null,
+    block.rows.length ? el("div", { class: "table-scroll" }, el("table", { class: "rule-table" },
+      el("thead", {}, el("tr", {}, block.head.map((cell) => el("th", { scope: "col" }, cell)))),
+      el("tbody", {}, block.rows.map((row) => el("tr", {}, row.map((cell) => el("td", {}, cell))))))) : null,
+    block.notes.length ? el("ul", { class: "rule-notes" }, block.notes.map((note) => el("li", {}, note))) : null)],
+  examples: (block) => [ruleScreen(
+    el("p", { class: "q-sub" }, "Örnek cümleler"),
+    el("ul", { class: "rule-examples" }, block.items.map((item) => el("li", {},
+      el("span", { lang: unit.language }, item.text), " ", listenButton(item.text, unit.language),
+      el("small", { class: "ipa" }, item.ipa),
+      el("small", {}, item.tr)))))],
+  exercises: (block) => block.items.map((item) => questionStep({
+    sub: EXERCISE_LABEL[item.type],
+    prompt: item.prompt,
+    language: unit.language,
+    check: async (value) => ({
+      correct: item.answers.some((answer) => normalize(answer) === normalize(value)),
+      answer: item.answers[0],
+      explanation: item.explanation,
+    }),
+  })),
+};
+
 function grammarSteps() {
   const steps = [];
   unit.grammar.forEach((note) => {
+    if (note.kind) {
+      steps.push(...BLOCKS[note.kind](note));
+      return;
+    }
     steps.push({
       node: el("div", { class: "rule" },
         el("p", { class: "q-sub" }, "Dilbilgisi"),

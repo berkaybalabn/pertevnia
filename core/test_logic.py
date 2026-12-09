@@ -16,6 +16,7 @@ from .models import (
     Question,
     SpeakingSession,
     Unit,
+    UserUnitProgress,
     UserVocabProgress,
     VocabularyItem,
 )
@@ -118,8 +119,14 @@ class UnitFlowTests(ApiTestCase):
         self.assertEqual(wrong["answer"], question.correct_answer)
 
     def test_grammar_practice_is_sent_with_the_unit(self):
-        notes = self.get("api_unit", self.a1.pk).json()["grammar"]
+        # Eski biçim: her notun çoktan seçmeli alıştırması var (ikinci ünite önceki bitince açılır).
+        UserUnitProgress.objects.create(user=self.user, unit=self.a1, is_completed=True)
+        notes = self.get("api_unit", self.a2.pk).json()["grammar"]
         self.assertTrue(all(note["practice"] and note["practice"][0]["answer"] in note["practice"][0]["options"] for note in notes))
+        # Yeni standart: diyalog, kurallar, IPA'lı örnekler, cevap anahtarlı alıştırmalar.
+        blocks = self.get("api_unit", self.a1.pk).json()["grammar"]
+        self.assertEqual([blocks[0]["kind"], blocks[-2]["kind"], blocks[-1]["kind"]], ["dialogue", "examples", "exercises"])
+        self.assertTrue(all(item["answers"] for item in blocks[-1]["items"]))
 
     def test_short_or_repeated_speaking_is_rejected(self):
         self.assertEqual(self.post("api_unit_speaking", self.a1.pk, text="Hello there").status_code, 400)

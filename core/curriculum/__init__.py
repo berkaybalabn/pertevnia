@@ -4,8 +4,11 @@ Biçim kuralları:
 - Hikâyede hedef kelimeler [[başlık]] veya [[metindeki biçim|başlık]] olarak işaretlenir.
 - Çoktan seçmeli sorularda ilk şık doğru cevaptır; yükleyici şıkları karıştırır.
 - Yazarak cevaplanan sorularda kabul edilen biçimler " | " ile ayrılır.
-- Her dil bir pakettir (en/, de/); her seviye kendi dosyasındadır ve UNITS listesi sırayla 8 ünite içerir.
+- Her dil bir pakettir (en/, de/); her seviye kendi dosyasındadır ve UNITS listesi sırayla ünitelerini içerir.
   Seviyenin son ünitesi checkpoint sayılır.
+- Ünitenin kimliği (dil, seviye, theme_tag) üçlüsüdür; etiketi değiştirme. Sıra değişebilir, ilerleme korunur.
+- Dilbilgisi iki biçimde olabilir. Yeni standart (tercih edilen): dialogue, rule (birden çok), examples
+  (en az 6, IPA'lı) ve exercises (en az 8; gap ve fix içerir). Henüz yenilenmeyen üniteler grammar() kullanır.
 """
 
 
@@ -82,3 +85,40 @@ def reading_q(prompt, options, explanation=""):
 def speaking_q(prompt, criteria):
     """criteria: AI değerlendirmesinin bakacağı ölçüt."""
     return _question("speaking_prompt", prompt, criteria)
+
+
+# --- yeni dilbilgisi standardı ---
+
+def dialogue(intro, *lines):
+    """lines: (konuşan, cümle, Türkçesi)"""
+    return {"kind": "dialogue", "intro": intro, "lines": [{"speaker": s, "text": t, "tr": tr} for s, t, tr in lines]}
+
+
+def rule(title, intro="", head=(), rows=(), notes=()):
+    return {"kind": "rule", "title": title, "intro": intro, "head": list(head),
+            "rows": [list(row) for row in rows], "notes": list(notes)}
+
+
+def examples(*items):
+    """items: (cümle, IPA, Türkçesi)"""
+    return {"kind": "examples", "items": [{"text": t, "ipa": ipa, "tr": tr} for t, ipa, tr in items]}
+
+
+def exercises(*items):
+    return {"kind": "exercises", "items": list(items)}
+
+
+def _exercise(kind, prompt, answers, why):
+    return {"type": kind, "prompt": prompt, "answers": list(answers), "explanation": why}
+
+
+def gap(prompt, *answers, why=""):
+    return _exercise("gap", prompt, answers, why)
+
+
+def fix(sentence, *answers, why=""):
+    return _exercise("fix", sentence, answers, why)
+
+
+def reorder(words, *answers, why=""):
+    return _exercise("order", words, answers, why)

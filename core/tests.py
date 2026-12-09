@@ -9,7 +9,7 @@ from django.urls import reverse
 from accounts.models import User
 
 from . import rls
-from .models import PointEvent, Question, ReadingPassage, Unit, VocabularyItem
+from .models import PointEvent, Question, ReadingPassage, Unit, UserUnitProgress, VocabularyItem
 
 
 class DashboardTests(TestCase):
@@ -67,13 +67,32 @@ class SeedCurriculumTests(TestCase):
         call_command("seed_curriculum", stdout=StringIO())
         self.assertEqual(self.counts(), before)
 
+    def test_inserting_a_unit_keeps_progress(self):
+        # Yeni Ünite 1 eklenmeden önceki duruma dön: eski üniteler 1–8, ilerleme eski Ünite 1'de.
+        Unit.objects.filter(language="en", level="A1", theme_tag="introductions").delete()
+        old_units = Unit.objects.filter(language="en", level="A1").order_by("order")
+        for unit in old_units:
+            Unit.objects.filter(pk=unit.pk).update(order=unit.order - 1)
+        routine = Unit.objects.get(language="en", level="A1", theme_tag="daily-routine")
+        self.assertEqual(routine.order, 1)
+        user = User.objects.create_user("deniz", "d@example.com", "x-Test-parola-1")
+        UserUnitProgress.objects.create(user=user, unit=routine, is_completed=True)
+        words = routine.vocabularies.count()
+        call_command("seed_curriculum", stdout=StringIO())
+        routine.refresh_from_db()
+        self.assertEqual(routine.order, 2)
+        self.assertEqual(routine.vocabularies.count(), words)
+        self.assertTrue(UserUnitProgress.objects.filter(user=user, unit=routine, is_completed=True).exists())
+        self.assertEqual(Unit.objects.get(language="en", level="A1", order=1).theme_tag, "introductions")
+
     def test_every_unit_is_complete(self):
-        self.assertEqual(Unit.objects.count(), 48)
+        self.assertEqual(Unit.objects.count(), 49)
         for language in ("en", "de"):
             for level in ("A1", "A2", "B1"):
                 units = Unit.objects.filter(language=language, level=level)
-                self.assertEqual(units.count(), 8, (language, level))
-                self.assertEqual(list(units.filter(is_checkpoint=True).values_list("order", flat=True)), [8])
+                size = 9 if (language, level) == ("en", "A1") else 8
+                self.assertEqual(units.count(), size, (language, level))
+                self.assertEqual(list(units.filter(is_checkpoint=True).values_list("order", flat=True)), [size])
         for unit in Unit.objects.all():
             skills = list(unit.questions.values_list("skill_type", flat=True))
             self.assertEqual(len(skills), 15, unit)

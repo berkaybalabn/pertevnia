@@ -528,3 +528,15 @@ body.in-lesson .page { padding-top: 0; padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .confetti { display: none; }
 }
+
+/* --- dilbilgisi: diyalog ve tablolar --- */
+.dialogue { display: grid; grid-template-columns: auto 1fr; gap: .6rem .9rem; margin: 0; }
+.dialogue dt { font-weight: 700; }
+.dialogue dd { margin: 0; }
+.dialogue small, .rule-examples li small { display: block; color: var(--muted); }
+.table-scroll { overflow-x: auto; margin: .75rem 0; }
+.rule-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.rule-table th, .rule-table td { padding: .5rem .6rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.rule-table th { font-weight: 700; }
+.rule-notes { padding-left: 1.2rem; }
+.rule-notes li { margin-bottom: .4rem; }
