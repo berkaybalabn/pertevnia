@@ -20,3 +20,12 @@ Dilbilgisi yeni standartla yazıldı (`core/curriculum/en/a1_grammar2.py`). Okun
 ## A2 Ünite 2: should, rahatsızlıklar, birinci koşul
 - Eksik: should'un -s ve to almaması, soruda do yok, should ≠ must, rahatsızlık kalıpları (My feet hurt, feel + sıfat), if cümlesinde will yok ve virgül kuralı, advice sayılamaz.
 - Hata: önceki hâlinde "since" ile present perfect (A2 6) örtük olarak vardı; bu ünitede "yesterday ile past simple" alıştırmasına çevrildi.
+
+# 3. paket (EN A2 3–8)
+Kod: `core/curriculum/en/a2_grammar1.py`, `a2_grammar2.py`.
+- A2 3 (be going to, will, have to): eksikler: kanıta dayalı tahmin, will + plan farkı (karar anı), olumlu kısa cevapta kısaltma yok, don't have to ≠ mustn't, had to / did you have to.
+- A2 4 (karşılaştırma): -er yazım kuralları (ikizleşme, y → ier, sessiz e), iki heceli istisnalar (quiet, narrow), çift karşılaştırma hatası (more bigger), the zorunluluğu, in/of ile grup, as … as ve the same as / different from.
+- A2 5 (past continuous): when/while ayrımı, durum fiillerinin continuous olmaması, last ve ago'nun birlikte kullanılmaması.
+- A2 6 (present perfect): been ≠ gone, ever/never/already/just/yet yeri, yesterday/in 2010 ile past simple, deneyim + ayrıntı akışı.
+- A2 7 (too/enough/zarf/be able to): too ≠ very, enough yeri, good → well, hard ≠ hardly, could ≠ was able to.
+- A2 8 (birinci koşul): if sonrası will yok, unless zaten olumsuz, when/as soon as sonrası present simple, might.

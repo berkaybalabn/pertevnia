@@ -14,6 +14,8 @@ from .. import (
     word,
 )
 from .a1_grammar2 import HEALTH, TRAVEL
+from .a2_grammar1 import COMPARE, LOST, PLANS
+from .a2_grammar2 import EXPERIENCES, FITNESS, FUTURE_IF
 
 U1 = {
     "order": 1,
@@ -368,41 +370,7 @@ On the bus home she felt both excited and [[nervous]]. What if she wasn't good e
 
 Well, to the Monday after four more weeks of the call centre. But still — it was a [[start]].
 """,
-    "grammar": [
-        grammar(
-            "be going to: planlar",
-            "Önceden karar verilmiş planlar ve niyetler için am/is/are going to + yalın fiil kullanılır.",
-            "I'm going to + fiil · Are you going to …? · She isn't going to …",
-            "I'm going to hand in my notice on Monday.",
-            "What are you going to do first?",
-            practice=[
-                ("Next year I ___ study German.", ["'m going to", "going to", "am go to"]),
-                ("___ you going to tell your boss?", ["Are", "Do", "Will"]),
-            ],
-        ),
-        grammar(
-            "will: tahmin, söz ve o an verilen karar",
-            "Geleceğe dair tahminler, sözler ve konuşma anında verilen kararlar için will + yalın fiil kullanılır.",
-            "I'll … · You'll be fine. · Will you …? · won't = will not",
-            "We'll train you. You'll be fine.",
-            "Will you need new clothes?",
-            practice=[
-                ("Don't worry, I ___ help you.", ["'ll", "'m going", "am"]),
-                ("I think it ___ rain tomorrow. The sky is clear.", ["won't", "isn't going", "doesn't"]),
-            ],
-        ),
-        grammar(
-            "have to: zorunluluk",
-            "Kurallar ya da durumların gerektirdiği zorunluluklar için have to / has to kullanılır.",
-            "I have to … · She has to … · Do you have to …? · don't have to = gerek yok",
-            "I have to work there for four more weeks.",
-            "You don't have to wear a suit.",
-            practice=[
-                ("She ___ start work at eight.", ["has to", "have to", "has"]),
-                ("It's Sunday. You ___ get up early.", ["don't have to", "have to", "doesn't have to"]),
-            ],
-        ),
-    ],
+    "grammar": PLANS,
     "words": [
         word("shift", "noun", "vardiya", "a period of time when a group of people work",
              [("I work the night shift.", "Gece vardiyasında çalışıyorum."),
@@ -532,41 +500,7 @@ The third flat was in a quiet street fifteen minutes' walk from the agency. It w
 
 On Monday she called the agent, paid the [[deposit]] and signed the [[contract]]. She could [[move in]] on the first of April. That evening she started putting her books into [[boxes|box]] — slowly, because it was still three weeks away — and she felt happier than she expected. It wasn't the [[largest]] flat in Leeds, but it was going to be home.
 """,
-    "grammar": [
-        grammar(
-            "Karşılaştırma: -er / more",
-            "Kısa sıfatlara -er, uzun sıfatlara more getirilir. Ardından than kullanılır. good → better, bad → worse.",
-            "bigger than · more modern than · better than",
-            "It was much bigger and brighter than the first one.",
-            "The bedroom was smaller than her bathroom.",
-            practice=[
-                ("This flat is ___ than my old one.", ["bigger", "more big", "biggest"]),
-                ("The city centre is ___ than the suburbs.", ["more expensive", "expensiver", "most expensive"]),
-            ],
-        ),
-        grammar(
-            "En üstünlük: the -est / the most",
-            "Bir grubun içindeki en uç değeri the -est ya da the most ile söyleriz. good → the best.",
-            "the biggest · the most comfortable · the best",
-            "It was the smallest flat she had ever seen.",
-            "The rent was the cheapest of the three.",
-            practice=[
-                ("It's the ___ building in the street.", ["oldest", "older", "most old"]),
-                ("This is the ___ restaurant in town.", ["best", "goodest", "better"]),
-            ],
-        ),
-        grammar(
-            "(not) as … as",
-            "İki şeyin eşit olduğunu as + sıfat + as ile, eşit olmadığını not as … as ile söyleriz.",
-            "as big as · not as modern as",
-            "It wasn't as modern as the first one.",
-            "My new flat is as quiet as my old one.",
-            practice=[
-                ("Leeds isn't as big ___ London.", ["as", "than", "like"]),
-                ("Hangisi doğru?", ["It's not as cheap as the other one.", "It's not as cheaper as the other one.", "It's not so cheap than the other one."]),
-            ],
-        ),
-    ],
+    "grammar": COMPARE,
     "words": [
         word("landlord", "noun", "ev sahibi", "a person who rents a house or flat to other people",
              [("The landlord wants more rent.", "Ev sahibi daha çok kira istiyor."),
@@ -713,41 +647,7 @@ Deniz almost cried. “Thank you so much. Can I give you something — a [[rewar
 
 On the bus home she felt both [[silly]] and [[lucky]]. She had blocked her bank card for nothing, and now she had to wait five days for a new one. But she had her grandmother's photo back, and that was the most important thing. From then on, she bought her coffee from Mr Patel every morning — and she always [[zipped up|zip up]] her bag.
 """,
-    "grammar": [
-        grammar(
-            "Past continuous",
-            "Geçmişte belli bir anda devam eden eylemleri anlatır. was/were + fiil-ing ile yapılır.",
-            "I was walking · They were hurrying · Were you talking …?",
-            "At half past five she was walking to the bus stop.",
-            "Everyone was hurrying home.",
-            practice=[
-                ("At eight o'clock I ___ dinner.", ["was having", "were having", "had having"]),
-                ("What ___ you doing when I called?", ["were", "was", "did"]),
-            ],
-        ),
-        grammar(
-            "Past continuous + past simple: when / while",
-            "Uzun süren arka plan eylemi past continuous, onu kesen kısa olay past simple ile anlatılır. while genellikle uzun eylemle, when kısa eylemle kullanılır.",
-            "I was walking when I saw … · While she was calling, he searched …",
-            "I was talking to the owner while he was making my coffee.",
-            "Mr Patel was locking the door when he saw Deniz.",
-            practice=[
-                ("I was cooking when the phone ___.", ["rang", "was ringing", "rings"]),
-                ("___ I was waiting for the bus, it started to rain.", ["While", "When I", "During"]),
-            ],
-        ),
-        grammar(
-            "Geçmişte son kez: When did you last …?",
-            "Bir şeyin en son ne zaman olduğunu When did you last + yalın fiil ile sorarız.",
-            "When did you last see it? · I last saw it at lunchtime.",
-            "When did you last have it?",
-            "I last saw it in the café.",
-            practice=[
-                ("When did you last ___ your keys?", ["see", "saw", "seen"]),
-                ("I ___ saw him on Monday.", ["last", "lastly", "at last"]),
-            ],
-        ),
-    ],
+    "grammar": LOST,
     "words": [
         word("slippery", "adjective", "kaygan", "wet or smooth, so it is difficult to walk on",
              [("Be careful, the floor is slippery.", "Dikkat et, yer kaygan."),
@@ -893,41 +793,7 @@ After the meeting Marcus [[whispered|whisper]], “You've only worked here for s
 
 “Maybe you've never asked,” Deniz said with a smile.
 """,
-    "grammar": [
-        grammar(
-            "Present perfect: deneyimler",
-            "Hayatımızda bir zaman yaşadığımız deneyimleri, ne zaman olduğunu söylemeden have/has + 3. hâl ile anlatırız.",
-            "I've been to … · She has seen … · I've never …",
-            "I've been to Iceland twice.",
-            "I've never been to Asia.",
-            practice=[
-                ("I ___ to Paris three times.", ["have been", "have gone", "was"]),
-                ("She ___ never eaten sushi.", ["has", "have", "is"]),
-            ],
-        ),
-        grammar(
-            "Have you ever …?",
-            "Hayatın herhangi bir anındaki deneyimi Have you ever + 3. hâl ile sorarız. Ne zaman olduğunu anlatırken past simple'a geçeriz.",
-            "Have you ever …? – Yes, I have. I went there in 2019.",
-            "Have you ever eaten raw fish?",
-            "Have you ever been to Greece? – Yes, my family went to Rhodes when I was twelve.",
-            practice=[
-                ("Have you ever ___ a horse?", ["ridden", "rode", "ride"]),
-                ("Yes, I have. I ___ there last year.", ["went", "have gone", "have been"], "Belirli bir zaman varsa past simple kullanılır."),
-            ],
-        ),
-        grammar(
-            "already / just / yet",
-            "just = az önce, already = beklenenden önce (olumlu), yet = henüz (olumsuz ve soru, cümle sonunda).",
-            "I've just … · She's already … · Have you … yet? · I haven't … yet.",
-            "You've just given me an idea.",
-            "You've already got a free trip.",
-            practice=[
-                ("I haven't booked the hotel ___.", ["yet", "already", "just"]),
-                ("Have you finished ___?", ["yet", "already", "just"]),
-            ],
-        ),
-    ],
+    "grammar": EXPERIENCES,
     "words": [
         word("bathe", "verb", "yıkanmak, suya girmek", "to swim or wash in natural water",
              [("We bathed in a hot spring.", "Bir kaplıcada yıkandık."),
@@ -1070,41 +936,7 @@ After nine weeks the group ran its first 5K in the park. Deniz finished in thirt
 
 “It's a special [[occasion]],” he said. “You've earned it.”
 """,
-    "grammar": [
-        grammar(
-            "too + sıfat / sıfat + enough",
-            "too bir şeyin gereğinden fazla olduğunu (olumsuz sonuç) anlatır ve sıfattan önce gelir. enough yeterliliği anlatır ve sıfattan sonra gelir.",
-            "too tired · not fast enough · enough + isim",
-            "She was too tired to do anything.",
-            "I'm not fast enough.",
-            practice=[
-                ("This coffee is ___ hot to drink.", ["too", "enough", "very enough"]),
-                ("He isn't tall ___ to play basketball.", ["enough", "too", "so"]),
-            ],
-        ),
-        grammar(
-            "Zarflar: -ly",
-            "Bir eylemin nasıl yapıldığını zarfla anlatırız. Çoğu sıfata -ly eklenir. good → well, fast → fast, hard → hard.",
-            "slow → slowly · gentle → gently · careful → carefully · good → well",
-            "The beginners' group runs very slowly.",
-            "We start gently.",
-            practice=[
-                ("Please drive ___.", ["carefully", "careful", "carefuly"]),
-                ("She plays tennis very ___.", ["well", "good", "goodly"]),
-            ],
-        ),
-        grammar(
-            "be able to",
-            "can'in yerine kullanılabilir; özellikle gelecek zaman ve should/will gibi yardımcılardan sonra zorunludur.",
-            "will be able to · should be able to · wasn't able to",
-            "You should be able to talk while you run.",
-            "In nine weeks you'll be able to run five kilometres.",
-            practice=[
-                ("After the course, you'll ___ swim 500 metres.", ["be able to", "can", "able"]),
-                ("I ___ able to come yesterday. Sorry!", ["wasn't", "didn't", "couldn't"]),
-            ],
-        ),
-    ],
+    "grammar": FITNESS,
     "words": [
         word("fit", "adjective", "formda", "healthy and strong because you exercise",
              [("I want to get fit this year.", "Bu yıl forma girmek istiyorum."),
@@ -1242,41 +1074,7 @@ In September they [[proposed|propose]] their plan to head office: a new “Slow 
 
 On her way home, Deniz looked at the Leeds sky — grey, as usual — and thought about the coral reefs she had never seen. She didn't know if their small plan would really change anything. But if everyone does a little, she thought, maybe it will make a [[difference]].
 """,
-    "grammar": [
-        grammar(
-            "First conditional",
-            "Gelecekte gerçekleşmesi olası bir koşulu ve sonucunu anlatır. if cümlesinde simple present, ana cümlede will kullanılır.",
-            "If + present simple, … will + fiil",
-            "If we switch off the lights at night, the bill will go down.",
-            "If we stop people flying, we'll lose all our customers.",
-            practice=[
-                ("If it ___ tomorrow, we'll stay at home.", ["rains", "will rain", "rained"]),
-                ("If you recycle more, you ___ less rubbish.", ["'ll produce", "produce will", "produced"]),
-            ],
-        ),
-        grammar(
-            "might ile olasılık",
-            "Emin olmadığımız olasılıklar için might + yalın fiil kullanılır. will'den daha az kesindir.",
-            "might + fiil · might not + fiil",
-            "Some customers might try them.",
-            "Some of these places might not exist in fifty years.",
-            practice=[
-                ("Take an umbrella. It ___ rain later.", ["might", "might to", "mights"]),
-                ("I'm not sure. I ___ come to the party.", ["might not", "don't might", "mightn't to"]),
-            ],
-        ),
-        grammar(
-            "unless ve as soon as",
-            "unless = if … not anlamındadır. as soon as = -er -mez. İkisinden sonra da gelecek için simple present kullanılır.",
-            "unless + present · as soon as + present, … will …",
-            "Unless we act now, the reefs will disappear.",
-            "I'll call you as soon as I get home.",
-            practice=[
-                ("We'll miss the train ___ we leave now.", ["unless", "if", "as soon as"]),
-                ("I'll email you as soon as I ___ the results.", ["get", "will get", "got"]),
-            ],
-        ),
-    ],
+    "grammar": FUTURE_IF,
     "words": [
         word("branch", "noun", "şube", "one of the offices or shops of a large company",
              [("The bank has a branch in every town.", "Bankanın her kasabada şubesi var."),

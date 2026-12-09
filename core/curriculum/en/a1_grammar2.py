@@ -389,7 +389,7 @@ TRAVEL = [
         fix("Because I was tired, so I went to bed.", "Because I was tired, I went to bed.", "I was tired, so I went to bed.",
             why="because ve so aynı cümlede birlikte kullanılmaz."),
         fix("Who did call you?", "Who called you?", why="Özne sorusunda did kullanılmaz."),
-        reorder("didn't / the / why / you / call / me / ?", "Why didn't you call me?"),
+        reorder("didn't / why / you / call / me / ?", "Why didn't you call me?"),
         reorder("so / we / cancelled / the / flight / was / took a train", "The flight was cancelled, so we took a train."),
     ),
 ]
