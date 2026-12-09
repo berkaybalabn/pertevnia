@@ -1,15 +1,16 @@
 import { api, button, celebratePoints, confetti, el, fail, show } from "./dom.js";
 import { feedbackView, headword, listenButton, listenPair, speechInput, wordDetails } from "./components.js";
 import { playLesson, questionStep, shuffle } from "./lesson.js";
+import { matches } from "./answers.js";
 
 const root = document.getElementById("app");
 const unitId = root.dataset.unit;
 let unit;
 
 const LESSONS = [
-  { key: "story", field: "story_read", title: "Hikâye", about: "Konuyu kısa bir öyküyle, parça parça oku." },
+  { key: "grammar", field: "grammar_done", title: "Dilbilgisi", about: "Konuyu diyalogda gör, kuralı öğren, alıştırmalarla pekiştir." },
   { key: "words", field: "words_done", title: "Kelimeler", about: "Ünitenin kelimelerini kart kart öğren ve hemen dene." },
-  { key: "grammar", field: "grammar_done", title: "Dilbilgisi", about: "Kuralı gör, ardından kısa alıştırmalarla pekiştir." },
+  { key: "story", field: "story_read", title: "Hikâye", about: "Öğrendiklerini bir öyküde gör, parça parça oku." },
   { key: "exam", field: "completed", title: "Ünite sınavı", about: "Soru soru ilerle; %80 ve konuşma göreviyle ünite biter." },
 ];
 
@@ -53,6 +54,7 @@ function doneScreen(title, text, extra) {
       el("div", { class: "done-badge", "aria-hidden": "true" }, "✓"),
       el("h2", {}, title), el("p", {}, text), extra ?? null),
     cta: "Üniteye dön",
+    tail: true,
   };
 }
 
@@ -116,7 +118,7 @@ function storySteps() {
   }));
   steps[steps.length - 1].cta = "Hikâyeyi bitir";
   steps.push({
-    ...doneScreen("Hikâye tamam", "Sırada ünitenin kelimeleri var."),
+    ...doneScreen("Hikâye tamam", "Artık ünite sınavına hazırsın."),
     onShow: () => finishLesson("story").catch(() => {}),
   });
   return steps;
@@ -169,7 +171,7 @@ function wordSteps() {
     shuffle(group).slice(0, 2).forEach((word, j) => steps.push(wordQuiz(word, pool, j % 2 === 1)));
   }
   steps.push({
-    ...doneScreen("Kelimeler tamam", `${pool.length} kelimeyi gördün. Hepsi Kelimeler bölümünde tekrar için seni bekliyor.`),
+    ...doneScreen("Kelimeler tamam", `${pool.length} kelimeyi gördün. Sırada bunları bir öyküde okumak var.`),
     onShow: () => finishLesson("words").catch(() => {}),
   });
   return steps;
@@ -178,10 +180,6 @@ function wordSteps() {
 /* ---------- 3. dilbilgisi ---------- */
 
 const EXERCISE_LABEL = { gap: "Boşluğu doldur", fix: "Hatayı düzelt", order: "Sözcükleri sıraya diz" };
-// Sunucudaki karşılaştırmayla aynı: harf büyüklüğü, noktalama ve boşluk farkı sayılmaz.
-const normalize = (text) => text.normalize("NFC").replace(/[’‘]/g, "'")
-  .replace(/[.,!?;:"„“”«»…()\-–—]+/g, " ").toLowerCase().split(/\s+/).filter(Boolean).join(" ");
-
 const ruleScreen = (...children) => ({ node: el("div", { class: "rule" }, children) });
 
 // Yeni standart: diyalog, tablolu kurallar, okunuşlu örnekler ve yazmalı alıştırmalar.
@@ -212,7 +210,7 @@ const BLOCKS = {
     prompt: item.prompt,
     language: unit.language,
     check: async (value) => ({
-      correct: item.answers.some((answer) => normalize(answer) === normalize(value)),
+      correct: matches(value, item.answers),
       answer: item.answers[0],
       explanation: item.explanation,
     }),
@@ -244,7 +242,7 @@ function grammarSteps() {
     })));
   });
   steps.push({
-    ...doneScreen("Dilbilgisi tamam", "Artık ünite sınavına hazırsın."),
+    ...doneScreen("Dilbilgisi tamam", "Sırada ünitenin kelimeleri var."),
     onShow: () => finishLesson("grammar").catch(() => {}),
   });
   return steps;
@@ -265,7 +263,7 @@ function examSteps() {
     node: el("div", { class: "lesson-intro" },
       el("p", { class: "q-sub" }, "Ünite sınavı"),
       el("h2", {}, `${unit.exam.length} soru ve bir konuşma görevi`),
-      el("p", {}, "Her soruyu cevaplayınca doğrusunu hemen görürsün. Üniteyi bitirmek için en az %80 alman ve konuşma görevini yapman gerekir."),
+      el("p", {}, "Şıkka dokununca cevabın kontrol edilir. Yanlış yaptığın sorular sonda yeniden gelir; puanın ilk cevaplarına göre hesaplanır. Üniteyi bitirmek için en az %80 ve konuşma görevi gerekir."),
       unit.progress.exam_score ? el("p", { class: "muted" }, `Şimdiye kadarki en iyi puanın: %${unit.progress.exam_score}`) : null),
     cta: "Başla",
   }];
@@ -280,7 +278,7 @@ function examSteps() {
       language: unit.language,
       placeholder: typed ? "Cümleyi yaz" : undefined,
       check: async (value) => {
-        answers[question.id] = value;
+        if (!(question.id in answers)) answers[question.id] = value; // puan ilk cevaba göre
         return api(`units/${unitId}/answer/`, { question: question.id, answer: value });
       },
     }));
@@ -292,7 +290,7 @@ function examSteps() {
     examData = await api(`units/${unitId}/exam/`, { answers });
     unit.progress = examData.progress;
   }, () => examData, result));
-  steps.push({ node: result, cta: "Üniteye dön", onShow: () => renderResult(result, examData) });
+  steps.push({ node: result, cta: "Üniteye dön", tail: true, onShow: () => renderResult(result, examData) });
   return steps;
 }
 
@@ -324,6 +322,7 @@ function speakingStep(submitExam, getExam, result) {
           unit.progress.speaking_completed ? el("p", { class: "muted" }, "Bu görevi daha önce tamamladın; istersen yeniden deneyebilirsin.") : null,
           input.node, send, answer)
       : el("p", {}, "Bu ünitede konuşma görevi yok."),
+    tail: true,
     cta: "Sınavı bitir",
     onShow: async (refresh) => {
       refreshStep = refresh;

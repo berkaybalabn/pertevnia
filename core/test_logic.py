@@ -16,7 +16,6 @@ from .models import (
     Question,
     SpeakingSession,
     Unit,
-    UserUnitProgress,
     UserVocabProgress,
     VocabularyItem,
 )
@@ -119,10 +118,11 @@ class UnitFlowTests(ApiTestCase):
         self.assertEqual(wrong["answer"], question.correct_answer)
 
     def test_grammar_practice_is_sent_with_the_unit(self):
-        # Eski biçim: her notun çoktan seçmeli alıştırması var (ikinci ünite önceki bitince açılır).
-        UserUnitProgress.objects.create(user=self.user, unit=self.a1, is_completed=True)
-        notes = self.get("api_unit", self.a2.pk).json()["grammar"]
-        self.assertTrue(all(note["practice"] and note["practice"][0]["answer"] in note["practice"][0]["options"] for note in notes))
+        # Henüz yenilenmeyen ünitelerde (eski biçim) her notun çoktan seçmeli alıştırması var.
+        for unit in Unit.objects.all():
+            for note in unit.grammar_notes:
+                if "kind" not in note:
+                    self.assertTrue(note["practice"] and note["practice"][0]["answer"] in note["practice"][0]["options"], unit)
         # Yeni standart: diyalog, kurallar, IPA'lı örnekler, cevap anahtarlı alıştırmalar.
         blocks = self.get("api_unit", self.a1.pk).json()["grammar"]
         self.assertEqual([blocks[0]["kind"], blocks[-2]["kind"], blocks[-1]["kind"]], ["dialogue", "examples", "exercises"])
@@ -141,6 +141,19 @@ class UnitFlowTests(ApiTestCase):
         self.assertTrue(matches("she usually gets up at seven", "She usually gets up at seven."))
         self.assertTrue(matches("He didn’t catch the train", "He didn't catch the train. | He did not catch the train."))
         self.assertFalse(matches("", "x"))
+        # Yabancı aksan, kısaltma ve 's farkı sayılmaz; Almanca ü/ö/ä farkı sayılır.
+        self.assertTrue(matches("Lucia is not British", "Lucía isn't British."))
+        self.assertTrue(matches("Lucia isnt British", "Lucía isn't British."))
+        self.assertTrue(matches("What is your name", "What's your name?"))
+        self.assertTrue(matches("She has got a car", "She's got a car."))
+        self.assertTrue(matches("I cannot swim", "I can't swim."))
+        self.assertTrue(matches("Izmir is big", "İzmir is big."))
+        self.assertTrue(matches("Strasse", "Straße"))
+        self.assertFalse(matches("schon", "schön"))
+        self.assertFalse(matches("She is got a car", "She has got a car."))
+        self.assertFalse(matches("Yes, I'm.", "Yes, I am."))
+        self.assertFalse(matches("Yes, there's.", "Yes, there is."))
+        self.assertTrue(matches("No, I'm not.", "No, I am not. | No, I'm not."))
 
 
 class PlacementTests(ApiTestCase):

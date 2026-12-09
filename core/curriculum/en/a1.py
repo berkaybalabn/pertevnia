@@ -13,6 +13,7 @@ from .. import (
     vocab_q,
     word,
 )
+from .a1_grammar import FAMILY, FOOD, FREE_TIME, ROUTINE, TOWN
 from .a1_hello import HELLO
 
 U1 = {
@@ -21,11 +22,11 @@ U1 = {
     "title": "Leeds'te günlük hayat",
     "theme_tag": "daily-routine",
     "story": """
-Elif Kaya is twenty-six and she is a graphic designer. Three weeks ago she moved from İzmir to Leeds for a new job. Her flat is small, but it is [[quiet]] and very [[near]] the city centre.
+Elif Kaya is twenty-six and she is a graphic designer. She is from İzmir, but now she lives in Leeds. Her flat is small, but it is [[quiet]] and very [[near]] the city centre.
 
 On weekdays Elif [[usually]] [[gets up|get up]] at seven. She has a quick [[shower]], [[gets dressed|get dressed]] and goes into the [[kitchen]]. She [[always]] has [[breakfast]] at home: toast, an egg and a cup of strong tea. She is [[never]] very [[hungry]] in the morning, so she eats slowly and reads the news on her phone.
 
-This morning there is a knock at the door. It is Tom, her [[neighbour]] from the flat upstairs.
+At half past eight Tom, her [[neighbour]] from the flat upstairs, knocks on the door.
 
 “Good morning! You're up [[early]],” he says.
 
@@ -35,47 +36,13 @@ This morning there is a knock at the door. It is Tom, her [[neighbour]] from the
 
 “No, the [[office]] is on the other side of the river. I [[catch]] the number 12 bus.”
 
-“The [[bus stop]] is in front of the library. I go that way too. Come on, I'll show you.”
+“The [[bus stop]] is in front of the library. I go that way too. Let's walk together.”
 
 The design studio is always [[busy]] on Mondays. Elif and her new colleagues have a meeting at ten, and they [[sometimes]] have [[lunch]] together in a small café on the corner. She [[finishes|finish]] work at half past five.
 
-In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her mother in İzmir and goes to bed at eleven. Life in a new city is still a bit difficult, but her first weeks are going well.
+In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her mother in İzmir and goes to bed at eleven. Life in a new city is still a bit difficult, but Elif likes it here.
 """,
-    "grammar": [
-        grammar(
-            "Present simple: alışkanlıklar",
-            "Her gün veya düzenli yapılan işler için kullanılır. He, she, it öznelerinde fiile -s eklenir.",
-            "I/you/we/they + fiil · he/she/it + fiil-s",
-            "I get up at seven.",
-            "She catches the bus.",
-            practice=[
-                ("He ___ to work by bus.", ["goes", "go", "going"]),
-                ("They ___ in a small flat.", ["live", "lives", "living"]),
-            ],
-        ),
-        grammar(
-            "Olumsuz ve soru: do / does",
-            "Olumsuzda don't / doesn't, soruda do / does kullanılır; ana fiil yalın kalır.",
-            "Do/Does + özne + fiil? · özne + don't/doesn't + fiil",
-            "Do you walk to work?",
-            "He doesn't have breakfast.",
-            practice=[
-                ("___ she like coffee?", ["Does", "Do", "Is"]),
-                ('I ___ eat meat.', ["don't", "doesn't", 'not']),
-            ],
-        ),
-        grammar(
-            "Sıklık zarfları",
-            "usually, often, always gibi zarflar ana fiilden önce, 'be' fiilinden sonra gelir.",
-            "özne + zarf + fiil · özne + be + zarf",
-            "She usually gets up at seven.",
-            "I am never late.",
-            practice=[
-                ("Hangisi doğru?", ["I usually walk to work.", "I walk usually to work.", "Usually I to work walk."]),
-                ("Hangisi doğru?", ["She is never late.", "She never is late.", "Never she is late."]),
-            ],
-        ),
-    ],
+    "grammar": ROUTINE,
     "words": [
         word("get up", "phrasal verb", "yataktan kalkmak", "to leave your bed after sleeping",
              [("I get up at half past six.", "Altı buçukta kalkarım."),
@@ -108,7 +75,7 @@ In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her m
              "“Lately” son zamanlarda demektir; “late” ile karıştırma."),
         word("kitchen", "noun", "mutfak", "the room where you cook food",
              [("The kitchen is small but bright.", "Mutfak küçük ama aydınlık."),
-              ("Dad is cooking in the kitchen.", "Babam mutfakta yemek yapıyor.")],
+              ("We eat in the kitchen.", "Mutfakta yemek yeriz.")],
              ["kitchen table", "kitchen window"]),
         word("walk", "verb", "yürümek, yürüyerek gitmek", "to move forward on your feet",
              [("I walk to school every day.", "Her gün okula yürürüm."),
@@ -116,12 +83,12 @@ In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her m
              ["walk to work", "walk the dog"]),
         word("catch", "verb", "(otobüse, trene) yetişip binmek", "to get on a bus, train or plane",
              [("I catch the bus at eight.", "Sekizde otobüse binerim."),
-              ("Hurry up or we won't catch the train.", "Acele et, yoksa trene yetişemeyiz.")],
+              ("Do you catch the train to work?", "İşe trenle mi gidiyorsun?")],
              ["catch a bus", "catch a train"],
              "Aracı kaçırmak için “miss” kullanılır."),
         word("tired", "adjective", "yorgun", "needing to rest or sleep",
              [("I am very tired today.", "Bugün çok yorgunum."),
-              ("The children look tired.", "Çocuklar yorgun görünüyor.")],
+              ("Are you tired?", "Yorgun musun?")],
              ["feel tired", "tired of waiting"],
              "“Tired of” bıkmış demektir."),
         word("quiet", "adjective", "sessiz, sakin", "making very little noise",
@@ -136,7 +103,7 @@ In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her m
              "Genellikle “near to” değil, yalnızca “near” denir."),
         word("shower", "noun", "duş", "a way of washing your body by standing under running water",
              [("I have a shower every morning.", "Her sabah duş alırım."),
-              ("The shower isn't working.", "Duş çalışmıyor.")],
+              ("The shower is next to the bedroom.", "Duş yatak odasının yanında.")],
              ["have a shower", "take a shower"],
              "İngiliz İngilizcesinde “have a shower”, Amerikan'da “take a shower” daha yaygındır."),
         word("get dressed", "phrase", "giyinmek", "to put your clothes on",
@@ -189,7 +156,7 @@ In the evening Elif is a little [[tired]]. She [[cooks|cook]] pasta, calls her m
              "Ardından -ing gelir: finish reading."),
         word("cook", "verb", "yemek pişirmek", "to make food ready to eat by heating it",
              [("My father cooks on Sundays.", "Babam pazar günleri yemek yapar."),
-              ("What are you cooking?", "Ne pişiriyorsun?")],
+              ("Who cooks in your family?", "Ailenizde yemeği kim yapar?")],
              ["cook dinner", "cook pasta"],
              "İsim olarak “aşçı” demektir; ocak ise “cooker”dır."),
     ],
@@ -266,41 +233,7 @@ Later, Tom knocks on the door with some letters. He sees the [[photos|photo]] on
 
 Elif misses her family, but her parents want to [[visit]] her in Leeds in April. She can't wait.
 """,
-    "grammar": [
-        grammar(
-            "have got / has got",
-            "Sahip olmayı anlatır; İngiliz İngilizcesinde çok yaygındır. he/she/it ile has got kullanılır.",
-            "I/you/we/they have got · he/she/it has got · Have you got …?",
-            "I've got a lot of friendly neighbours.",
-            "She has got two children.",
-            practice=[
-                ("She ___ got two children.", ["has", "have", "is"]),
-                ("___ you got any brothers or sisters?", ["Have", "Has", "Do"]),
-            ],
-        ),
-        grammar(
-            "İyelik: 's ve my / your / his / her",
-            "Bir şeyin kime ait olduğunu isme 's ekleyerek ya da iyelik sıfatlarıyla gösteririz.",
-            "Elif's sister · my, your, his, her, our, their + isim",
-            "Elif's sister is thirty.",
-            "Her father is a retired teacher.",
-            practice=[
-                ("This is ___ cousin. (Elif'in)", ["Elif's", "Elifs", "Elif"]),
-                ("Tom lives upstairs. ___ flat is small.", ["His", "Her", "Their"]),
-            ],
-        ),
-        grammar(
-            "İnsanları tarif etmek",
-            "Kişileri be + sıfat ya da have got + sıfat + isim ile tarif ederiz. Sıfat isimden önce gelir; yaş be ile söylenir.",
-            "He is tall. · She has got curly hair. · She is eighty-two.",
-            "He is tall and quiet.",
-            "Who is the woman with the curly hair?",
-            practice=[
-                ("Hangisi doğru?", ["She has got curly hair.", "She has got hair curly.", "She is got curly hair."]),
-                ("My grandmother ___ eighty-two.", ["is", "has", "have"], "Yaş be ile söylenir."),
-            ],
-        ),
-    ],
+    "grammar": FAMILY,
     "words": [
         word("call", "verb", "(telefonla) aramak", "to phone someone",
              [("I call my mum every Sunday.", "Annemi her pazar ararım."),
@@ -379,7 +312,7 @@ Elif misses her family, but her parents want to [[visit]] her in Leeds in April.
              "“Proud of” ile kullanılır."),
         word("only child", "noun", "tek çocuk", "a child who has no brothers or sisters",
              [("I'm an only child.", "Ben tek çocuğum."),
-              ("Being an only child is sometimes lonely.", "Tek çocuk olmak bazen yalnız hissettirir.")],
+              ("An only child sometimes feels lonely.", "Tek çocuk bazen kendini yalnız hisseder.")],
              ["be an only child"]),
         word("friendly", "adjective", "cana yakın, dostça", "kind and pleasant to other people",
              [("The people here are very friendly.", "Buradaki insanlar çok cana yakın."),
@@ -399,7 +332,7 @@ Elif misses her family, but her parents want to [[visit]] her in Leeds in April.
                     ["He works in the garden.", "He goes to the office.", "He teaches at a school."]),
         dictation_q("My brother is tall and very funny."),
         vocab_q("My aunt's son is my ___.", ["cousin", "twin", "son"]),
-        vocab_q("They were born on the same day to the same mother. They are ___.", ["twins", "parents", "cousins"]),
+        vocab_q("Ali and Ayşe have the same mother and the same birthday. They are ___.", ["twins", "parents", "cousins"]),
         vocab_q("I haven't got any brothers or sisters. I'm an ___.", ["only child", "only son", "only family"]),
         vocab_q("She works hard and her mother is very ___ of her.", ["proud", "curly", "retired"]),
         vocab_q("He doesn't work now because he is seventy. He is ___.", ["retired", "married", "friendly"]),
@@ -436,41 +369,7 @@ But the door is closed. A sign says: “[[Open|open]] Monday to Friday 9–5.30,
 
 Elif laughs. She buys a coffee in one of the cafés and decides to come back on Monday. At least she knows the way now.
 """,
-    "grammar": [
-        grammar(
-            "there is / there are",
-            "Bir yerde bir şeyin var olduğunu söyler. Tekil ve sayılamaz isimlerle there is, çoğulla there are kullanılır.",
-            "There is a … · There are some … · Is there a …?",
-            "There's a big square with a fountain.",
-            "There are two cafés next to the fountain.",
-            practice=[
-                ("There ___ two cafés next to the fountain.", ["are", "is", "be"]),
-                ("___ there a bank near here?", ["Is", "Are", "Has"]),
-            ],
-        ),
-        grammar(
-            "Yer edatları",
-            "Bir şeyin nerede olduğunu next to, opposite, between, behind, on the corner gibi edatlarla anlatırız.",
-            "next to · opposite · between A and B · behind · on the corner",
-            "The post office is between a bank and a chemist's.",
-            "It's opposite the museum.",
-            practice=[
-                ("The post office is ___ a bank and a chemist's.", ["between", "next", "opposite to"]),
-                ("The café is ___ the museum. (karşısında)", ["opposite", "behind", "between"]),
-            ],
-        ),
-        grammar(
-            "Emir kipi ile yol tarifi",
-            "Yol tarif ederken fiilin yalın hâlini kullanırız. Olumsuzu Don't + fiil ile yapılır.",
-            "Go straight on. · Turn left. · Don't cross here.",
-            "Turn left at the traffic lights.",
-            "Cross the bridge.",
-            practice=[
-                ("___ left at the traffic lights.", ["Turn", "Turns", "Turning"]),
-                ("Hangisi doğru?", ["Don't cross the road here.", "Not cross the road here.", "No cross the road here."]),
-            ],
-        ),
-    ],
+    "grammar": TOWN,
     "words": [
         word("post office", "noun", "postane", "a place where you can send letters and parcels",
              [("The post office opens at nine.", "Postane dokuzda açılıyor."),
@@ -512,7 +411,7 @@ Elif laughs. She buys a coffee in one of the cafés and decides to come back on 
              ["at the traffic lights"]),
         word("cross", "verb", "karşıya geçmek", "to go from one side of something to the other",
              [("Be careful when you cross the road.", "Karşıya geçerken dikkatli ol."),
-              ("We crossed the river by boat.", "Nehri tekneyle geçtik.")],
+              ("We cross the river by boat every morning.", "Her sabah nehri tekneyle geçeriz.")],
              ["cross the road", "cross the bridge"]),
         word("bridge", "noun", "köprü", "a structure that goes over a river or road",
              [("There are five bridges in the city.", "Şehirde beş köprü var."),
@@ -533,17 +432,17 @@ Elif laughs. She buys a coffee in one of the cafés and decides to come back on 
              ["between A and B"]),
         word("chemist's", "noun", "eczane", "a shop where you can buy medicine",
              [("Is there a chemist's near here?", "Yakınlarda eczane var mı?"),
-              ("I got this cream at the chemist's.", "Bu kremi eczaneden aldım.")],
+              ("They sell this cream at the chemist's.", "Bu krem eczanede satılıyor.")],
              ["at the chemist's"],
              "Amerikan İngilizcesinde “pharmacy” ya da “drugstore” denir."),
         word("opposite", "preposition", "karşısında", "on the other side of a street or room, facing something",
              [("The bank is opposite the station.", "Banka istasyonun karşısında."),
-              ("She sat opposite me.", "Karşıma oturdu.")],
+              ("She sits opposite me at work.", "İşte karşımda oturuyor.")],
              ["directly opposite"],
              "“Opposite to” değil, yalnızca “opposite” denir."),
         word("museum", "noun", "müze", "a building where you can look at old or interesting objects",
              [("The museum is free on Sundays.", "Müze pazar günleri ücretsiz."),
-              ("We visited the science museum.", "Bilim müzesini gezdik.")],
+              ("The science museum is my favourite.", "En sevdiğim müze bilim müzesi.")],
              ["art museum", "visit a museum"]),
         word("next to", "preposition", "yanında", "very near something, at its side",
              [("The café is next to the bank.", "Kafe bankanın yanında."),
@@ -604,41 +503,7 @@ At the [[checkout]] the [[price]] surprises her: £34.60. “Do you need a [[bag
 
 At home she looks at the list again. Has she got [[enough]] lemons for three people? She counts them: four. Perfect.
 """,
-    "grammar": [
-        grammar(
-            "Sayılabilen ve sayılamayan isimler",
-            "Elma, limon gibi sayılabilen isimlerin çoğulu olur. Pirinç, un, su gibi sayılamayan isimler tekil kalır; miktar için bottle, packet, kilo kullanılır.",
-            "an apple / two apples · some rice · a bottle of oil",
-            "There are only two onions.",
-            "She buys a bottle of olive oil.",
-            practice=[
-                ("I need some ___.", ["rice", "egg", "lemon"], "rice sayılamaz; tekil sayılabilen isimle some kullanılmaz."),
-                ("Hangisi doğru?", ["two bottles of water", "two waters", "two bottle of waters"]),
-            ],
-        ),
-        grammar(
-            "some / any",
-            "Olumlu cümlede some, olumsuz cümle ve sorularda any kullanılır.",
-            "There is some … · There isn't any … · Are there any …?",
-            "There is some rice, but there isn't any flour.",
-            "Are there any lemons?",
-            practice=[
-                ("Are there ___ lemons?", ["any", "some", "a"]),
-                ("There isn't ___ flour.", ["any", "some", "a"]),
-            ],
-        ),
-        grammar(
-            "How much / How many",
-            "Sayılabilen isimlerin miktarını How many, sayılamayanların miktarını ve fiyatı How much ile sorarız.",
-            "How many + çoğul isim · How much + sayılamaz isim · How much is …?",
-            "How many lemons do you need?",
-            "How much is the olive oil?",
-            practice=[
-                ("How ___ apples do you want?", ["many", "much", "lot"]),
-                ("How ___ is this cheese?", ["much", "many", "price"], "Fiyat sorusu: How much is …?"),
-            ],
-        ),
-    ],
+    "grammar": FOOD,
     "words": [
         word("recipe", "noun", "yemek tarifi", "a set of instructions that tells you how to cook something",
              [("This is my grandmother's recipe.", "Bu büyükannemin tarifi."),
@@ -686,8 +551,8 @@ At home she looks at the list again. Has she got [[enough]] lemons for three peo
               ("This cake has too much sugar.", "Bu kekte çok fazla şeker var.")],
              ["a spoonful of sugar"]),
         word("cheap", "adjective", "ucuz", "not costing much money",
-             [("The market is cheaper than the supermarket.", "Pazar süpermarketten ucuz."),
-              ("These shoes were really cheap.", "Bu ayakkabılar çok ucuzdu.")],
+             [("Fruit is cheap at the market.", "Pazarda meyve ucuz."),
+              ("These shoes are really cheap.", "Bu ayakkabılar çok ucuz.")],
              ["really cheap"]),
         word("bottle", "noun", "şişe", "a glass or plastic container for liquids",
              [("A bottle of water, please.", "Bir şişe su lütfen."),
@@ -695,7 +560,7 @@ At home she looks at the list again. Has she got [[enough]] lemons for three peo
              ["a bottle of", "plastic bottle"]),
         word("packet", "noun", "paket", "a small paper or plastic container for food",
              [("Can you buy a packet of rice?", "Bir paket pirinç alabilir misin?"),
-              ("He ate a whole packet of biscuits.", "Bütün bir paket bisküvi yedi.")],
+              ("He eats a packet of biscuits every day.", "Her gün bir paket bisküvi yer.")],
              ["a packet of"]),
         word("cheese", "noun", "peynir", "a food made from milk, often yellow or white",
              [("I like cheese sandwiches.", "Peynirli sandviç severim."),
@@ -719,7 +584,7 @@ At home she looks at the list again. Has she got [[enough]] lemons for three peo
              ["a plastic bag", "shopping bag"]),
         word("pay", "verb", "ödemek", "to give money for something",
              [("Can I pay by card?", "Kartla ödeyebilir miyim?"),
-              ("I paid £5 for this book.", "Bu kitaba 5 sterlin ödedim.")],
+              ("I always pay by card.", "Hep kartla öderim.")],
              ["pay by card", "pay for something"],
              "Geçmiş zamanı “paid”dir."),
         word("enough", "determiner", "yeterli, yeterince", "as much or as many as you need",
@@ -756,11 +621,11 @@ U5 = {
     "title": "Hafta sonu ve hobiler",
     "theme_tag": "free-time",
     "story": """
-It's Monday lunchtime. Elif and her colleague Sam are sitting in the office kitchen.
+It's Monday lunchtime. Elif and her colleague Sam are in the office kitchen.
 
-“How was your [[weekend]]?” Sam asks.
+“Have you got any plans for the [[weekend]]?” Sam asks.
 
-“Lovely, thanks. On Saturday I went to my [[guitar]] lesson. I'm a [[beginner]], but I [[practise]] every evening for half an hour. I can play three [[songs|song]] now!”
+“Yes! On Saturday I've got my [[guitar]] lesson. I'm a [[beginner]], but I [[practise]] every evening for half an hour. I can play three [[songs|song]] now!”
 
 “That's great. I can't play an instrument. I'm not very [[musical]].”
 
@@ -772,53 +637,19 @@ It's Monday lunchtime. Elif and her colleague Sam are sitting in the office kitc
 
 “Can you [[draw]] people too?”
 
-“Not really. People are [[difficult]]! But I'd like to [[learn|learn]]. There's an evening class at the library. It starts next month.”
+“Not really. People are [[difficult]]! But I want to [[learn]]. There's an evening class at the library on Wednesdays.”
 
-“You should join. And I can [[teach]] you to swim if you want. It's [[easy]].”
+“That's a good idea. And I can [[teach]] you to swim. It's [[easy]].”
 
 Elif laughs. “Easy for you! I can swim, but only very slowly.”
 
 “Then let's go together on Thursday. We can be slow together. I don't [[mind]].”
 """,
-    "grammar": [
-        grammar(
-            "like / love / enjoy + -ing",
-            "Sevdiğimiz etkinlikleri söylerken like, love, enjoy, hate fiillerinden sonra fiilin -ing hâli gelir.",
-            "I love swimming. · She enjoys painting. · I don't like running.",
-            "I love swimming.",
-            "What do you enjoy doing in your free time?",
-            practice=[
-                ("I enjoy ___ in the sea.", ["swimming", "swim", "to swimming"]),
-                ("She doesn't like ___ early.", ["getting up", "get up", "gets up"]),
-            ],
-        ),
-        grammar(
-            "can / can't ile yetenek",
-            "Bir şeyi yapabildiğimizi can, yapamadığımızı can't ile söyleriz. Kişiye göre değişmez, ardından yalın fiil gelir.",
-            "I can play … · She can't draw … · Can you swim?",
-            "I can play three songs now.",
-            "I can't play an instrument.",
-            practice=[
-                ("He ___ swim. He's afraid of water.", ["can't", "can", "cans"]),
-                ("Hangisi doğru?", ["Can you draw people?", "Do you can draw people?", "Can you to draw people?"]),
-            ],
-        ),
-        grammar(
-            "Sıklık: every, on + gün, once a week",
-            "Bir şeyi ne sıklıkla yaptığımızı cümlenin sonunda every evening, on Sundays, twice a week gibi ifadelerle söyleriz.",
-            "every day · on Tuesdays · once / twice / three times a week",
-            "I practise every evening.",
-            "I go to the pool on Tuesdays and Thursdays.",
-            practice=[
-                ("I go swimming ___ Sundays.", ["on", "in", "at"]),
-                ("She goes to the gym three ___ a week.", ["times", "time", "days"]),
-            ],
-        ),
-    ],
+    "grammar": FREE_TIME,
     "words": [
         word("weekend", "noun", "hafta sonu", "Saturday and Sunday",
-             [("What are you doing at the weekend?", "Hafta sonu ne yapıyorsun?"),
-              ("We had a quiet weekend.", "Sakin bir hafta sonu geçirdik.")],
+             [("What do you do at the weekend?", "Hafta sonları ne yaparsın?"),
+              ("I love quiet weekends.", "Sakin hafta sonlarını severim.")],
              ["at the weekend", "next weekend"],
              "Amerikan İngilizcesinde “on the weekend” denir."),
         word("guitar", "noun", "gitar", "a musical instrument with six strings that you play with your fingers",
@@ -836,7 +667,7 @@ Elif laughs. “Easy for you! I can swim, but only very slowly.”
              "Amerikan İngilizcesinde “practice” yazılır."),
         word("song", "noun", "şarkı", "a short piece of music with words that you sing",
              [("This is my favourite song.", "Bu en sevdiğim şarkı."),
-              ("She sang a Turkish song.", "Türkçe bir şarkı söyledi.")],
+              ("She sings Turkish songs.", "Türkçe şarkılar söyler.")],
              ["sing a song", "a love song"]),
         word("musical", "adjective", "müziğe yatkın", "good at playing music or singing",
              [("Everyone in her family is musical.", "Ailesinde herkes müziğe yatkın."),
@@ -844,7 +675,7 @@ Elif laughs. “Easy for you! I can swim, but only very slowly.”
              ["very musical"]),
         word("enjoy", "verb", "keyif almak, hoşlanmak", "to get pleasure from something",
              [("I enjoy cooking for friends.", "Arkadaşlarıma yemek yapmaktan keyif alırım."),
-              ("Did you enjoy the film?", "Filmi beğendin mi?")],
+              ("Do you enjoy your job?", "İşinden keyif alıyor musun?")],
              ["enjoy doing something", "enjoy yourself"],
              "Ardından fiil gelirse -ing alır: enjoy reading."),
         word("free time", "noun", "boş zaman", "time when you do not have to work or study",
@@ -861,7 +692,7 @@ Elif laughs. “Easy for you! I can swim, but only very slowly.”
              ["go cycling"]),
         word("picnic", "noun", "piknik", "a meal that you take with you and eat outside",
              [("Let's have a picnic in the park.", "Parkta piknik yapalım."),
-              ("We took sandwiches for the picnic.", "Piknik için sandviç götürdük.")],
+              ("We always take sandwiches to the picnic.", "Pikniğe hep sandviç götürürüz.")],
              ["have a picnic", "picnic lunch"]),
         word("sporty", "adjective", "sporcu, spor seven", "liking sport and good at it",
              [("My sister is very sporty.", "Kız kardeşim çok sporcu."),
@@ -877,7 +708,7 @@ Elif laughs. “Easy for you! I can swim, but only very slowly.”
              ["a view of", "a beautiful view"]),
         word("draw", "verb", "çizmek", "to make a picture with a pen or pencil",
              [("Can you draw a cat?", "Kedi çizebilir misin?"),
-              ("He drew a map for me.", "Bana bir harita çizdi.")],
+              ("He draws maps for tourists.", "Turistler için harita çizer.")],
              ["draw a picture"],
              "Geçmiş zaman: drew, drawn."),
         word("difficult", "adjective", "zor", "not easy to do or understand",
@@ -885,8 +716,8 @@ Elif laughs. “Easy for you! I can swim, but only very slowly.”
               ("It's difficult to find a parking space.", "Park yeri bulmak zor.")],
              ["very difficult", "difficult to do"]),
         word("learn", "verb", "öğrenmek", "to get knowledge or a new skill",
-             [("I'm learning English.", "İngilizce öğreniyorum."),
-              ("She learned to drive last year.", "Geçen yıl araba kullanmayı öğrendi.")],
+             [("Children learn fast.", "Çocuklar hızlı öğrenir."),
+              ("I want to learn Spanish.", "İspanyolca öğrenmek istiyorum.")],
              ["learn to do something", "learn a language"],
              "“Learn” öğrenmek, “teach” öğretmektir."),
         word("teach", "verb", "öğretmek", "to give lessons or show someone how to do something",
@@ -895,7 +726,7 @@ Elif laughs. “Easy for you! I can swim, but only very slowly.”
              ["teach someone to do something"],
              "Geçmiş zaman: taught."),
         word("easy", "adjective", "kolay", "not difficult",
-             [("The test was easy.", "Sınav kolaydı."),
+             [("The test is easy.", "Sınav kolay."),
               ("This recipe is quick and easy.", "Bu tarif hızlı ve kolay.")],
              ["quite easy", "easy to use"]),
         word("mind", "verb", "aldırmak, sorun etmek", "to be unhappy or annoyed about something",
@@ -912,7 +743,7 @@ Elif laughs. “Easy for you! I can swim, but only very slowly.”
         dictation_q("I enjoy painting in my free time."),
         vocab_q("She is starting to learn the piano. She's a ___.", ["beginner", "teacher", "view"]),
         vocab_q("Saturday and Sunday are the ___.", ["weekend", "free time", "picnic"]),
-        vocab_q("If you want to play well, you must ___ every day.", ["practise", "mind", "draw"]),
+        vocab_q("To play well, you need to ___ every day.", ["practise", "mind", "draw"]),
         vocab_q("This exercise isn't difficult. It's ___.", ["easy", "sporty", "musical"]),
         vocab_q("From the top of the hill there's a beautiful ___.", ["view", "song", "painting"]),
         vocab_q("I don't ___ if you open the window.", ["mind", "enjoy", "teach"]),

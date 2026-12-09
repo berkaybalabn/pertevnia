@@ -11,7 +11,7 @@ Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçer
 - Liderlik tablosu (haftalık ve tüm zamanlar); yalnızca kullanıcı adı ve puan görünür.
 - İçerik: EN ve DE için A1, A2, B1'de seviye başına 8 ünite (EN A1'de 9; son ünite checkpoint). Özgün yazılır, Cambridge'den kopyalanmaz; bir dilde aynı kelime iki ünitede yer almaz.
 - Ünite başına 20–30 kelime ve 15 sınav sorusu; hikâyeler gerçekçi, tutarlı ve seviyeye uygun anlatılardır.
-- Ünite 4 kısa dersle ilerler (Busuu/Duolingo tarzı, abartısız geçişler): 1) parça parça hikâye 2) kart kart kelimeler + mini sorular 3) gramer + alıştırma 4) soru soru sınav + speaking.
+- Ünite 4 kısa dersle ilerler (Busuu/Duolingo tarzı, abartısız geçişler): 1) dilbilgisi (diyalog, kural, alıştırma) 2) kart kart kelimeler + mini sorular 3) parça parça hikâye 4) soru soru sınav + speaking. Şıkka dokununca cevap kontrol edilir (doğruda yumuşak ses); yanlış sorular dersin sonunda doğru bulunana kadar yeniden sorulur, sınav puanı ilk cevaplara göre.
 - Okuma bölümü şimdilik kaldırıldı (sayfa ve API yok). İleride arka planda günlük parça çeken bir sistemle yeniden tasarlanacak; modeller, tohum verisi ve `ai_coach.define_word` bu yüzden duruyor.
 - Speaking görevi yeterli uzunlukta cevapla (sesli veya yazılı) tamamlanır. Kayıt ekranında Gemini ücretsiz katmanının veri kullanımı belirtilir.
 - Seviye testi B2/C1 çıkarsa "üniteler yakında" gösterilir.

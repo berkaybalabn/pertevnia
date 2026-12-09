@@ -540,3 +540,4 @@ body.in-lesson .page { padding-top: 0; padding-bottom: 0; }
 .rule-table th { font-weight: 700; }
 .rule-notes { padding-left: 1.2rem; }
 .rule-notes li { margin-bottom: .4rem; }
+.lesson-action[hidden] { display: none; }

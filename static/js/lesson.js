@@ -15,10 +15,13 @@ export { shuffle };
 /**
  * steps: [{ node, check?, ready?, cta?, onShow? }]
  * check(): Promise<{ correct, answer?, explanation? }> — varsa önce "Kontrol et" gösterilir.
+ * auto: şık seçilince hemen kontrol edilir, "Kontrol et" gösterilmez.
+ * again(): yanlışta aynı sorunun yeni kopyası; tail adımlarından (bitiş, konuşma) önce sıraya eklenir.
  */
 export function playLesson(root, { title, steps, onFinish, onExit }) {
   let index = -1;
   let checked = null;
+  let busy = false;
 
   const bar = el("div", { class: "lesson-progress", role: "progressbar", "aria-label": "Ders ilerlemesi", "aria-valuemin": 0, "aria-valuemax": 100 },
     el("span"));
@@ -39,12 +42,15 @@ export function playLesson(root, { title, steps, onFinish, onExit }) {
 
   function refresh() {
     const current = step();
+    action.hidden = false;
     if (checked) {
       action.textContent = "Devam";
       action.disabled = false;
     } else if (current.check) {
       action.textContent = "Kontrol et";
       action.disabled = !(current.ready?.() ?? true);
+      action.hidden = Boolean(current.auto);
+      return;
     } else {
       action.textContent = current.cta ?? "Devam";
       action.disabled = !(current.ready?.() ?? true);
@@ -61,7 +67,7 @@ export function playLesson(root, { title, steps, onFinish, onExit }) {
     bar.setAttribute("aria-valuenow", percent);
     const node = el("div", { class: "lesson-step" }, step().node);
     show(stage, node);
-    step().onShow?.(refresh);
+    step().onShow?.(refresh, () => advance());
     refresh();
     window.scrollTo({ top: 0, behavior: "smooth" });
     node.querySelector("input, button.choice, textarea")?.focus({ preventScroll: true });
@@ -70,16 +76,26 @@ export function playLesson(root, { title, steps, onFinish, onExit }) {
   async function advance() {
     const current = step();
     if (current.check && !checked) {
+      if (busy) return;
+      busy = true;
       action.disabled = true;
       try {
         checked = await current.check();
       } catch (error) {
+        busy = false;
         refresh();
         showSheet({ correct: false, message: error.message });
         checked = null;
         return;
       }
+      busy = false;
       showSheet(checked);
+      if (checked.correct) chime();
+      else if (current.again) {
+        // Yanlış soru sayılmaz: bitişten önce yeniden sorulur, doğru bulunana kadar.
+        const tail = steps.findIndex((s, i) => i > index && s.tail);
+        steps.splice(tail === -1 ? steps.length : tail, 0, current.again());
+      }
       refresh();
       return;
     }
@@ -124,18 +140,45 @@ export function playLesson(root, { title, steps, onFinish, onExit }) {
 
 const pick = (items) => items[Math.floor(Math.random() * items.length)];
 
+// Doğru cevapta kısa, yumuşak iki notalı ses (dosya gerektirmez).
+let audio;
+function chime() {
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    const now = audio.currentTime;
+    [[659.25, 0], [987.77, 0.09]].forEach(([freq, delay]) => {
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, now + delay);
+      gain.gain.exponentialRampToValueAtTime(0.07, now + delay + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.35);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(now + delay);
+      osc.stop(now + delay + 0.4);
+    });
+  } catch {
+    /* ses desteklenmiyorsa sessiz geç */
+  }
+}
+
 /** Çoktan seçmeli ya da yazmalı soru adımı. check(value) bir sonuç döner. */
-export function questionStep({ prompt, sub, audio, options = [], language, check, placeholder }) {
+export function questionStep(options_) {
+  const { prompt, sub, audio, options = [], language, check, placeholder } = options_;
   let value = "";
   let onChange = () => {};
+  let submit = () => {};
   let body;
   if (options.length) {
     const choices = options.map((option) => {
       const node = el("button", { type: "button", class: "choice", lang: language }, option);
       node.addEventListener("click", () => {
         choices.forEach((c) => c.classList.toggle("is-picked", c === node));
+        if (node.disabled) return;
         value = option;
         onChange();
+        submit();
       });
       return node;
     });
@@ -153,7 +196,9 @@ export function questionStep({ prompt, sub, audio, options = [], language, check
   return {
     node,
     ready: () => Boolean(value),
-    onShow: (refresh) => { onChange = refresh; },
+    auto: options.length > 0,
+    again: () => questionStep({ ...options_, sub: `Tekrar · ${(sub ?? "").replace(/^Tekrar · /, "")}` }),
+    onShow: (refresh, send) => { onChange = refresh; submit = send; },
     check: async () => {
       const result = await check(value);
       node.querySelectorAll(".choice, input").forEach((c) => { c.disabled = true; });
