@@ -29,3 +29,10 @@ Kod: `core/curriculum/en/a2_grammar1.py`, `a2_grammar2.py`.
 - A2 6 (present perfect): been ≠ gone, ever/never/already/just/yet yeri, yesterday/in 2010 ile past simple, deneyim + ayrıntı akışı.
 - A2 7 (too/enough/zarf/be able to): too ≠ very, enough yeri, good → well, hard ≠ hardly, could ≠ was able to.
 - A2 8 (birinci koşul): if sonrası will yok, unless zaten olumsuz, when/as soon as sonrası present simple, might.
+
+# 4. paket (EN B1 1–4)
+Kod: `core/curriculum/en/b1_grammar1.py`.
+- B1 1: for/since, present perfect ≠ past simple (When did…?), no longer have to, mustn't.
+- B1 2: present perfect continuous, durum fiilleri istisnası, simple/continuous farkı (sayı ≠ süre).
+- B1 3: past perfect, anlatı zamanları, by the time / after / before; art arda olaylarda past perfect gerekmez.
+- B1 4: ikinci koşul, if + would yok, were, birinci/ikinci koşul farkı, I wish + past.

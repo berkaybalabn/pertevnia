@@ -13,6 +13,7 @@ from .. import (
     vocab_q,
     word,
 )
+from .b1_grammar1 import CAREER, CITY, TRAVEL_STORY, WORK_LIFE
 
 U1 = {
     "order": 1,
@@ -44,41 +45,7 @@ The next morning they talked on a video call. Priya [[admitted|admit]] that she 
 
 He has followed the rule for three weeks now. It hasn't been easy to break an old [[habit]], and on two evenings he has opened the drawer. But he has gone back to football, he sleeps better, and his [[work-life balance]] is slowly improving. For the first time in months, he has started to [[look forward to]] his evenings again.
 """,
-    "grammar": [
-        grammar(
-            "Present perfect",
-            "Geçmişte başlayıp şu anla bağı süren durumlar için kullanılır. Süre için for, başlangıç noktası için since gelir.",
-            "have/has + fiilin 3. hâli",
-            "He has worked from home for eight months.",
-            "I have lived here since 2022.",
-            practice=[
-                ("I have lived here ___ 2020.", ["since", "for", "from"], "Başlangıç noktası: since."),
-                ("She ___ here for ten years.", ["has worked", "worked", "is working"]),
-            ],
-        ),
-        grammar(
-            "Present perfect mi, past simple mı?",
-            "Zamanı belli, bitmiş bir olay (yesterday, in May) past simple ister.",
-            "have + V3 (zaman belirsiz) · V2 (zaman belli)",
-            "Have you finished the report?",
-            "I finished it yesterday.",
-            practice=[
-                ("I ___ the report yesterday.", ["finished", "have finished", "have finish"], "yesterday belli bir zamandır: past simple."),
-                ("___ you ever been to Spain?", ["Have", "Did", "Were"]),
-            ],
-        ),
-        grammar(
-            "have to / no longer have to",
-            "Zorunluluk have to ile anlatılır; no longer artık geçerli olmadığını belirtir.",
-            "özne + (no longer) have to + fiil",
-            "I have to leave now.",
-            "He no longer had to commute.",
-            practice=[
-                ("You don't ___ come if you're busy.", ['have to', 'has to', 'must to']),
-                ("He no longer ___ to commute.", ["has", "have", "is"]),
-            ],
-        ),
-    ],
+    "grammar": WORK_LIFE,
     "words": [
         word("commute", "verb", "işe gidip gelmek", "to travel regularly between your home and your work",
              [("She commutes from Brighton to London.", "Brighton'dan Londra'ya gidip geliyor."),
@@ -278,41 +245,7 @@ She smiled. “And I'm handing in my notice on Friday.”
 
 That evening, Can stayed online a little longer than usual. Not to finish work this time, but to read about part-time courses in [[user experience]] design — something he'd been quietly [[curious]] about for years. He didn't sign up for anything. But he [[bookmarked|bookmark]] three pages, and that, he thought, was a [[beginning]].
 """,
-    "grammar": [
-        grammar(
-            "Present perfect continuous",
-            "Geçmişte başlayıp hâlâ süren ya da az önce biten eylemlerin süresini vurgular. have/has been + fiil-ing ile yapılır.",
-            "I've been + -ing · How long have you been …? · for / since",
-            "How long have you been thinking about this?",
-            "I've been volunteering at a reading club since 2021.",
-            practice=[
-                ("She ___ for two hours.", ["has been studying", "has studied since", "is studying"]),
-                ("How long ___ you been waiting?", ["have", "has", "did"]),
-            ],
-        ),
-        grammar(
-            "for / since",
-            "for bir süre (iki yıl, üç ay), since bir başlangıç noktası (2021, Monday, I was a child) bildirir.",
-            "for + süre · since + başlangıç anı",
-            "I've been saving for two years.",
-            "I've been doing the same job since I was twenty-four.",
-            practice=[
-                ("I've lived here ___ 2019.", ["since", "for", "from"]),
-                ("We've been talking ___ an hour.", ["for", "since", "during"]),
-            ],
-        ),
-        grammar(
-            "Present perfect simple mi, continuous mu?",
-            "Sonuç ya da sayı vurgulanıyorsa simple (I've been promoted twice), süre ve devamlılık vurgulanıyorsa continuous (I've been feeling restless) kullanılır. know, like, want gibi durum fiilleri continuous olmaz.",
-            "have + 3. hâl (sonuç, kaç kez) · have been + -ing (süre)",
-            "You've been promoted twice.",
-            "I've been feeling restless for a long time.",
-            practice=[
-                ("I ___ three emails this morning.", ["'ve written", "'ve been writing", "'m writing"], "Sayı belirtildiği için simple."),
-                ("I ___ him for ten years.", ["'ve known", "'ve been knowing", "know"], "know durum fiilidir."),
-            ],
-        ),
-    ],
+    "grammar": CAREER,
     "words": [
         word("shock", "noun", "şok, büyük şaşkınlık", "a big, unpleasant surprise",
              [("Her decision came as a shock.", "Kararı şok etkisi yarattı."),
@@ -447,41 +380,7 @@ On the plane home, Emre looked at the [[itinerary]] he had printed before the tr
 
 Can laughed. “Best holiday I've had in years.” It was true. He'd forgotten what it felt like to have nothing to do, nowhere to be, and no emails to check. Some things are [[worth]] getting lost for — even a [[suitcase]].
 """,
-    "grammar": [
-        grammar(
-            "Past perfect",
-            "Geçmişteki bir olaydan daha önce olmuş başka bir olayı anlatır. had + 3. hâl ile yapılır.",
-            "had + 3. hâl · By the time …, … had … · When we arrived, the train had left.",
-            "When they reached the baggage reclaim, everyone else had collected their bags.",
-            "By the time their plane landed, Emre had already planned every day.",
-            practice=[
-                ("When we got to the cinema, the film ___.", ["had started", "has started", "was start"]),
-                ("She was tired because she ___ well.", ["hadn't slept", "didn't slept", "hasn't slept"]),
-            ],
-        ),
-        grammar(
-            "Anlatı zamanları",
-            "Hikâyede ana olaylar past simple, arka plan past continuous, daha önce olanlar past perfect ile anlatılır.",
-            "past simple (olaylar) · past continuous (arka plan) · past perfect (önceki olaylar)",
-            "They sat in a café near the station.",
-            "They realised they had booked tickets for the wrong day.",
-            practice=[
-                ("I ___ the email when the power went off.", ["was writing", "had written", "wrote"]),
-                ("He couldn't pay because he ___ his wallet at home.", ["had left", "was leaving", "leaves"]),
-            ],
-        ),
-        grammar(
-            "by the time / as soon as / after + past perfect",
-            "İki geçmiş olayın sırasını vurgulamak için bu bağlaçlar past perfect ile sık kullanılır.",
-            "By the time X happened, Y had happened. · After she had …, she …",
-            "By the time their plane landed, Emre had planned every day.",
-            "After they had eaten, they walked down to the river.",
-            practice=[
-                ("By the time I arrived, everyone ___.", ["had left", "left", "has left"]),
-                ("After he ___ the letter, he cried.", ["had read", "has read", "was reading"]),
-            ],
-        ),
-    ],
+    "grammar": TRAVEL_STORY,
     "words": [
         word("baggage reclaim", "noun", "bagaj teslim alanı", "the place at an airport where you collect your bags after a flight",
              [("Meet me at baggage reclaim.", "Benimle bagaj teslim alanında buluş."),
@@ -621,41 +520,7 @@ Six months later, the council published its plan. The street would stay open to 
 
 It wasn't a [[revolution]]. Some people complained that it went too far, others that it didn't go far enough. But when Can walked past the [[construction]] site in winter, he felt something he hadn't felt in a long time about the place he lived: that it was partly his. If someone had told him a year earlier that he'd spend a Thursday evening at a council meeting, he would have laughed. Now he was already planning to go to the next one.
 """,
-    "grammar": [
-        grammar(
-            "Second conditional",
-            "Şu an ya da gelecekte gerçek dışı ya da pek olası olmayan durumları anlatır. if + past simple, would + yalın fiil.",
-            "If + past simple, … would / could + fiil",
-            "If there were more buses, fewer people would drive.",
-            "If the pavements were wider, I wouldn't have to walk in the road.",
-            practice=[
-                ("If I ___ rich, I would buy a house by the sea.", ["were", "am", "would be"]),
-                ("If they closed the road, the shops ___ lose customers.", ["would", "will", "are"]),
-            ],
-        ),
-        grammar(
-            "First mi, second mı?",
-            "Gerçekten olası bir durum için first conditional (if + present, will), hayalî ya da pek olası olmayan bir durum için second conditional (if + past, would) kullanılır.",
-            "If it rains, we'll … (olası) · If I won the lottery, I'd … (hayal)",
-            "If you closed the street, I'd lose half my business.",
-            "If we finish early, we'll go to the meeting.",
-            practice=[
-                ("If I ___ the lottery, I'd travel the world.", ["won", "win", "will win"]),
-                ("If it ___ tomorrow, we'll stay inside.", ["rains", "rained", "would rain"]),
-            ],
-        ),
-        grammar(
-            "If I were you … ile tavsiye",
-            "Tavsiye vermek için If I were you, I'd … kalıbı kullanılır. Resmî dilde tüm kişilerle were tercih edilir.",
-            "If I were you, I'd + fiil",
-            "If I were you, I'd go to the meeting.",
-            "If I were you, I wouldn't park there.",
-            practice=[
-                ("If I ___ you, I'd talk to the council.", ["were", "am", "would be"]),
-                ("If I were you, I ___ sign that contract.", ["wouldn't", "won't", "don't"]),
-            ],
-        ),
-    ],
+    "grammar": CITY,
     "words": [
         word("council", "noun", "belediye, meclis", "the group of people elected to govern a town or city",
              [("The council wants to build a new library.", "Belediye yeni bir kütüphane yapmak istiyor."),

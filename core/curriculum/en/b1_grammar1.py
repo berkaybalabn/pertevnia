@@ -1,0 +1,342 @@
+"""EN B1 1–4 dilbilgisi (yeni standart, 4. paket)."""
+
+from .. import dialogue, examples, exercises, fix, gap, reorder, rule
+
+# --- B1 Ünite 1: present perfect (süre), simple/past farkı, have to ---
+WORK_LIFE = [
+    dialogue(
+        "Mina ve Jack evden çalışmanın nasıl gittiğini konuşuyor.",
+        ("Jack", "How long have you worked from home, Mina?", "Ne zamandır evden çalışıyorsun, Mina?"),
+        ("Mina", "I've worked from home since March. Before that, I had an office.", "Mart'tan beri evden çalışıyorum. Öncesinde ofisim vardı."),
+        ("Jack", "Have you got used to it yet?", "Henüz alıştın mı?"),
+        ("Mina", "Mostly. I haven't missed the commute at all, but I've felt lonely sometimes.", "Büyük ölçüde. Yolculuğu hiç özlemedim ama bazen yalnız hissettim."),
+        ("Jack", "Do you still have to go to the office?", "Hâlâ ofise gitmek zorunda mısın?"),
+        ("Mina", "I no longer have to go every day, just on Thursdays.", "Artık her gün gitmek zorunda değilim, sadece perşembe günleri."),
+        ("Jack", "When did your company change the rules?", "Şirketin kuralları ne zaman değiştirdi?"),
+        ("Mina", "Last spring. They've offered flexible hours ever since.", "Geçen bahar. O zamandan beri esnek saat sunuyorlar."),
+    ),
+    rule(
+        "Present perfect: for ve since ile süre",
+        "Geçmişte başlayıp şimdiye kadar süren durumları anlatır.",
+        ("Yapı", "Anlamı", "Örnek"),
+        [
+            ("for + süre", "…-dir (ne kadar süredir)", "I've lived here for three years."),
+            ("since + başlangıç anı", "…-den beri", "I've lived here since 2021."),
+            ("How long + have + özne + 3. hâl?", "ne zamandır?", "How long have you worked here?"),
+            ("be/have/know/live (durum fiilleri)", "süre bildiren fiiller", "We've known each other for years."),
+        ],
+        [
+            "for sürenin uzunluğunu, since başlangıç noktasını söyler: for two years ≠ since 2022.",
+            "Zaman belirteciyle birlikte past simple kullanılır: I lived there in 2019. (yanlış: I've lived there in 2019)",
+            "İstisna: How long ile sorarken yalnızca durum fiilleri present perfect alır; eylem fiillerinde present perfect continuous tercih edilir (B1 2).",
+        ],
+    ),
+    rule(
+        "Present perfect mi, past simple mı?",
+        "",
+        ("", "Present perfect", "Past simple"),
+        [
+            ("Zaman", "belirsiz ya da şimdiye uzanan", "belli ve bitmiş"),
+            ("Belirteç", "ever, never, already, yet, just, for, since", "yesterday, last week, in May, ago"),
+            ("Örnek", "I've finished the report.", "I finished the report yesterday."),
+            ("Soru", "Have you ever worked abroad?", "When did you work abroad?"),
+        ],
+        [
+            "Bitmemiş zaman dilimi (today, this week, this year) present perfect alabilir: I've written three emails today.",
+            "When ile soru kurulursa past simple gelir: When did you arrive? (yanlış: When have you arrived?)",
+        ],
+    ),
+    rule(
+        "have to / no longer have to / don't have to",
+        "",
+        ("Kalıp", "Anlamı", "Örnek"),
+        [
+            ("have to", "zorunluluk", "I have to wear a badge."),
+            ("don't have to", "gerek yok", "You don't have to come."),
+            ("no longer have to", "artık gerek yok", "I no longer have to commute."),
+            ("had to", "geçmişte zorunluluk", "We had to leave early."),
+            ("mustn't", "yasak", "You mustn't smoke here."),
+        ],
+        [
+            "no longer olumlu fiille birlikte kullanılır: I no longer have to … (yanlış: I don't no longer have to).",
+            "İstisna: must geçmiş zamanı yoktur; geçmiş için had to kullanılır.",
+        ],
+    ),
+    examples(
+        ("I've worked here since 2020.", "2020'den beri burada çalışıyorum."),
+        ("How long have you lived in Leeds?", "Ne zamandır Leeds'te yaşıyorsun?"),
+        ("She hasn't finished the report yet.", "Raporu henüz bitirmedi."),
+        ("They left the office at five yesterday.", "Dün saat beşte ofisten çıktılar."),
+        ("We no longer have to commute every day.", "Artık her gün işe gidip gelmek zorunda değiliz."),
+        ("Have you ever worked from home?", "Hiç evden çalıştın mı?"),
+    ),
+    exercises(
+        gap("I ___ this laptop since 2021.", "have had", "'ve had", why="since ile present perfect."),
+        gap("She has lived here ___ ten years.", "for", why="Süre: for."),
+        gap("They've known each other ___ they were children.", "since", why="Başlangıç anı: since."),
+        gap("How long ___ you been in this job?", "have", why="you → have."),
+        gap("I ___ (see) her yesterday. She looked tired.", "saw", why="yesterday → past simple."),
+        gap("We ___ have to wear a suit any more.", "no longer", why="no longer + have to."),
+        fix("I live here since 2019.", "I have lived here since 2019.", "I've lived here since 2019.", why="since ile present perfect."),
+        fix("I've seen him last week.", "I saw him last week.", why="last week → past simple."),
+        fix("When have you arrived?", "When did you arrive?", why="When ile past simple."),
+        fix("She is a teacher for five years.", "She has been a teacher for five years.", "She's been a teacher for five years.",
+            why="for ile present perfect."),
+        fix("I don't no longer have to go.", "I no longer have to go.", why="no longer zaten olumsuz."),
+        fix("He works here since June.", "He has worked here since June.", "He's worked here since June.", why="since ile present perfect."),
+        reorder("lived / how / you / have / long / here / ?", "How long have you lived here?"),
+        reorder("longer / have / we / no / to / commute", "We no longer have to commute."),
+    ),
+]
+
+# --- B1 Ünite 2: present perfect continuous ---
+CAREER = [
+    dialogue(
+        "Mülakatta kadın aday, kariyer değişikliği hakkında konuşuyor.",
+        ("Mülakatçı", "How long have you been working in marketing?", "Ne zamandır pazarlamada çalışıyorsunuz?"),
+        ("Aday", "I've been working in marketing for six years, but I've been learning to code since last spring.", "Altı yıldır pazarlamada çalışıyorum ama geçen bahardan beri kod yazmayı öğreniyorum."),
+        ("Mülakatçı", "Have you finished any projects?", "Herhangi bir projeyi bitirdiniz mi?"),
+        ("Aday", "I've built two websites. I've also been volunteering for a charity.", "İki web sitesi yaptım. Bir hayır kurumunda da gönüllü olarak çalışıyorum."),
+        ("Mülakatçı", "You look tired. Have you been working late?", "Yorgun görünüyorsunuz. Geç saatlere kadar mı çalışıyordunuz?"),
+        ("Aday", "Yes, I've been preparing for this interview all week.", "Evet, bütün hafta bu mülakata hazırlanıyordum."),
+        ("Mülakatçı", "That's impressive. How many applications have you sent?", "Etkileyici. Kaç başvuru gönderdiniz?"),
+        ("Aday", "Nine so far, but I've been waiting for a reply from only two.", "Şimdiye kadar dokuz ama sadece ikisinden cevap bekliyorum."),
+    ),
+    rule(
+        "Present perfect continuous: have / has been + -ing",
+        "Geçmişte başlayıp hâlâ süren ya da az önce biten eylemin süresini ve devamlılığını vurgular.",
+        ("", "Biçim", "Örnek"),
+        [
+            ("Olumlu", "özne + have/has been + fiil-ing", "I've been working."),
+            ("Olumsuz", "özne + haven't/hasn't been + fiil-ing", "She hasn't been sleeping well."),
+            ("Soru", "Have/Has + özne + been + fiil-ing?", "Have you been waiting long?"),
+            ("Soru kelimesi", "How long have + özne + been + -ing?", "How long have you been studying?"),
+        ],
+        [
+            "Sonuç görünüyorsa az önce bitmiş iş: You're wet. — I've been running in the rain.",
+            "-ing yazımı: run → running, write → writing, lie → lying.",
+            "İstisna: durum fiilleri (know, like, want, belong) continuous olmaz: I've known her for years. (yanlış: I've been knowing)",
+        ],
+    ),
+    rule(
+        "for / since",
+        "",
+        ("Kelime", "Ne bildirir?", "Örnek"),
+        [
+            ("for", "süre", "for two years, for three months, for ages"),
+            ("since", "başlangıç anı", "since 2021, since Monday, since I was a child"),
+            ("all + zaman", "baştan sona", "all day, all week, all morning (for yok)"),
+        ],
+        [
+            "for ve since'ten önce all gelmez: I've been waiting all day. (yanlış: since all day)",
+            "ago ile for/since kullanılmaz: She started two years ago → She has been working for two years.",
+        ],
+    ),
+    rule(
+        "Present perfect simple mı, continuous mu?",
+        "",
+        ("Vurgu", "Biçim", "Örnek"),
+        [
+            ("sonuç, sayı, tamamlanma", "simple", "I've written three emails."),
+            ("süre, devamlılık, eylem", "continuous", "I've been writing emails all morning."),
+            ("durum fiilleri", "yalnızca simple", "I've known him for years."),
+            ("tekrar eden eylem", "continuous", "I've been learning English for two years."),
+        ],
+        [
+            "How many / how much ile simple (sayı), how long ile continuous (süre) gelir.",
+            "Tamamlanmış bir iş vurgulanıyorsa simple kullanılır: I've painted the room. (bitti)",
+        ],
+    ),
+    examples(
+        ("I've been working here for six years.", "Altı yıldır burada çalışıyorum."),
+        ("She's been learning Spanish since January.", "Ocak'tan beri İspanyolca öğreniyor."),
+        ("Have you been waiting long?", "Uzun süredir mi bekliyorsun?"),
+        ("It's been raining all day.", "Bütün gün yağmur yağıyor."),
+        ("I've written three reports this week.", "Bu hafta üç rapor yazdım."),
+        ("How long have they been living abroad?", "Ne zamandır yurt dışında yaşıyorlar?"),
+    ),
+    exercises(
+        gap("I ___ (wait) for twenty minutes.", "have been waiting", "'ve been waiting", why="Süre vurgusu: continuous."),
+        gap("She's been working here ___ 2018.", "since", why="Başlangıç anı: since."),
+        gap("How long ___ you been learning English?", "have", why="you → have."),
+        gap("They have been living here ___ five years.", "for", why="Süre: for."),
+        gap("I've ___ (write) three emails this morning.", "written", why="Sayı vurgusu: simple perfect."),
+        gap("He ___ (not / sleep) well lately.", "hasn't been sleeping", "has not been sleeping", why="Olumsuz continuous."),
+        fix("I've been knowing him for years.", "I've known him for years.", why="know durum fiili; continuous olmaz."),
+        fix("She has been working here since three years.", "She has been working here for three years.", why="Süre: for."),
+        fix("I've been writing three emails.", "I've written three emails.", why="Sayı: simple perfect."),
+        fix("They have been living here since ten years.", "They have been living here for ten years.", why="for + süre."),
+        fix("He has been wait for an hour.", "He has been waiting for an hour.", why="been'den sonra -ing."),
+        fix("Have you been wait long?", "Have you been waiting long?", why="been + -ing."),
+        reorder("how / been / long / you / have / studying / ?", "How long have you been studying?"),
+        reorder("been / it / raining / has / all day", "It has been raining all day.", "It's been raining all day."),
+    ),
+]
+
+# --- B1 Ünite 3: past perfect ve anlatı zamanları ---
+TRAVEL_STORY = [
+    dialogue(
+        "İki arkadaş, kaçırılan bir tren yolculuğunu anlatıyor.",
+        ("Lena", "What happened when you got to the station?", "İstasyona vardığında ne oldu?"),
+        ("Sam", "The train had already left. We had missed it by two minutes.", "Tren çoktan kalkmıştı. İki dakika farkla kaçırmıştık."),
+        ("Lena", "Had you checked the timetable?", "Tarifeyi kontrol etmiş miydiniz?"),
+        ("Sam", "Yes, but it had changed. Nobody had told us.", "Evet, ama değişmişti. Kimse bize söylememişti."),
+        ("Lena", "So what did you do?", "Peki ne yaptınız?"),
+        ("Sam", "While we were waiting for the next one, we met a man who had travelled across Asia.", "Bir sonraki treni beklerken Asya'yı baştan sona gezmiş bir adamla tanıştık."),
+        ("Lena", "By the time you arrived, was the hotel still open?", "Vardığınızda otel hâlâ açık mıydı?"),
+        ("Sam", "Yes, but the restaurant had closed, so we ate crisps for dinner.", "Evet, ama restoran kapanmıştı, biz de akşam yemeği olarak cips yedik."),
+    ),
+    rule(
+        "Past perfect: had + 3. hâl",
+        "Geçmişteki bir olaydan daha önce olmuş olayı anlatır.",
+        ("", "Biçim", "Örnek"),
+        [
+            ("Olumlu", "özne + had + 3. hâl", "The train had left."),
+            ("Olumsuz", "özne + hadn't + 3. hâl", "We hadn't eaten."),
+            ("Soru", "Had + özne + 3. hâl?", "Had you booked a room?"),
+            ("Kısa cevap", "Yes, I had. / No, we hadn't.", "Had he left? — Yes, he had."),
+        ],
+        [
+            "Bütün öznelerle had kullanılır: he had, they had (yanlış: they has).",
+            "İki geçmiş olayın sırası: önce olan → past perfect, sonra olan → past simple. When we arrived, the film had started.",
+            "İstisna: olaylar art arda ise past perfect gerekmez: I got up, had a shower and left.",
+        ],
+    ),
+    rule(
+        "Anlatı zamanları",
+        "",
+        ("Zaman", "Görevi", "Örnek"),
+        [
+            ("past simple", "ana olaylar", "We missed the train."),
+            ("past continuous", "arka plan, süren iş", "It was raining."),
+            ("past perfect", "daha önce olanlar", "We had left home late."),
+        ],
+        [
+            "Hikâyede önce arka planı (past continuous), sonra olayları (past simple), gerektiğinde geriye dönüşü (past perfect) kullan.",
+        ],
+    ),
+    rule(
+        "by the time, after, before, as soon as, when",
+        "",
+        ("Bağlaç", "Örnek", "Not"),
+        [
+            ("by the time", "By the time we arrived, the shop had closed.", "bağlaçtan sonra past simple"),
+            ("after", "After she had left, I sat down.", "önce olan past perfect"),
+            ("before", "I had never seen snow before I moved here.", ""),
+            ("as soon as", "As soon as he had finished, he went home.", "past simple de olabilir"),
+            ("when", "When I got there, they had already gone.", ""),
+        ],
+        [
+            "after / before ile sıra zaten açıksa past simple de kullanılır: After she left, I sat down. (past perfect zorunlu değil)",
+            "By the time'dan sonra will kullanılmaz: By the time he arrives, … (gelecek için present simple)",
+        ],
+    ),
+    examples(
+        ("The film had already started when we arrived.", "Biz vardığımızda film çoktan başlamıştı."),
+        ("I hadn't seen the sea before that trip.", "O geziden önce denizi hiç görmemiştim."),
+        ("Had you ever flown before?", "Daha önce hiç uçmuş muydun?"),
+        ("By the time the police came, the thief had escaped.", "Polis geldiğinde hırsız kaçmıştı."),
+        ("She was tired because she hadn't slept.", "Uyumadığı için yorgundu."),
+        ("After they had eaten, they went for a walk.", "Yemek yedikten sonra yürüyüşe çıktılar."),
+    ),
+    exercises(
+        gap("When I woke up, my brother ___ (leave) for work.", "had left", why="Önce olan: past perfect."),
+        gap("By the time we arrived, the film ___ (start).", "had started", why="by the time + past perfect."),
+        gap("___ you finished the report before the meeting?", "Had", why="Past perfect sorusu: Had."),
+        gap("She was tired because she ___ (not / sleep).", "hadn't slept", "had not slept", why="Olumsuz past perfect."),
+        gap("After he ___ (eat), he went to bed.", "had eaten", why="After + past perfect."),
+        gap("I ___ (never / see) snow before I moved here.", "had never seen", why="never + had + 3. hâl."),
+        fix("When we got to the cinema, the film already started.", "When we got to the cinema, the film had already started.", why="Önce olan: past perfect."),
+        fix("They has left before I arrived.", "They had left before I arrived.", why="Her özneyle had."),
+        fix("By the time he will arrive, we'll have finished.", "By the time he arrives, we'll have finished.", why="by the time'dan sonra will yok."),
+        fix("I had a shower and had left the house.", "I had a shower and left the house.", why="Art arda olaylar past simple."),
+        fix("Had you saw him before?", "Had you seen him before?", why="Had'ten sonra 3. hâl."),
+        fix("She told me she doesn't see him before.", "She told me she hadn't seen him before.", why="Aktarma ve geriye dönüş: past perfect."),
+        reorder("left / the / had / when / train / arrived / we", "The train had left when we arrived.", "When we arrived, the train had left."),
+        reorder("never / flown / had / I / before", "I had never flown before."),
+    ),
+]
+
+# --- B1 Ünite 4: ikinci koşul ---
+CITY = [
+    dialogue(
+        "İki komşu, mahallelerinde neyi değiştirmek istediklerini tartışıyor.",
+        ("Ali", "If I were the mayor, I'd build a new park.", "Belediye başkanı olsaydım yeni bir park yapardım."),
+        ("Nora", "If you had a million pounds, would you spend it on parks?", "Bir milyon sterlinin olsaydı onu parklara mı harcardın?"),
+        ("Ali", "No, I'd probably improve the bus service first. If there were more buses, fewer people would drive.", "Hayır, önce otobüs hizmetini iyileştirirdim. Daha çok otobüs olsaydı daha az insan araba kullanırdı."),
+        ("Nora", "What would you do if the council said no?", "Belediye hayır dese ne yapardın?"),
+        ("Ali", "I'd ask the neighbours to sign a petition.", "Komşulardan dilekçe imzalamalarını isterdim."),
+        ("Nora", "If I were you, I'd talk to the local newspaper too.", "Senin yerinde olsam yerel gazeteyle de konuşurdum."),
+        ("Ali", "That's a great idea. I could write a letter if I had time.", "Harika fikir. Vaktim olsa bir mektup yazabilirdim."),
+    ),
+    rule(
+        "İkinci koşul: if + past simple, would + yalın fiil",
+        "Şu an ya da gelecekte gerçek dışı ya da olası olmayan durumları anlatır.",
+        ("", "Biçim", "Örnek"),
+        [
+            ("if cümlesi", "If + past simple", "If I had more time, …"),
+            ("sonuç", "would / could / might + yalın fiil", "… I would learn the piano."),
+            ("Soru", "What would you do if + past simple?", "What would you do if you won the lottery?"),
+            ("Olumsuz", "wouldn't + yalın fiil", "I wouldn't change anything."),
+        ],
+        [
+            "Geçmiş biçim geçmişte değil, gerçek dışı anlam taşır: If I had a car (şu an arabam yok), I'd drive.",
+            "İstisna: be fiilinde bütün öznelerle were kullanılabilir: If I were you, … (konuşmada If I was you da duyulur ama yazıda were)",
+            "if cümlesinde would kullanılmaz: If I had time, I'd go. (yanlış: If I would have time)",
+            "could (yapabilirdim) ve might (belki yapardım) de sonuç cümlesinde kullanılır.",
+        ],
+    ),
+    rule(
+        "Birinci mi, ikinci mi koşul?",
+        "",
+        ("", "Birinci koşul", "İkinci koşul"),
+        [
+            ("Olasılık", "gerçekçi, olası", "hayalî, olası değil"),
+            ("if cümlesi", "present simple", "past simple"),
+            ("sonuç", "will + fiil", "would + fiil"),
+            ("Örnek", "If it rains, we'll stay in.", "If I won the lottery, I'd travel."),
+        ],
+        [
+            "Aynı olay, konuşanın bakışına göre değişir: If I get the job, I'll move. (olası) / If I got the job, I'd move. (pek olası değil)",
+        ],
+    ),
+    rule(
+        "If I were you … ile tavsiye",
+        "",
+        ("Kalıp", "Anlamı", "Örnek"),
+        [
+            ("If I were you, I'd + fiil", "senin yerinde olsam…", "If I were you, I'd talk to your manager."),
+            ("I wish I were …", "keşke … olsam", "I wish I were taller."),
+            ("What would you do?", "ne yapardın?", "What would you do in my place?"),
+        ],
+        [
+            "Tavsiye için should'a göre daha nazik ve dolaylıdır.",
+            "I wish + past simple: şu an gerçek olmayan bir şey için pişmanlık: I wish I had more time.",
+        ],
+    ),
+    examples(
+        ("If I had more time, I'd learn the piano.", "Daha çok vaktim olsa piyano öğrenirdim."),
+        ("What would you do if you lost your job?", "İşini kaybetsen ne yapardın?"),
+        ("If I were you, I'd talk to the manager.", "Senin yerinde olsam müdürle konuşurdum."),
+        ("She would travel more if she had the money.", "Parası olsa daha çok seyahat ederdi."),
+        ("If we lived in the city centre, we wouldn't need a car.", "Şehir merkezinde yaşasak arabaya ihtiyacımız olmazdı."),
+        ("I wish I were taller.", "Keşke daha uzun olsam."),
+    ),
+    exercises(
+        gap("If I ___ (have) more time, I'd learn the piano.", "had", why="Gerçek dışı if: past simple."),
+        gap("What ___ you do if you lost your job?", "would", why="Sonuç: would + yalın fiil."),
+        gap("If I ___ you, I'd buy that coat.", "were", why="If I were you: kalıp."),
+        gap("She ___ (be) happier if she lived by the sea.", "would be", "'d be", why="Sonuç cümlesi: would."),
+        gap("If we ___ (not / have) a car, we'd take the bus.", "didn't have", "did not have", why="Gerçek dışı olumsuz if."),
+        gap("I wish I ___ (can) swim.", "could", why="wish + past: can → could."),
+        fix("If I would have more money, I'd buy a house.", "If I had more money, I'd buy a house.", why="if cümlesinde would yok."),
+        fix("If I will win the lottery, I'll travel.", "If I win the lottery, I'll travel.", "If I won the lottery, I'd travel.",
+            why="if + will kullanılmaz."),
+        fix("What will you do if you won?", "What would you do if you won?", why="İkinci koşulda would."),
+        fix("If he was here, he would helps us.", "If he were here, he would help us.", "If he was here, he would help us.", why="would + yalın fiil."),
+        fix("I would go if I have time.", "I would go if I had time.", why="Gerçek dışı if: past simple."),
+        fix("If I am you, I would ask for help.", "If I were you, I would ask for help.", why="Tavsiye: If I were you."),
+        reorder("if / what / won / you / you / would / do / ?", "What would you do if you won?"),
+        reorder("if / I / were / I'd / you / call / him", "If I were you, I'd call him.", "I'd call him if I were you."),
+    ),
+]
