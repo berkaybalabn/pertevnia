@@ -13,6 +13,7 @@ from .. import (
     vocab_q,
     word,
 )
+from .b1_grammar1 import BUERO, SCHULE, UMWELT, WOHNUNG
 
 U1 = {
     "order": 1,
@@ -46,40 +47,7 @@ Zwei Wochen später klingelt Selins Telefon. Sie hat schon nicht mehr damit gere
 
 Selin muss sich erst einmal setzen. Nach drei Monaten Suche kann sie es kaum glauben.
 """,
-    "grammar": [
-        grammar(
-            "Nebensatz: weil, dass, obwohl",
-            "Yan cümlede çekimli fiil en sona gider.",
-            "… , weil/dass/obwohl + özne + … + fiil",
-            "Sie ist ruhig, weil die Fenster zum Hof gehen.",
-            "Selin weiß, dass das viel Geld ist.",
-            practice=[
-                ("Ich weiß, dass die Miete sehr hoch ___.", ["ist", "sein", "bin"], "Yan cümlede fiil sonda."),
-                ("Hangisi doğru?", ["Ich bleibe, weil die Lage gut ist.", "Ich bleibe, weil ist die Lage gut.", "Ich bleibe, weil die Lage ist gut."]),
-            ],
-        ),
-        grammar(
-            "trotzdem ile obwohl",
-            "İkisi de karşıtlık verir. trotzdem ana cümle kurar (fiil ikinci sırada), obwohl yan cümle kurar (fiil sonda).",
-            "trotzdem + fiil + özne · obwohl + özne + … + fiil",
-            "Es ist teuer. Trotzdem will sie sich bewerben.",
-            "Sie bewirbt sich, obwohl es teuer ist.",
-            practice=[
-                ('Die Wohnung ist teuer. Trotzdem ___ sie.', ['nehme ich', 'ich nehme', 'ich sie nehme'], "trotzdem'den sonra fiil gelir."),
-                ("Sie bewirbt sich, ___ ihre Chancen klein sind.", ["obwohl", "trotzdem", "deshalb"]),
-            ],
-        ),
-        grammar(
-            "wenn ile koşul",
-            "Yan cümle başta ise ana cümle fiille başlar.",
-            "Wenn …, fiil + özne …",
-            "Wenn Sie Interesse haben, können wir unterschreiben.",
-            practice=[
-                ("Wenn Sie Interesse haben, ___ wir am Freitag unterschreiben.", ["können", "könnt", "kann"]),
-                ("Hangisi doğru?", ["Wenn es regnet, bleibe ich zu Hause.", "Wenn es regnet, ich bleibe zu Hause.", "Wenn regnet es, bleibe ich zu Hause."]),
-            ],
-        ),
-    ],
+    "grammar": WOHNUNG,
     "words": [
         word("Besichtigung", F, "(ev, yer) gezme, görme", "ein Termin, bei dem man sich etwas genau ansieht",
              [("Die Besichtigung ist um 17 Uhr.", "Ev gezmesi saat 17'de."),
@@ -303,41 +271,7 @@ Drei Monate später ist der Auftrag fertig — eine Woche vor dem [[Abgabetermin
 
 Selin [[lächelt|lächeln]] und sagt nichts. Manchmal ist Schweigen das beste Argument.
 """,
-    "grammar": [
-        grammar(
-            "Konjunktiv II ile kibar rica",
-            "Kibar rica ve sorular için Konjunktiv II kullanılır: hätte, wäre, könnte ve würde + mastar.",
-            "Hätten Sie Zeit? · Wäre es möglich, dass …? · Könnten Sie …? · Würden Sie …?",
-            "Hätten Sie kurz Zeit, Herr Wagner?",
-            "Würden Sie mir das bitte per E-Mail schicken?",
-            practice=[
-                ("___ Sie mir bitte helfen?", ["Könnten", "Können würden", "Konnten"]),
-                ("Ich ___ eine Frage.", ["hätte", "hatte", "habe würde"]),
-            ],
-        ),
-        grammar(
-            "würde + mastar",
-            "Çoğu fiilin Konjunktiv II biçimi günlük dilde würde + mastar ile yapılır. sein, haben ve modal fiiller ise kendi biçimlerini kullanır.",
-            "ich würde … besprechen · Sie würden … sein → wären",
-            "Ich würde gern etwas mit Ihnen besprechen.",
-            "Ich wäre die ganze Zeit online.",
-            practice=[
-                ("Ich ___ gern mehr von zu Hause arbeiten.", ["würde", "wurde", "werde"]),
-                ("Das ___ wirklich toll!", ["wäre", "würde", "war"]),
-            ],
-        ),
-        grammar(
-            "Kibar öneri: Wir könnten …",
-            "Öneri yaparken könnten ve sollten yumuşak bir ton verir.",
-            "Wir könnten … · Vielleicht sollten wir … · Wie wäre es mit …?",
-            "Dann könnten wir es nach drei Monaten überprüfen.",
-            "Wir könnten es als Probephase sehen.",
-            practice=[
-                ("Wie ___ es mit einer Probephase?", ["wäre", "würde", "hätte"]),
-                ("Wir ___ morgen darüber sprechen.", ["könnten", "konnten", "können würden"]),
-            ],
-        ),
-    ],
+    "grammar": BUERO,
     "words": [
         word("Großraumbüro", N, "açık ofis", "ein großes Büro, in dem viele Menschen zusammen arbeiten",
              [("Im Großraumbüro ist es oft laut.", "Açık ofiste genellikle gürültü olur."),
@@ -488,41 +422,7 @@ Im Mai wird im Hof zum ersten Mal [[geerntet|ernten]]: Salat, Radieschen und Kr�
 
 Selin denkt darüber nach. Der Hof hat nicht nur die Umwelt ein bisschen besser gemacht. Er hat aus [[Nachbarn|Nachbar]] eine [[Gemeinschaft]] gemacht. Vielleicht, denkt sie, fängt [[Nachhaltigkeit]] genau so an: klein, vor der eigenen Haustür.
 """,
-    "grammar": [
-        grammar(
-            "Passiv: Präsens",
-            "Eylemi kimin yaptığı önemli değilse Passiv kullanılır: werden + Partizip II.",
-            "wird/werden + Partizip II",
-            "Der Müll wird nicht richtig getrennt.",
-            "Aus alten Zeitungen wird neues Papier hergestellt.",
-            practice=[
-                ("Das Altpapier ___ recycelt.", ["wird", "werden", "ist"]),
-                ("Die Flaschen ___ gesammelt.", ["werden", "wird", "sind"]),
-            ],
-        ),
-        grammar(
-            "Passiv: Präteritum ve Perfekt",
-            "Geçmişte Passiv wurde + Partizip II ya da ist … worden ile yapılır.",
-            "wurde + Partizip II · ist + Partizip II + worden",
-            "Das Holz wurde von einer Schreinerei gespendet.",
-            "Im Mai ist zum ersten Mal geerntet worden.",
-            practice=[
-                ("Die Beete ___ im Frühling gebaut.", ["wurden", "wurde", "werden worden"]),
-                ("Das Plakat ist von Selin gestaltet ___.", ["worden", "geworden", "wurde"]),
-            ],
-        ),
-        grammar(
-            "Modal fiille Passiv",
-            "Modal fiil + Partizip II + werden. Modal fiil ikinci sırada, werden en sonda kalır.",
-            "kann/muss/könnte + Partizip II + werden",
-            "Hier könnten Hochbeete gebaut werden.",
-            "Biomüll kann dann nicht mehr kompostiert werden.",
-            practice=[
-                ("Der Müll muss getrennt ___.", ["werden", "wird", "worden"]),
-                ("Hier ___ ein Kompost aufgestellt werden.", ["könnte", "würde", "wäre"]),
-            ],
-        ),
-    ],
+    "grammar": UMWELT,
     "words": [
         word("Hinterhof", M, "arka avlu", "ein Hof hinter einem Haus, oft zwischen mehreren Häusern",
              [("Die Kinder spielen im Hinterhof.", "Çocuklar arka avluda oynuyor."),
@@ -683,41 +583,7 @@ Sie lachte, und plötzlich hatte sie Tränen in den Augen. „Ich wollte Ihnen i
 
 Herr Novak schwieg einen Moment. „Wissen Sie“, sagte er dann leise, „das ist das schönste [[Zeugnis]], das ein Lehrer bekommen kann.“
 """,
-    "grammar": [
-        grammar(
-            "Präteritum: düzenli ve düzensiz fiiller",
-            "Yazılı anlatımda ve hikâyelerde geçmiş için Präteritum kullanılır. Düzenli fiiller -te alır, düzensizlerin kökü değişir.",
-            "machen → machte · gehen → ging · stehen → stand · sprechen → sprach · denken → dachte",
-            "Sie gingen zusammen durch die Flure.",
-            "Herr Novak sprach lange mit ihr.",
-            practice=[
-                ("Gestern ___ ich meinen alten Lehrer.", ["traf", "treffte", "trefte"]),
-                ("Wir ___ zusammen durch den Park.", ["gingen", "gehten", "gangen"]),
-            ],
-        ),
-        grammar(
-            "als mı, wenn mi?",
-            "Geçmişte bir kez olan olay için als, geçmişte tekrarlanan olaylar için wenn (her … -diğinde) kullanılır. Şimdiki ve gelecek zamanda da wenn kullanılır.",
-            "Als ich zehn war, … (bir kez) · Wenn/Immer wenn wir zu spät kamen, … (her seferinde)",
-            "Als wir im Bus saßen, hast du Gitarre gespielt.",
-            "Wenn sie morgens zu spät kamen, mussten sie unterschreiben.",
-            practice=[
-                ("___ ich das Abitur machte, war ich achtzehn.", ["Als", "Wenn", "Wann"]),
-                ("Immer ___ es regnete, blieben wir im Klassenzimmer.", ["wenn", "als", "wann"]),
-            ],
-        ),
-        grammar(
-            "Plusquamperfekt",
-            "Geçmişteki bir olaydan daha önce olanı anlatır: hatte/war + Partizip II.",
-            "hatte + Partizip II · war + Partizip II",
-            "Selin hatte dort 2012 ihr Abitur gemacht.",
-            "Seitdem war sie nicht mehr dort gewesen.",
-            practice=[
-                ("Als ich ankam, ___ der Film schon angefangen.", ["hatte", "war", "hat"]),
-                ("Sie ___ schon nach Hause gegangen.", ["war", "hatte", "ist"]),
-            ],
-        ),
-    ],
+    "grammar": SCHULE,
     "words": [
         word("Jubiläum", N, "yıl dönümü (kuruluş)", "ein Fest, wenn etwas viele Jahre existiert",
              [("Die Firma feiert ihr fünfzigjähriges Jubiläum.", "Şirket ellinci yılını kutluyor."),
