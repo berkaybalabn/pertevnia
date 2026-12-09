@@ -15,6 +15,7 @@ from .. import (
 )
 
 from .a2_grammar1 import KLEIDUNG, REISE, STRESS, UMZUG
+from .a2_grammar2 import AMT, ARBEIT, FEIERN, MEDIEN
 
 U1 = {
     "order": 1,
@@ -726,41 +727,7 @@ Nach dem Gespräch ist Ayla unsicher. Habe ich zu viel gesagt? Zu wenig? Eine Wo
 
 Ayla muss sich setzen. Am Abend feiert sie mit Emre und Frau Schulz — mit Kuchen, natürlich. „Ich wusste, dass du es schaffst“, sagt Emre. Ayla glaubt, dass er das [[ehrlich]] meint.
 """,
-    "grammar": [
-        grammar(
-            "weil ile sebep",
-            "weil ile başlayan yan cümlede çekimli fiil cümlenin en sonuna gider. Yan cümle ana cümleden virgülle ayrılır.",
-            "…, weil + özne + … + çekimli fiil",
-            "Sie ist aufgeregt, weil es ihr erstes Gespräch seit Jahren ist.",
-            "Weil ich schon lange Kinderbücher illustrieren möchte.",
-            practice=[
-                ("Ich bin müde, weil ich schlecht ___.", ["geschlafen habe", "habe geschlafen", "schlafe habe"]),
-                ("Er kommt nicht, weil er krank ___.", ["ist", "sein", "ist er"]),
-            ],
-        ),
-        grammar(
-            "dass ile yan cümle",
-            "Düşünce, bilgi ve söz aktarırken dass kullanılır; fiil yine sona gider.",
-            "Ich glaube/weiß/denke, dass …",
-            "Sie erklärt, dass sie seit fünf Jahren als Grafikerin arbeitet.",
-            "Wir glauben, dass Sie sehr gut in unser Team passen.",
-            practice=[
-                ("Ich weiß, dass du recht ___.", ["hast", "hast du", "haben"]),
-                ("Er sagt, ___ er morgen kommt.", ["dass", "weil", "denn"]),
-            ],
-        ),
-        grammar(
-            "deshalb ile sonuç",
-            "deshalb (bu yüzden) bir sonucu bildirir ve ana cümle başında durur; ardından fiil gelir (devrik cümle).",
-            "…. Deshalb + fiil + özne …",
-            "Deshalb plane ich jetzt immer mehr Zeit ein.",
-            "Ich ärgere mich schnell. Deshalb mache ich Yoga.",
-            practice=[
-                ("Es regnet. Deshalb ___ wir zu Hause.", ["bleiben", "wir bleiben", "bleiben wir zu"]),
-                ("Hangisi doğru?", ["Ich bin krank, deshalb gehe ich zum Arzt.", "Ich bin krank, deshalb ich gehe zum Arzt.", "Ich bin krank, deshalb zum Arzt ich gehe."]),
-            ],
-        ),
-    ],
+    "grammar": ARBEIT,
     "words": [
         word("Stellenanzeige", F, "iş ilanı", "ein Text, in dem eine Firma eine neue Mitarbeiterin sucht",
              [("Ich habe eine interessante Stellenanzeige gelesen.", "İlginç bir iş ilanı okudum."),
@@ -862,7 +829,7 @@ Ayla muss sich setzen. Am Abend feiert sie mit Emre und Frau Schulz — mit Kuch
              []),
     ],
     "questions": [
-        listening_q("Ich möchte die Stelle wechseln, weil ich mehr kreativ arbeiten möchte.",
+        listening_q("Ich möchte die Stelle wechseln, weil ich kreativer arbeiten möchte.",
                     "Warum möchte die Person die Stelle wechseln?", ["Sie möchte kreativer arbeiten", "Sie möchte mehr Geld", "Sie zieht um"]),
         listening_q("Wir haben Ihre Bewerbung bekommen und möchten Sie zu einem Gespräch am Dienstag einladen.",
                     "Wann ist das Gespräch?", ["Am Dienstag", "Am Donnerstag", "Morgen"]),
@@ -915,41 +882,7 @@ Später, auf dem Weg nach Hause, ist es kalt, und die Straßen sind [[geschmück
 
 Ayla nickt. Sie denkt an ihre Oma in Izmir, die sie vermisst, und [[beschließt|beschließen]], sie morgen anzurufen.
 """,
-    "grammar": [
-        grammar(
-            "Präteritum: sein, haben ve modal fiiller",
-            "Konuşmada bile sein, haben ve modal fiillerin geçmişi çoğunlukla Präteritum ile söylenir.",
-            "war · hatte · musste · konnte · durfte · wollte",
-            "Wir waren sechs Kinder, und wir hatten nicht viel Geld.",
-            "Wir mussten in der Küche warten.",
-            practice=[
-                ("Als Kind ___ ich keinen Computer.", ["hatte", "habe", "hat"]),
-                ("Wir ___ nicht ins Wohnzimmer.", ["durften", "dürfen", "durfte"]),
-            ],
-        ),
-        grammar(
-            "Dativ ve Akkusativ birlikte",
-            "geben, schenken, zeigen gibi fiillerde kişi Dativ, şey Akkusativ'dir. İkisi de isimse önce Dativ gelir.",
-            "Ich schenke meiner Mutter (Dat.) ein Buch (Akk.).",
-            "Sie haben uns Süßigkeiten gegeben.",
-            "Ich möchte es Ihnen schenken.",
-            practice=[
-                ("Ich schenke ___ Bruder ein Buch.", ["meinem", "meinen", "mein"]),
-                ("Sie gibt ___ Kindern Süßigkeiten.", ["den", "die", "der"]),
-            ],
-        ),
-        grammar(
-            "als ile geçmişte bir kez",
-            "Geçmişte bir kez olan olay ya da bir dönem (çocukluk) için als kullanılır; fiil sona gider.",
-            "Als ich klein war, … · Als ich nach Köln kam, …",
-            "Als ich klein war, sind wir jedes Jahr nach Izmir geflogen.",
-            "Als ich zehn war, hat mir meine Oma eine Puppe geschenkt.",
-            practice=[
-                ("___ ich Kind war, hatten wir keinen Fernseher.", ["Als", "Wenn", "Wann"]),
-                ("Als er nach Deutschland ___, sprach er kein Deutsch.", ["kam", "kam er", "kommt"]),
-            ],
-        ),
-    ],
+    "grammar": FEIERN,
     "words": [
         word("Plätzchen", N, "kurabiye (Noel)", "kleine, süße Kekse, besonders zu Weihnachten",
              [("Wir backen Plätzchen.", "Kurabiye pişiriyoruz."),
@@ -1108,41 +1041,7 @@ Ayla überlegt. „Frau Schulz möchte lernen, wie man [[Videoanrufe|Videoanruf]
 
 Am nächsten Sonntag sitzt Frau Schulz zum ersten Mal vor einem Bildschirm und winkt ihren Enkeln in Toronto zu. Sie ist so glücklich, dass sie fast weint. Der alte, langsame Laptop hat vielleicht die wichtigste Aufgabe seines Lebens gefunden.
 """,
-    "grammar": [
-        grammar(
-            "Komparativ",
-            "Karşılaştırmada sıfata -er eklenir ve als kullanılır. Kısa sıfatlarda a, o, u çoğunlukla umlaut alır.",
-            "schnell → schneller · groß → größer · gut → besser · viel → mehr · … als …",
-            "Das zweite ist leichter und schneller, aber auch teurer.",
-            "Die Tastatur ist leiser als bei ihrem alten Laptop.",
-            practice=[
-                ("Mein Laptop ist ___ als deiner.", ["schneller", "schnellerer", "mehr schnell"]),
-                ("Dieser Bildschirm ist ___ als der andere.", ["größer", "groser", "großer"]),
-            ],
-        ),
-        grammar(
-            "Superlativ",
-            "En üstünlük am -sten ile ya da isimden önce der/die/das -ste ile yapılır.",
-            "am schnellsten · der schnellste Laptop · gut → am besten · groß → am größten",
-            "Das ist das beste Modell.",
-            "Es hat den größten Bildschirm.",
-            practice=[
-                ("Dieses Modell ist am ___.", ["günstigsten", "günstigste", "günstiger"]),
-                ("Das ist der ___ Laptop im Geschäft.", ["teuerste", "teuersten", "teurer"]),
-            ],
-        ),
-        grammar(
-            "so … wie / als",
-            "Eşitlik so … wie (ya da genauso … wie) ile, farklılık Komparativ + als ile anlatılır.",
-            "genauso gut wie · nicht so schnell wie · besser als",
-            "Das zweite ist fast so gut wie das dritte.",
-            "Die Farben sind genauso gut.",
-            practice=[
-                ("Der Laptop ist genauso teuer ___ das Handy.", ["wie", "als", "so"]),
-                ("Mein Handy ist neuer ___ deins.", ["als", "wie", "so"]),
-            ],
-        ),
-    ],
+    "grammar": MEDIEN,
     "words": [
         word("Laptop", M, "dizüstü bilgisayar", "ein kleiner Computer, den man mitnehmen kann",
              [("Mein Laptop ist zu langsam.", "Dizüstü bilgisayarım çok yavaş."),
@@ -1306,41 +1205,7 @@ Lange Pause am Telefon. „Ich … wusste nicht, dass man das muss.“
 
 Ayla lacht. „Dann [[stell|stellen]] dir morgen den Wecker auf sechs Uhr. Und vergiss die Wohnungsgeberbestätigung nicht!“
 """,
-    "grammar": [
-        grammar(
-            "Dolaylı soru: ob",
-            "Evet/hayır sorularını dolaylı sorarken ob kullanılır. Fiil cümlenin sonuna gider.",
-            "Wissen Sie, ob …? · Ich weiß nicht, ob …",
-            "Ich weiß nicht, ob das ein Problem ist.",
-            "Ich wollte nur fragen, ob du dich schon umgemeldet hast.",
-            practice=[
-                ("Ich weiß nicht, ___ das Amt heute geöffnet ist.", ["ob", "dass", "wenn"]),
-                ("Können Sie mir sagen, ob ich hier richtig ___?", ["bin", "bin ich", "sein"]),
-            ],
-        ),
-        grammar(
-            "Dolaylı soru: W-soruları",
-            "Soru kelimesiyle başlayan soruları kibarca sorarken soru kelimesi kalır, fiil sona gider.",
-            "Wissen Sie, wie lange …? · Können Sie mir sagen, wann …?",
-            "Wissen Sie, wie lange es ungefähr dauert?",
-            "Können Sie mir sagen, wann ich die neue Adresse bekomme?",
-            practice=[
-                ("Wissen Sie, wo das Zimmer 3 ___?", ["ist", "ist es", "sein"]),
-                ("Können Sie mir sagen, ___ das kostet?", ["wie viel", "ob", "dass"]),
-            ],
-        ),
-        grammar(
-            "wenn ile koşul",
-            "Bir koşulu wenn ile anlatırız; yan cümlede fiil sona gider. Yan cümle başta gelirse ana cümle fiille başlar.",
-            "Wenn + … + fiil, fiil + özne …",
-            "Wenn Sie morgens um halb acht da sind, bekommen Sie oft einen Termin.",
-            "Wenn Sie ein Auto haben, müssen Sie die Adresse ändern.",
-            practice=[
-                ("Wenn du Zeit ___, komm mit!", ["hast", "hast du", "haben"]),
-                ("Wenn es regnet, ___ wir zu Hause.", ["bleiben", "wir bleiben", "bleiben wir"]),
-            ],
-        ),
-    ],
+    "grammar": AMT,
     "words": [
         word("ummelden", "Verb", "adres değişikliği bildirmek", "einem Amt sagen, dass man eine neue Adresse hat",
              [("Ich muss mich ummelden.", "Adres değişikliği bildirmem lazım."),

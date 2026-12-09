@@ -1045,7 +1045,7 @@ Auf dem Weg nach Hause holt Defne die Tabletten in der Apotheke. Am Abend schrei
 
 Defne antwortet: „Ich bin krank. Bring mir bitte Orangen mit! Und [[sei|sein]] [[vorsichtig]] — [[komm|kommen]] nicht zu nah, ich will dich nicht [[anstecken]].“
 
-Lena kommt mit einer Tüte Orangen und Sie bleibt vor der Tür. „Gute Besserung!“, ruft sie. „[[Ruh|ausruhen]] dich [[aus|ausruhen]]!“
+Lena kommt mit einer Tüte Orangen und bleibt vor der Tür. „Gute Besserung!“, ruft sie. „[[Ruh|ausruhen]] dich [[aus|ausruhen]]!“
 """,
     "grammar": ARZT,
     "words": [
@@ -1333,7 +1333,7 @@ Am Montag sitzen Lena und Defne wieder im Café Rosa. Lena war am Wochenende bei
         dictation_q("Wir haben am Hafen Fischbrötchen gegessen."),
         vocab_q("Große Boote nennt man ___.", ["Schiffe", "Züge", "Häfen"]),
         vocab_q("Jonas spielt Gitarre in einer ___.", ["Band", "Fahrt", "Blick"]),
-        vocab_q("Von oben hat man einen tollen ___.", ["Blick", "Hafen", "Zug"]),
+        vocab_q("Von oben ist der ___ über die Stadt toll.", ["Blick", "Hafen", "Zug"]),
         vocab_q("Ich hole dich am Bahnhof ___.", ["ab", "an", "auf"]),
         vocab_q("Auf der Party habe ich neue Leute ___.", ["kennengelernt", "abgeholt", "gedauert"]),
         vocab_q("Es ___ den ganzen Tag. Wir sind zu Hause geblieben.", ["hat geregnet", "ist geregnet", "hat gefeiert"]),
