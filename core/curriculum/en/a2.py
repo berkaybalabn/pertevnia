@@ -13,6 +13,7 @@ from .. import (
     vocab_q,
     word,
 )
+from .a1_grammar2 import HEALTH, TRAVEL
 
 U1 = {
     "order": 1,
@@ -32,41 +33,7 @@ When Deniz looked at her watch, it was 11:20. Her train was already on the platf
 
 She [[finally]] arrived in York at midday. She was not [[on time]], but Hannah was waiting at the station with a big smile. They didn't have much time for [[sightseeing]], only a short walk along the old city walls. Still, Deniz didn't think the day was a [[waste]] of time. On the train home she wrote down the old man's stories in her notebook.
 """,
-    "grammar": [
-        grammar(
-            "Past simple",
-            "Geçmişte başlayıp bitmiş olaylar için kullanılır. Düzenli fiillere -ed eklenir; düzensizlerin ayrı biçimi vardır.",
-            "özne + fiil-ed / 2. hâl",
-            "She booked a ticket.",
-            "He drove trains.",
-            practice=[
-                ("Yesterday we ___ a film.", ["watched", "watch", "watching"]),
-                ("She ___ to York last week.", ["went", "goed", "goes"], "go düzensizdir: went."),
-            ],
-        ),
-        grammar(
-            "Past simple olumsuz ve soru",
-            "did / didn't kullanıldığında ana fiil yalın hâle döner.",
-            "Did + özne + fiil? · özne + didn't + fiil",
-            "Did you catch the train?",
-            "She didn't see much.",
-            practice=[
-                ("I didn't ___ the bus.", ['catch', 'caught', 'catches'], "didn't'ten sonra fiil yalın kalır."),
-                ("___ you book the tickets?", ["Did", "Do", "Were"]),
-            ],
-        ),
-        grammar(
-            "because ve so",
-            "because sebebi, so sonucu bağlar.",
-            "sonuç + because + sebep · sebep + so + sonuç",
-            "I waited because the train was late.",
-            "The train was late, so I waited.",
-            practice=[
-                ("I was tired, ___ I went to bed early.", ["so", "because", "but"]),
-                ("We stayed at home ___ it was raining.", ["because", "so", "and"]),
-            ],
-        ),
-    ],
+    "grammar": TRAVEL,
     "words": [
         word("book", "verb", "yer ayırtmak, bilet almak", "to arrange to have a seat, room or ticket in the future",
              [("We booked a table for two.", "İki kişilik masa ayırttık."),
@@ -257,41 +224,7 @@ On the way home Deniz stopped at the chemist's for paracetamol and throat sweets
 
 Deniz spent the next two days on the sofa with tea, a blanket and old films. By Saturday she felt much better, and on Monday she was back at work — with a big bag of tissues, just in case.
 """,
-    "grammar": [
-        grammar(
-            "should / shouldn't ile tavsiye",
-            "Tavsiye vermek ya da istemek için should kullanılır. Ardından yalın fiil gelir; her kişide aynıdır.",
-            "You should rest. · You shouldn't go to work. · Should I …?",
-            "You should stay at home for two or three days.",
-            "You shouldn't go to work this week.",
-            practice=[
-                ("You look tired. You ___ go to bed early.", ["should", "shouldn't", "should to"]),
-                ("You ___ eat so much sugar. It's bad for your teeth.", ["shouldn't", "should", "don't should"]),
-            ],
-        ),
-        grammar(
-            "Rahatsızlıkları anlatmak: have / have got",
-            "Hastalık ve belirtiler için have (a) + isim kullanılır. Ağrılar çoğunlukla -ache ile biter.",
-            "I've got a headache. · She has a temperature. · My back hurts.",
-            "For three days Deniz had a sore throat and a headache.",
-            "She woke up with a temperature.",
-            practice=[
-                ("I ___ a terrible headache.", ["have got", "am", "have got a"]),
-                ("Hangisi doğru?", ["She has a sore throat.", "She is a sore throat.", "She has sore a throat."]),
-            ],
-        ),
-        grammar(
-            "if ile olası durum (zero/first conditional giriş)",
-            "Bir durumun koşulunu if ile veririz. if cümlesinde simple present, ana cümlede emir kipi ya da will kullanılır.",
-            "If + present, call us / you'll …",
-            "If your temperature is still high, call us again.",
-            "If you rest, you'll recover quickly.",
-            practice=[
-                ("If you ___ worse, call the doctor.", ["feel", "will feel", "felt"]),
-                ("If you drink more water, you ___ better.", ["'ll feel", "feel will", "felt"]),
-            ],
-        ),
-    ],
+    "grammar": HEALTH,
     "words": [
         word("sore throat", "noun", "boğaz ağrısı", "a pain in your throat, often when you have a cold",
              [("I've got a sore throat.", "Boğazım ağrıyor."),

@@ -47,8 +47,8 @@ def check_standard(name, blocks):
     if kinds[0] != "dialogue" or "rule" not in kinds or kinds[-2:] != ["examples", "exercises"]:
         raise CommandError(f"{name}: sıra diyalog, kural(lar), örnekler, alıştırmalar olmalı.")
     samples, tasks = blocks[-2]["items"], blocks[-1]["items"]
-    if len(samples) < 6 or not all(item["ipa"] for item in samples):
-        raise CommandError(f"{name}: IPA'lı en az 6 örnek gerekli.")
+    if len(samples) < 6 or not all(item["tr"].rstrip(".?!").count(" ") >= 1 for item in samples):
+        raise CommandError(f"{name}: tam cümle çevirili en az 6 örnek gerekli.")
     if len(tasks) < 8 or not {"gap", "fix"} <= {task["type"] for task in tasks}:
         raise CommandError(f"{name}: boşluk doldurma ve düzeltme içeren en az 8 alıştırma gerekli.")
     if not all(task["answers"] for task in tasks):

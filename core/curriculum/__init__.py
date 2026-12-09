@@ -100,8 +100,8 @@ def rule(title, intro="", head=(), rows=(), notes=()):
 
 
 def examples(*items):
-    """items: (cümle, IPA, Türkçesi)"""
-    return {"kind": "examples", "items": [{"text": t, "ipa": ipa, "tr": tr} for t, ipa, tr in items]}
+    """items: (cümle, Türkçesi). Türkçe, İngilizcenin tam karşılığı olan bir cümle olmalı (özne dahil)."""
+    return {"kind": "examples", "items": [{"text": t, "tr": tr} for t, tr in items]}
 
 
 def exercises(*items):

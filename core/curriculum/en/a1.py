@@ -14,6 +14,7 @@ from .. import (
     word,
 )
 from .a1_grammar import FAMILY, FOOD, FREE_TIME, ROUTINE, TOWN
+from .a1_grammar2 import PARTY, PAST, WEATHER
 from .a1_hello import HELLO
 
 U1 = {
@@ -789,41 +790,7 @@ Elif smiles. “I know, Mum. Oh, Tom is shouting. His team is [[winning|win]]!�
 
 “Love you too. Bye!”
 """,
-    "grammar": [
-        grammar(
-            "Present continuous",
-            "Şu anda olan şeyleri anlatır. am/is/are + fiil-ing ile yapılır.",
-            "I am reading · He is watching · They are walking",
-            "I'm sitting on the sofa.",
-            "Tom is watching football on TV.",
-            practice=[
-                ("Tom ___ football on TV.", ["is watching", "watching", "are watching"]),
-                ("What ___ you doing?", ["are", "is", "do"]),
-            ],
-        ),
-        grammar(
-            "Simple present mi, present continuous mu?",
-            "Alışkanlıklar ve her zaman doğru olan şeyler için simple present, şu an süren eylemler için present continuous kullanılır.",
-            "usually / every day → simple present · now / at the moment → continuous",
-            "It often rains in London.",
-            "It's raining now.",
-            practice=[
-                ("Look! It ___.", ["'s snowing", "snows", "snow"]),
-                ("I usually ___ jeans to work.", ["wear", "am wearing", "wearing"]),
-            ],
-        ),
-        grammar(
-            "Hava durumu",
-            "Havadan söz ederken it is ile sıfat ya da present continuous kullanılır.",
-            "What's the weather like? · It's sunny / windy · It's raining",
-            "What's the weather like in London?",
-            "It's raining again.",
-            practice=[
-                ("What's the weather ___?", ["like", "how", "is"]),
-                ("Take an umbrella. It's ___.", ["raining", "sunny", "warm"]),
-            ],
-        ),
-    ],
+    "grammar": WEATHER,
     "words": [
         word("cold", "adjective", "soğuk", "having a low temperature",
              [("It's very cold today.", "Bugün hava çok soğuk."),
@@ -831,7 +798,7 @@ Elif smiles. “I know, Mum. Oh, Tom is shouting. His team is [[winning|win]]!�
              ["freezing cold", "feel cold"]),
         word("ring", "verb", "çalmak (telefon, zil)", "to make a sound, like a phone or a bell",
              [("Your phone is ringing.", "Telefonun çalıyor."),
-              ("The doorbell rang twice.", "Kapı zili iki kez çaldı.")],
+              ("The phone rings at six every morning.", "Telefon her sabah altıda çalar.")],
              ["the phone rings"],
              "Geçmiş zaman: rang."),
         word("darling", "noun", "canım, sevgilim", "a kind way to talk to someone you love",
@@ -859,7 +826,7 @@ Elif smiles. “I know, Mum. Oh, Tom is shouting. His team is [[winning|win]]!�
              "Sayılamaz: “a weather” denmez."),
         word("rain", "verb", "yağmur yağmak", "when water falls from the sky",
              [("It's raining again.", "Yine yağmur yağıyor."),
-              ("It rained all day.", "Bütün gün yağmur yağdı.")],
+              ("It rains a lot in Leeds.", "Leeds'te çok yağmur yağar.")],
              ["rain heavily"]),
         word("windy", "adjective", "rüzgârlı", "with a lot of wind",
              [("It's too windy for a picnic.", "Piknik için fazla rüzgârlı."),
@@ -867,11 +834,11 @@ Elif smiles. “I know, Mum. Oh, Tom is shouting. His team is [[winning|win]]!�
              ["a windy day"]),
         word("umbrella", "noun", "şemsiye", "a thing you hold over your head when it rains",
              [("Don't forget your umbrella.", "Şemsiyeni unutma."),
-              ("I left my umbrella on the bus.", "Şemsiyemi otobüste unuttum.")],
+              ("I always carry an umbrella.", "Her zaman şemsiye taşırım.")],
              ["open an umbrella"]),
         word("sunny", "adjective", "güneşli", "with a lot of sun",
              [("It's sunny and warm.", "Hava güneşli ve sıcak."),
-              ("We had a sunny holiday.", "Güneşli bir tatil geçirdik.")],
+              ("It is sunny in Izmir in summer.", "İzmir'de yazın hava güneşlidir.")],
              ["a sunny day"]),
         word("warm", "adjective", "ılık, sıcak", "pleasantly hot",
              [("Wear something warm.", "Sıcak tutan bir şey giy."),
@@ -885,7 +852,7 @@ Elif smiles. “I know, Mum. Oh, Tom is shouting. His team is [[winning|win]]!�
              "Giyinme eylemi “put on”, üzerinde olması “wear”dür."),
         word("jumper", "noun", "kazak", "a warm piece of clothing for the top of your body, often made of wool",
              [("This jumper is very warm.", "Bu kazak çok sıcak tutuyor."),
-              ("My grandma knitted me a jumper.", "Büyükannem bana bir kazak ördü.")],
+              ("My grandma makes me a jumper every winter.", "Büyükannem her kış bana bir kazak örer.")],
              ["a wool jumper"],
              "Amerikan İngilizcesinde “sweater” denir."),
         word("sock", "noun", "çorap", "a piece of clothing that you wear on your foot inside a shoe",
@@ -916,7 +883,7 @@ Elif smiles. “I know, Mum. Oh, Tom is shouting. His team is [[winning|win]]!�
              []),
         word("win", "verb", "kazanmak", "to be the best in a game or competition",
              [("Our team is winning 2–0.", "Takımımız 2–0 önde."),
-              ("Who won the match?", "Maçı kim kazandı?")],
+              ("Who wins this match?", "Bu maçı kim kazanır?")],
              ["win a match", "win a prize"],
              "Geçmiş zaman: won. Para kazanmak “earn”dür."),
     ],
@@ -972,50 +939,16 @@ Sam closes the website. “Maybe I can go to Kaş this year.”
 
 “You should! But book [[soon]]. The good hotels are full by May.”
 """,
-    "grammar": [
-        grammar(
-            "was / were",
-            "be fiilinin geçmiş hâlidir. I/he/she/it ile was, you/we/they ile were kullanılır.",
-            "I was · you were · it was · they were · Was it …?",
-            "It was very hot.",
-            "Were there a lot of tourists?",
-            practice=[
-                ("The hotel ___ near the beach.", ["was", "were", "is been"]),
-                ("___ you tired after the trip?", ["Were", "Was", "Did"]),
-            ],
-        ),
-        grammar(
-            "Düzenli fiillerle simple past",
-            "Geçmişte bitmiş eylemler için fiile -ed eklenir. Bu biçim bütün kişilerde aynıdır.",
-            "stay → stayed · walk → walked · travel → travelled",
-            "I stayed with my family.",
-            "We walked to the old town.",
-            practice=[
-                ("Last summer we ___ in a small hotel.", ["stayed", "stay", "staying"]),
-                ("They ___ the museum on Monday.", ["visited", "visit", "visiting"]),
-            ],
-        ),
-        grammar(
-            "Geçmişte soru ve olumsuz: did",
-            "Simple past'ta soru ve olumsuz için did/didn't kullanılır ve fiil yalın hâline döner.",
-            "Did you take …? · I didn't visit … · What did you do?",
-            "What did you do there?",
-            "Did you take a lot of photos?",
-            practice=[
-                ("___ you visit the island?", ["Did", "Were", "Was"]),
-                ("We didn't ___ a car.", ["rent", "rented", "renting"], "didn't'ten sonra fiil yalın hâlde kalır."),
-            ],
-        ),
-    ],
+    "grammar": PAST,
     "words": [
         word("holiday", "noun", "tatil", "a time when you do not work or go to school, often when you travel",
-             [("We're going on holiday in July.", "Temmuzda tatile gidiyoruz."),
+             [("We go on holiday in July.", "Temmuzda tatile gideriz."),
               ("How was your holiday?", "Tatilin nasıldı?")],
              ["go on holiday", "summer holiday"],
              "Amerikan İngilizcesinde “vacation” denir."),
         word("stay", "verb", "kalmak", "to live in a place for a short time as a visitor",
              [("We stayed in a small hotel.", "Küçük bir otelde kaldık."),
-              ("How long are you staying?", "Ne kadar kalıyorsun?")],
+              ("How long do you stay?", "Ne kadar kalıyorsun?")],
              ["stay with someone", "stay at a hotel"]),
         word("travel", "verb", "seyahat etmek", "to go from one place to another, often far",
              [("I love travelling by train.", "Trenle seyahat etmeyi seviyorum."),
@@ -1044,7 +977,7 @@ Sam closes the website. “Maybe I can go to Kaş this year.”
              ["in the sea", "by the sea"]),
         word("explore", "verb", "keşfetmek, gezip görmek", "to travel around a place to learn about it",
              [("We explored the old town on foot.", "Eski şehri yürüyerek keşfettik."),
-              ("I'd like to explore Scotland.", "İskoçya'yı gezip görmek isterim.")],
+              ("I want to explore Scotland.", "İskoçya'yı gezip görmek istiyorum.")],
              ["explore a city"]),
         word("theatre", "noun", "tiyatro", "a building where people watch plays; in old times, an open place for shows",
              [("There's a Roman theatre in the old town.", "Eski şehirde bir Roma tiyatrosu var."),
@@ -1127,60 +1060,26 @@ Tom's [[birthday]] is on Saturday. He is thirty. Elif wants to [[organise]] a [[
 
 “I'd love to! What can I do to help?”
 
-“Could you bring some music? Our speaker is broken. And would you [[invite]] Lucy and Ben from work? I haven't got their numbers.”
+“Can you bring some music? Our speaker is broken. And can you [[invite]] Lucy and Ben from work? I haven't got their numbers.”
 
-“No problem. I'll message them [[tonight]]. Let's buy a [[cake]] too. Does Tom like [[chocolate]]?”
+“No problem. I message them [[tonight]]. Let's buy a [[cake]] too. Does Tom like [[chocolate]]?”
 
-“He loves it. Let's get a chocolate cake from the [[bakery]] near the station. I'll make Turkish food: börek and two [[salads|salad]].”
+“He loves it. Let's get a chocolate cake from the [[bakery]] near the station. I make Turkish food: börek and two [[salads|salad]].”
 
 On Saturday Elif sends Tom to the shops for “milk”. While he's out, the [[guests|guest]] arrive. Sam puts [[balloons|balloon]] on the walls. Lucy and Ben bring [[drinks|drink]] and a big [[card]]. Everyone hides in the kitchen.
 
 At seven Tom opens the door. “SURPRISE!” He drops the milk. Then he laughs.
 
-Everyone [[sings|sing]] “Happy Birthday”, and Tom [[blows out|blow out]] the [[candles|candle]]. Then he opens his [[presents|present]]: a book from Sam, a [[plant]] from Lucy and Ben, and from Elif a ticket for a cooking class.
+Everyone [[sings|sing]] “Happy Birthday”, and Tom [[blows out|blow out]] the [[candles|candle]]. Then he opens his [[presents|present]]: a book from Sam, a [[plant]] from Lucy and Ben, and a ticket for a cooking class from Elif.
 
-“Thank you, everyone,” Tom says. “This is the best birthday ever. But who's going to buy the milk now?”
+“Thank you, everyone,” Tom says. “This is the best birthday ever. But where is the milk now?”
 
 They all [[celebrate]] until midnight.
 """,
-    "grammar": [
-        grammar(
-            "would like ile davet ve istek",
-            "Kibarca davet etmek ya da bir şey istemek için would like kullanılır. Ardından isim veya to + fiil gelir.",
-            "Would you like to come? · I'd like a coffee. · I'd love to!",
-            "Would you like to come to a party?",
-            "I'd love to!",
-            practice=[
-                ("Would you like ___ to the cinema?", ["to come", "come", "coming"]),
-                ("Daveti kabul et: Would you like to come?", ["I'd love to!", "Yes, I like.", "Yes, I would like."]),
-            ],
-        ),
-        grammar(
-            "Let's ile öneri",
-            "Birlikte bir şey yapmayı önermek için Let's + yalın fiil kullanılır.",
-            "Let's + fiil · Let's not + fiil",
-            "Let's buy a cake.",
-            "Let's get a chocolate cake.",
-            practice=[
-                ("Let's ___ a party!", ["have", "having", "to have"]),
-                ("It's late. Let's ___ a taxi.", ["take", "takes", "taking"]),
-            ],
-        ),
-        grammar(
-            "Nesne zamirleri",
-            "Fiilden ya da edattan sonra özne zamiri değil nesne zamiri kullanılır.",
-            "me · you · him · her · it · us · them",
-            "Could you invite Lucy and Ben? I'll message them tonight.",
-            "Tom loves chocolate. Let's get a cake for him.",
-            practice=[
-                ("This present is for Tom. Give it to ___.", ["him", "he", "his"]),
-                ("Lucy and Ben are coming. I invited ___.", ["them", "they", "their"]),
-            ],
-        ),
-    ],
+    "grammar": PARTY,
     "words": [
         word("organise", "verb", "düzenlemek, organize etmek", "to plan and arrange an event",
-             [("She organised a party for him.", "Onun için bir parti düzenledi."),
+             [("She organises a party for him every year.", "Her yıl onun için bir parti düzenler."),
               ("Who's organising the trip?", "Geziyi kim organize ediyor?")],
              ["organise a party", "well organised"],
              "Amerikan İngilizcesinde “organize” yazılır."),
@@ -1189,15 +1088,15 @@ They all [[celebrate]] until midnight.
               ("What a nice surprise!", "Ne hoş bir sürpriz!")],
              ["surprise party", "a big surprise"]),
         word("invite", "verb", "davet etmek", "to ask someone to come to an event",
-             [("We invited twenty people.", "Yirmi kişiyi davet ettik."),
+             [("We invite twenty people every year.", "Her yıl yirmi kişiyi davet ederiz."),
               ("Thanks for inviting me.", "Beni davet ettiğin için teşekkürler.")],
              ["invite someone to something"]),
         word("tonight", "adverb", "bu gece, bu akşam", "this evening or night",
              [("What are you doing tonight?", "Bu akşam ne yapıyorsun?"),
-              ("I'll call you tonight.", "Seni bu akşam ararım.")],
+              ("I always call my mother tonight.", "Annemi bu akşam hep ararım.")],
              []),
         word("cake", "noun", "pasta, kek", "a sweet food made from flour, eggs, sugar and butter",
-             [("I made a birthday cake.", "Doğum günü pastası yaptım."),
+             [("I make a birthday cake for my mum.", "Annem için doğum günü pastası yaparım."),
               ("Would you like a piece of cake?", "Bir dilim pasta ister misin?")],
              ["birthday cake", "a piece of cake"]),
         word("chocolate", "noun", "çikolata", "a sweet brown food made from cocoa",
@@ -1209,7 +1108,7 @@ They all [[celebrate]] until midnight.
               ("The bakery opens at seven.", "Fırın yedide açılıyor.")],
              []),
         word("salad", "noun", "salata", "a mix of cold vegetables, usually raw",
-             [("I'll make a green salad.", "Yeşil salata yapacağım."),
+             [("I make a green salad every Sunday.", "Her pazar yeşil salata yaparım."),
               ("Would you like salad with your fish?", "Balığın yanında salata ister misiniz?")],
              ["make a salad", "green salad"]),
         word("guest", "noun", "misafir", "a person you invite to your home or an event",

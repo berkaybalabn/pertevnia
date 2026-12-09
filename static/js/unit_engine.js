@@ -203,7 +203,6 @@ const BLOCKS = {
     el("p", { class: "q-sub" }, "Örnek cümleler"),
     el("ul", { class: "rule-examples" }, block.items.map((item) => el("li", {},
       el("span", { lang: unit.language }, item.text), " ", listenButton(item.text, unit.language),
-      el("small", { class: "ipa" }, item.ipa),
       el("small", {}, item.tr)))))],
   exercises: (block) => block.items.map((item) => questionStep({
     sub: EXERCISE_LABEL[item.type],

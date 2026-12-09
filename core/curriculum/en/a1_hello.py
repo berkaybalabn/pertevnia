@@ -165,12 +165,12 @@ The studio is small, but it is bright, and the people are friendly. At six o'clo
             ],
         ),
         examples(
-            ("I'm from Turkey.", "/aɪm frəm ˈtɜːki/", "Türkiye'denim."),
-            ("She's an engineer.", "/ʃiːz ən ˌendʒɪˈnɪə/", "Mühendis."),
-            ("We aren't students.", "/wi ˈɑːnt ˈstjuːdənts/", "Öğrenci değiliz."),
-            ("Are you hungry?", "/ə ju ˈhʌŋɡri/", "Aç mısın?"),
-            ("He isn't at home.", "/hi ˈɪznt ət ˈhəʊm/", "Evde değil."),
-            ("Where's the bus stop?", "/ˈweəz ðə ˈbʌs stɒp/", "Otobüs durağı nerede?"),
+            ("I'm from Turkey.", "Ben Türkiye'denim."),
+            ("She's an engineer.", "O bir mühendis."),
+            ("We aren't students.", "Öğrenci değiliz."),
+            ("Are you hungry?", "Aç mısın?"),
+            ("He isn't at home.", "O evde değil."),
+            ("Where's the bus stop?", "Otobüs durağı nerede?"),
         ),
         exercises(
             gap("I ___ twenty-six.", "am", why="I ile am kullanılır."),

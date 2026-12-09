@@ -18,7 +18,7 @@ Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçer
 - Hesaplar `accounts` uygulamasında (`accounts.User`), geri kalanı `core` içinde.
 
 ## Dilbilgisi standardı (onaylandı, Aralık 2026)
-- Örnek: `docs/ornek_unite_en_a1_u1.md`. Diyalog, tablolu kural, IPA'lı 6 cümle, en az 8 alıştırma (boşluk doldurma + düzeltme). IPA yalnızca bu örnek cümlelerde gösterilir.
+- Örnek: `docs/ornek_unite_en_a1_u1.md`. Diyalog, tablolu kural, 6 örnek cümle (Dinle düğmeli, tam cümle Türkçe çeviri), en az 8 alıştırma (boşluk doldurma + düzeltme).
 - Sıra: EN için Cambridge A1–B1, DE için Goethe. Kalan üniteler 5'erli paketlerle, her pakette hata raporuyla.
 - EN A1'de 9 ünite var: yeni Ünite 1 (be, `core/curriculum/en/a1_hello.py`) eklendi, eskiler 2–9 oldu. Ünite kimliği (dil, seviye, theme_tag); sıra değişse de ilerleme korunur.
 
@@ -26,7 +26,7 @@ Aşağıdaki kararlar spesifikasyondan sonra alındı ve çelişki olursa geçer
 - Sade ama canlı pastel palet (lavanta, şeftali, nane, gök mavisi, tereyağı); tokenlar `static/css/main.css` içinde, açık ve koyu tema.
 - Canlı, yaylı animasyonlar; `prefers-reduced-motion` her zaman gözetilir.
 - Yazı tipleri: Newsreader, Plus Jakarta Sans.
-- Arayüzde yazılı telaffuz (IPA) dilbilgisi örnek cümleleri dışında **gösterilmez** (spesifikasyondaki IPA ve JetBrains Mono maddelerinin yerine geçer); telaffuz yalnızca "Dinle" düğmesiyle verilir. `VocabularyItem.ipa` alanı modelde kalır.
+- Arayüzde yazılı telaffuz (IPA) hiçbir yerde **gösterilmez** (spesifikasyondaki IPA ve JetBrains Mono maddelerinin yerine geçer); telaffuz yalnızca "Dinle" düğmesiyle verilir. `VocabularyItem.ipa` alanı modelde kalır.
 - Kelime türü kısaltılmadan, kelimenin kendi dilinde yazılır (EN: noun, verb, adjective, adverb; DE: Substantiv (maskulin/feminin/neutral), Verb, Adjektiv, Adverb).
 
 ## Sonraya bırakılanlar
