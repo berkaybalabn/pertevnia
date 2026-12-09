@@ -14,6 +14,8 @@ from .. import (
     word,
 )
 
+from .a1_grammar1 import CAFE, EINKAUF, FAMILIE, STADT
+
 U1 = {
     "order": 1,
     "level": "A1",
@@ -44,45 +46,11 @@ Um vier Uhr sagt Defne: „Die [[Rechnung]], bitte!“
 
 Defne gibt der Kellnerin sechzehn Euro und sagt: „Stimmt so.“ Der Rest ist das [[Trinkgeld]].
 """,
-    "grammar": [
-        grammar(
-            "Präsens: fiil çekimi",
-            "Fiil kökü özneye göre ek alır. Fiil düz cümlede her zaman ikinci sıradadır.",
-            "ich -e · du -st · er/sie -t · wir -en",
-            "Ich trinke Tee.",
-            "Heute bezahle ich.",
-            practice=[
-                ("Du ___ Tee.", ["trinkst", "trinkt", "trinke"]),
-                ("Heute ___ ich.", ["bezahle", "bezahlst", "bezahlen"], "Fiil ikinci sırada kalır."),
-            ],
-        ),
-        grammar(
-            "möchten ile istek",
-            "Kibarca bir şey istemek için kullanılır. İkinci fiil mastar hâlinde sona gider.",
-            "özne + möchte + … + mastar",
-            "Ich möchte einen Kaffee.",
-            "Was möchten Sie bestellen?",
-            practice=[
-                ("Ich möchte einen Kaffee ___.", ["bestellen", "bestelle", "bestellt"], "Mastar sona gider."),
-                ("___ Sie etwas essen?", ["Möchten", "Möchtest", "Möchte"]),
-            ],
-        ),
-        grammar(
-            "Akkusativ: einen / ein / eine",
-            "Nesne durumunda yalnızca eril artikel değişir: ein → einen.",
-            "der → den · ein → einen",
-            "Ich nehme einen Kaffee.",
-            "Ich nehme ein Stück Kuchen.",
-            practice=[
-                ("Ich nehme ___ Saft.", ["einen", "ein", "eine"], "der Saft → einen."),
-                ("Ich nehme ___ Stück Kuchen.", ["ein", "einen", "eine"], "das Stück → ein."),
-            ],
-        ),
-    ],
+    "grammar": CAFE,
     "words": [
         word("bestellen", "Verb", "sipariş etmek", "in einem Café oder Restaurant sagen, was man haben möchte",
              [("Wir bestellen zwei Pizzen.", "İki pizza sipariş ediyoruz."),
-              ("Hast du schon bestellt?", "Sipariş verdin mi?")],
+              ("Möchten Sie jetzt bestellen?", "Şimdi sipariş vermek ister misiniz?")],
              ["ein Getränk bestellen", "online bestellen"],
              auxiliary="hat", past_participle="bestellt"),
         word("Rechnung", F, "hesap, fatura", "das Papier, auf dem steht, wie viel man bezahlen muss",
@@ -103,12 +71,12 @@ Defne gibt der Kellnerin sechzehn Euro und sagt: „Stimmt so.“ Der Rest ist d
              auxiliary="hat", past_participle="bezahlt"),
         word("lecker", "Adjektiv", "lezzetli", "so, dass etwas sehr gut schmeckt",
              [("Die Suppe ist wirklich lecker.", "Çorba gerçekten lezzetli."),
-              ("Das war ein leckeres Essen.", "Lezzetli bir yemekti.")],
+              ("Das Essen ist sehr lecker.", "Yemek çok lezzetli.")],
              ["richtig lecker", "lecker aussehen"],
              "Günlük dilde çok yaygındır; resmî metinde „köstlich“ tercih edilebilir."),
         word("Tisch", M, "masa", "ein Möbelstück mit einer flachen Platte, an dem man sitzt",
              [("Der Tisch ist frei.", "Masa boş."),
-              ("Ich habe einen Tisch reserviert.", "Bir masa ayırttım.")],
+              ("Ich möchte einen Tisch reservieren.", "Bir masa ayırtmak istiyorum.")],
              ["am Tisch sitzen", "den Tisch decken"],
              article="der", plural="die Tische"),
         word("heute", "Adverb", "bugün", "an diesem Tag",
@@ -132,7 +100,7 @@ Defne gibt der Kellnerin sechzehn Euro und sagt: „Stimmt so.“ Der Rest ist d
              article="die", plural="die Wochen"),
         word("Freundin", F, "(kadın) arkadaş; kız arkadaş", "eine Frau, die man gut kennt und mag",
              [("Ich treffe heute eine Freundin.", "Bugün bir arkadaşımla buluşuyorum."),
-              ("Das ist meine beste Freundin.", "Bu benim en iyi arkadaşım.")],
+              ("Das ist meine Freundin Lena.", "Bu arkadaşım Lena.")],
              ["eine gute Freundin", "mit einer Freundin"],
              "„meine Freundin“ sevgili anlamına da gelebilir; arkadaş için „eine Freundin von mir“ daha net.",
              article="die", plural="die Freundinnen"),
@@ -149,7 +117,7 @@ Defne gibt der Kellnerin sechzehn Euro und sagt: „Stimmt so.“ Der Rest ist d
              article="die", plural="die Kellnerinnen"),
         word("Speisekarte", F, "menü, yemek listesi", "eine Liste mit allen Speisen und Getränken in einem Restaurant",
              [("Kann ich bitte die Speisekarte haben?", "Menüyü alabilir miyim lütfen?"),
-              ("Auf der Speisekarte stehen viele Suppen.", "Menüde birçok çorba var.")],
+              ("Die Speisekarte ist sehr lang.", "Menü çok uzun.")],
              ["auf der Speisekarte stehen", "die Speisekarte lesen"],
              "Almancada „Menü“ çoğunlukla sabit fiyatlı öğün demektir.",
              article="die", plural="die Speisekarten"),
@@ -279,45 +247,11 @@ Am Sonntag besucht Defne ihre Freundin Lena. Lena wohnt in einer kleinen Wohnung
 
 „Deine Familie ist [[groß]]“, sagt Defne. „Meine Familie ist [[klein]]. Ich habe keine [[Geschwister]]. Meine Eltern wohnen in Ankara. Ich [[vermisse|vermissen]] sie oft.“
 
-„Dann ruf sie doch an!“, sagt Lena.
+„Das ist schade“, sagt Lena.
 
-Defne nimmt ihr Handy. In Ankara ist es eine Stunde später. Ihre Mutter ist sofort am Telefon. „Mama, ich bin bei Lena. Sie hat eine sehr nette Familie!“
+Defne nimmt ihr Handy. In Ankara ist es schon Abend. Ihre Mutter ist sofort am Telefon. „Mama, ich bin bei Lena. Sie hat eine sehr nette Familie!“
 """,
-    "grammar": [
-        grammar(
-            "Possessivartikel: mein, dein, sein, ihr",
-            "İyelik bildiren kelimeler sahibe göre seçilir ve ein gibi çekimlenir: dişil ve çoğul isimlerde -e alır.",
-            "mein Vater · meine Mutter · meine Eltern · sein/ihr Bruder",
-            "Das ist meine Familie.",
-            "Ihr Sohn heißt Paul.",
-            practice=[
-                ("Das ist ___ Schwester.", ["meine", "mein", "meinen"], "die Schwester → meine."),
-                ("Lena und ___ Bruder wohnen in Köln.", ["ihr", "sein", "ihre"], "Lena'nın kardeşi: ihr Bruder."),
-            ],
-        ),
-        grammar(
-            "haben ve sein çekimi",
-            "Aile anlatırken en çok bu iki fiil kullanılır. İkisi de düzensizdir.",
-            "ich habe/bin · du hast/bist · er/sie hat/ist · wir haben/sind",
-            "Sie hat zwei Kinder.",
-            "Er ist sehr lustig.",
-            practice=[
-                ("Du ___ einen Bruder, oder?", ["hast", "habst", "hat"]),
-                ("Meine Eltern ___ in Ankara.", ["sind", "ist", "seid"]),
-            ],
-        ),
-        grammar(
-            "Olumsuzluk: kein / keine",
-            "Belirsiz artikelli ya da artikelsiz bir ismi olumsuz yapmak için kein kullanılır. Çoğulda keine olur.",
-            "ein → kein · eine → keine · Geschwister → keine Geschwister",
-            "Ich habe keine Geschwister.",
-            "Er hat keinen Bruder.",
-            practice=[
-                ("Ich habe ___ Kinder.", ["keine", "nicht", "kein"]),
-                ("Er hat ___ Schwester.", ["keine", "kein", "nicht"]),
-            ],
-        ),
-    ],
+    "grammar": FAMILIE,
     "words": [
         word("Foto", N, "fotoğraf", "ein Bild, das man mit einer Kamera oder einem Handy macht",
              [("Das Foto ist sehr schön.", "Fotoğraf çok güzel."),
@@ -326,8 +260,8 @@ Defne nimmt ihr Handy. In Ankara ist es eine Stunde später. Ihre Mutter ist sof
              article="das", plural="die Fotos"),
         word("Familie", F, "aile", "Eltern, Kinder und andere Verwandte",
              [("Meine Familie wohnt in Izmir.", "Ailem İzmir'de oturuyor."),
-              ("Wir sind eine große Familie.", "Kalabalık bir aileyiz.")],
-             ["eine große Familie"],
+              ("Meine Familie hat drei Kinder.", "Ailemin üç çocuğu var.")],
+             [],
              article="die", plural="die Familien"),
         word("Eltern", PL, "anne baba, ebeveyn", "Mutter und Vater zusammen",
              [("Meine Eltern sind sehr nett.", "Annemle babam çok iyi."),
@@ -353,7 +287,7 @@ Defne nimmt ihr Handy. In Ankara ist es eine Stunde später. Ihre Mutter ist sof
              "Günlük dilde „Mama“ denir.",
              article="die", plural="die Mütter"),
         word("Bruder", M, "erkek kardeş, ağabey", "ein Junge oder Mann mit denselben Eltern wie man selbst",
-             [("Mein Bruder ist älter als ich.", "Ağabeyim benden büyük."),
+             [("Mein Bruder ist zwanzig Jahre alt.", "Erkek kardeşim yirmi yaşında."),
               ("Hast du einen Bruder?", "Erkek kardeşin var mı?")],
              ["der große/kleine Bruder"],
              article="der", plural="die Brüder"),
@@ -374,7 +308,7 @@ Defne nimmt ihr Handy. In Ankara ist es eine Stunde später. Ihre Mutter ist sof
              article="die", plural="die Schwestern"),
         word("verheiratet", "Adjektiv", "evli", "mit einem Mann oder einer Frau verheiratet; nicht ledig",
              [("Sind Sie verheiratet?", "Evli misiniz?"),
-              ("Sie ist seit zehn Jahren verheiratet.", "On yıldır evli.")],
+              ("Sie ist verheiratet und hat zwei Kinder.", "Evli ve iki çocuğu var.")],
              [],
              "Bekâr: „ledig“."),
         word("Kind", N, "çocuk", "ein junger Mensch, noch nicht erwachsen",
@@ -411,12 +345,12 @@ Defne nimmt ihr Handy. In Ankara ist es eine Stunde später. Ihre Mutter ist sof
              "Resmî biçimi „Großvater“dır.",
              article="der", plural="die Opas"),
         word("groß", "Adjektiv", "büyük; uzun boylu", "nicht klein; von großer Zahl oder Höhe",
-             [("Wir sind eine große Familie.", "Kalabalık bir aileyiz."),
+             [("Meine Familie ist groß.", "Ailem kalabalık."),
               ("Mein Bruder ist sehr groß.", "Kardeşim çok uzun boylu.")],
              []),
         word("klein", "Adjektiv", "küçük", "nicht groß",
              [("Meine Wohnung ist klein.", "Dairem küçük."),
-              ("Sie hat ein kleines Kind.", "Küçük bir çocuğu var.")],
+              ("Mein Bruder ist sehr klein.", "Kardeşim çok kısa boylu.")],
              []),
         word("Geschwister", PL, "kardeşler", "Brüder und Schwestern zusammen",
              [("Hast du Geschwister?", "Kardeşin var mı?"),
@@ -458,7 +392,7 @@ U3 = {
     "title": "Şehirde",
     "theme_tag": "town-and-directions",
     "story": """
-Defne ist neu in Köln. Heute muss sie zur [[Bank]], aber sie kennt den Weg nicht. Sie steht vor dem [[Bahnhof]] und schaut auf ihr Handy. Der [[Akku]] ist leer.
+Defne ist neu in Köln. Heute möchte sie zur [[Bank]] gehen, aber sie kennt den Weg nicht. Sie steht vor dem [[Bahnhof]] und hat ihr Handy in der Hand. Der [[Akku]] ist leer.
 
 Sie fragt eine Frau: „Entschuldigung, gibt es hier in der [[Nähe]] eine Bank?“
 
@@ -476,47 +410,13 @@ Defne geht los. An der Ampel geht sie links. Die Hohe Straße ist voll: Es gibt 
 
 Sie fragt einen Mann [[vor]] der Apotheke. Er lacht. „Die Bank ist direkt [[hinter]] Ihnen!“
 
-Defne dreht sich um. Wirklich! Eine große, blaue Bank. Leider ist es schon 16:05 Uhr, und die Bank ist bis 16 Uhr [[geöffnet]]. Morgen kommt sie wieder — und vorher lädt sie ihr Handy auf.
+Defne schaut zurück. Wirklich! Da ist die Bank. Leider ist es schon 16:05 Uhr, und die Bank ist bis 16 Uhr [[geöffnet]]. Morgen kommt sie wieder.
 """,
-    "grammar": [
-        grammar(
-            "es gibt + Akkusativ",
-            "Bir yerde bir şeyin olduğunu söylemek için es gibt kullanılır. Ardından gelen isim Akkusativ'dir.",
-            "Es gibt einen/ein/eine … · Gibt es hier …?",
-            "Es gibt eine Bank am Rathausplatz.",
-            "Gibt es hier in der Nähe eine Bank?",
-            practice=[
-                ("Gibt es hier ___ Supermarkt?", ["einen", "ein", "eine"], "der Supermarkt → einen."),
-                ("In der Straße ___ es viele Geschäfte.", ["gibt", "ist", "hat"]),
-            ],
-        ),
-        grammar(
-            "Yer edatları + Dativ",
-            "Bir şeyin nerede olduğunu söylerken neben, vor, hinter, gegenüber von gibi edatlardan sonra Dativ kullanılır: der → dem, die → der, das → dem.",
-            "neben dem/der · vor dem/der · hinter dem/der · gegenüber vom",
-            "Die Bank ist neben der Apotheke.",
-            "Er steht vor der Apotheke.",
-            practice=[
-                ("Das Café ist neben ___ Kino.", ["dem", "das", "den"], "das Kino → dem Kino."),
-                ("Ich warte vor ___ Bank.", ["der", "die", "dem"], "die Bank → der Bank."),
-            ],
-        ),
-        grammar(
-            "Sie ile emir kipi",
-            "Resmî hitapta emir, fiil + Sie ile kurulur. Fiil başa gelir.",
-            "Gehen Sie … · Nehmen Sie … · Fahren Sie …",
-            "Gehen Sie hier geradeaus.",
-            "Nehmen Sie die zweite Straße rechts.",
-            practice=[
-                ("___ Sie bis zur Ampel.", ["Gehen", "Geht", "Gehst"]),
-                ("Hangisi doğru?", ["Nehmen Sie die U-Bahn!", "Sie nehmen die U-Bahn!", "Nimm Sie die U-Bahn!"]),
-            ],
-        ),
-    ],
+    "grammar": STADT,
     "words": [
         word("Bank", F, "banka", "ein Ort, wo man Geld bekommt oder Geld auf ein Konto bringt",
              [("Die Bank ist neben der Post.", "Banka postanenin yanında."),
-              ("Ich muss zur Bank.", "Bankaya gitmem lazım.")],
+              ("Ich gehe zur Bank.", "Bankaya gidiyorum.")],
              ["zur Bank gehen"],
              "„Sıra, bank“ anlamında çoğulu „die Bänke“dir.",
              article="die", plural="die Banken"),
@@ -591,7 +491,7 @@ Defne dreht sich um. Wirklich! Eine große, blaue Bank. Leider ist es schon 16:0
              ["ins Kino gehen"],
              article="das", plural="die Kinos"),
         word("Kirche", F, "kilise", "ein Gebäude, in dem Christen beten",
-             [("Der Kölner Dom ist eine große Kirche.", "Köln Katedrali büyük bir kilisedir."),
+             [("Die Kirche ist neben dem Rathaus.", "Kilise belediye binasının yanında."),
               ("Die Kirche ist sehr alt.", "Kilise çok eski.")],
              [],
              article="die", plural="die Kirchen"),
@@ -643,11 +543,11 @@ Am Freitagabend kommen Lena und Jonas zum Essen. Defne möchte Menemen und einen
 
 Im [[Supermarkt]] nimmt sie einen [[Einkaufswagen]]. Zuerst geht sie zum Obst und [[Gemüse]]. Die Tomaten sind schön rot und kosten 2,49 Euro das [[Kilo]]. Sie nimmt auch drei [[Äpfel|Apfel]] und eine Packung Erdbeeren. Die Erdbeeren sind ein bisschen [[teuer]], aber sie sind [[frisch]].
 
-Dann sucht sie den Käse. Sie findet ihn nicht und fragt einen [[Verkäufer]]: „Entschuldigung, wo finde ich Schafskäse?“
+Dann sucht sie den Käse. Sie findet den Käse nicht und fragt einen [[Verkäufer]]: „Entschuldigung, wo finde ich Schafskäse?“
 
 „Im [[Kühlregal]], dort hinten links, neben der Milch.“
 
-„Danke! Und haben Sie auch türkisches Fladenbrot?“
+„Danke! Und haben Sie auch Fladenbrot?“
 
 „Nein, tut mir leid, Fladenbrot haben wir nicht. Aber die [[Bäckerei]] an der Ecke hat Fladenbrot.“
 
@@ -657,43 +557,9 @@ An der [[Kasse]] ist eine lange Schlange. Die Kassiererin fragt: „Haben Sie ei
 
 „Eine Tüte kostet zwanzig Cent. Das macht zusammen 23,70 Euro.“
 
-Defne bezahlt mit Karte. Auf dem Weg nach Hause kauft sie noch das Fladenbrot in der Bäckerei. Zu Hause merkt sie: Sie hat keine [[Zwiebeln|Zwiebel]]! Aber Menemen ist auch ohne Zwiebeln lecker — da sind sich alle am Abend einig.
+Defne bezahlt mit Karte. Auf dem Weg nach Hause kauft sie noch das Fladenbrot in der Bäckerei. Zu Hause merkt sie: Sie hat keine [[Zwiebeln|Zwiebel]]! Aber Menemen ist auch ohne Zwiebeln lecker.
 """,
-    "grammar": [
-        grammar(
-            "İsimlerin çoğulu",
-            "Almancada çoğul eki isme göre değişir; bu yüzden her ismi çoğuluyla öğrenmek gerekir. Çoğul artikel her zaman die'dır.",
-            "-e (Brote) · -n/-en (Tomaten) · -er/¨er (Eier) · ¨ (Äpfel) · -s (Kilos)",
-            "Ich kaufe vier Tomaten.",
-            "Sie nimmt drei Äpfel.",
-            practice=[
-                ("ein Ei → sechs ___", ["Eier", "Eis", "Eien"]),
-                ("ein Apfel → drei ___", ["Äpfel", "Apfels", "Apfeln"]),
-            ],
-        ),
-        grammar(
-            "Miktar bildirmek",
-            "Miktar ifadelerinden sonra isim doğrudan gelir; Türkçedeki gibi ek almaz.",
-            "ein Kilo Tomaten · eine Flasche Saft · eine Packung Milch · 200 Gramm Käse",
-            "Ich brauche eine Flasche Saft.",
-            "Die Tomaten kosten 2,49 Euro das Kilo.",
-            practice=[
-                ("Ich möchte eine ___ Wasser.", ["Flasche", "Kilo", "Stück"]),
-                ("Hangisi doğru?", ["ein Kilo Äpfel", "ein Kilo von Äpfeln", "ein Kilo Äpfeln"]),
-            ],
-        ),
-        grammar(
-            "nicht mi, kein mi?",
-            "Belirsiz artikelli ya da artikelsiz isimler kein ile, fiiller, sıfatlar ve belirli artikelli isimler nicht ile olumsuz yapılır.",
-            "Ich habe keine Zwiebeln. · Das ist nicht teuer. · Ich finde den Käse nicht.",
-            "Fladenbrot haben wir nicht.",
-            "Sie hat keine Zwiebeln.",
-            practice=[
-                ("Die Erdbeeren sind ___ billig.", ["nicht", "kein", "keine"]),
-                ("Ich habe ___ Tüte.", ["keine", "nicht", "kein"]),
-            ],
-        ),
-    ],
+    "grammar": EINKAUF,
     "words": [
         word("Einkaufszettel", M, "alışveriş listesi", "ein Zettel, auf dem steht, was man kaufen will",
              [("Ich schreibe einen Einkaufszettel.", "Alışveriş listesi yazıyorum."),
@@ -711,8 +577,8 @@ Defne bezahlt mit Karte. Auf dem Weg nach Hause kauft sie noch das Fladenbrot in
              [],
              article="die", plural="die Tomaten"),
         word("Paprika", F, "biber", "ein Gemüse, rot, gelb oder grün",
-             [("Ich schneide die Paprika klein.", "Biberi küçük doğruyorum."),
-              ("Eine rote Paprika, bitte.", "Bir kırmızı biber lütfen.")],
+             [("Die Paprika ist rot.", "Biber kırmızı."),
+              ("Eine Paprika, bitte.", "Bir biber lütfen.")],
              [],
              article="die", plural="die Paprikas"),
         word("Brot", N, "ekmek", "ein Lebensmittel aus Mehl, das man beim Bäcker kauft",
