@@ -14,6 +14,8 @@ from .. import (
     word,
 )
 
+from .a2_grammar1 import KLEIDUNG, REISE, STRESS, UMZUG
+
 U1 = {
     "order": 1,
     "level": "A2",
@@ -22,53 +24,19 @@ U1 = {
     "story": """
 Letzten Samstag ist Ayla [[umgezogen|umziehen]]. Ihre alte [[Wohnung]] in Köln-Kalk war dunkel und zu klein. Die neue Wohnung liegt in Ehrenfeld, hat einen Balkon und ist schön [[hell]].
 
-Um acht Uhr hat es an der Tür [[geklingelt|klingeln]]. Ihr Bruder Emre stand mit zwei Freunden vor der Tür. „Wir sind da, um zu [[helfen]]!“, hat er gesagt.
+Um acht Uhr hat es an der Tür [[geklingelt|klingeln]]. Ihr Bruder Emre hat mit zwei Freunden vor der Tür gestanden. „Wir sind da und [[helfen]] dir!“, hat er gesagt.
 
-Leider hat der [[Aufzug]] im alten Haus nicht funktioniert. Er war schon seit einer Woche [[kaputt]]. Also mussten sie jede [[Kiste]] über die [[Treppe]] aus dem vierten Stock nach unten [[tragen]]. Die Bücherkisten waren besonders [[schwer]]. Den großen [[Schrank]] haben die drei Männer zusammen nach unten [[geschleppt|schleppen]]. Das war sehr [[anstrengend]], und um elf Uhr haben alle eine lange [[Pause]] gemacht.
+Leider hat der [[Aufzug]] im alten Haus nicht funktioniert. Er war schon seit einer Woche [[kaputt]]. Also haben sie jede [[Kiste]] über die [[Treppe]] aus dem vierten Stock nach unten [[getragen|tragen]]. Die Bücherkisten waren besonders [[schwer]]. Den großen [[Schrank]] haben die drei Männer zusammen nach unten [[geschleppt|schleppen]]. Das war sehr [[anstrengend]], und um elf Uhr haben alle eine lange [[Pause]] gemacht.
 
 Am Mittag waren alle [[Möbel]] im Transporter, und sie sind nach Ehrenfeld gefahren. Vor dem neuen Haus hat schon eine [[Nachbarin]] gewartet: Frau Schulz aus dem Erdgeschoss. Sie hat Ayla die [[Schlüssel]] für den Keller gegeben und Tee und Brötchen gebracht. „Willkommen im Haus!“, hat sie gesagt. „[[Brauchen|brauchen]] Sie noch [[Werkzeug]]? Mein Mann hat alles.“
 
-Das war eine große Hilfe, denn Emre musste noch das Bett und den Schrank aufbauen.
+Das war eine große Hilfe, denn Emre hat noch das Bett und den Schrank aufgebaut.
 
 Am Abend war der [[Umzug]] vorbei. Emre und seine Freunde sind nach Hause gefahren, und überall standen Kisten. Ayla hat nur eine Kiste [[ausgepackt|auspacken]]: die mit der Bettwäsche. Dann ist sie [[endlich]] ins Bett gefallen.
 
 Am nächsten Morgen hat sie auf dem Balkon einen Kaffee getrunken und gedacht: Jetzt bin ich wirklich [[eingezogen|einziehen]].
 """,
-    "grammar": [
-        grammar(
-            "Perfekt",
-            "Konuşma dilinde geçmiş zaman. Yardımcı fiil ikinci sırada, Partizip II sondadır.",
-            "haben/sein + … + Partizip II",
-            "Sie hat eine Kiste ausgepackt.",
-            "Er ist spät gekommen.",
-            practice=[
-                ("Wir haben die Kisten ___.", ["getragen", "tragen", "trugen"]),
-                ("Er hat mir ___.", ["geholfen", "helfen", "gehelft"]),
-            ],
-        ),
-        grammar(
-            "sein mi, haben mi?",
-            "Yer veya durum değiştirme bildiren fiiller (gehen, kommen, umziehen, fallen) çoğunlukla sein alır.",
-            "hareket / değişim → sein",
-            "Ayla ist umgezogen.",
-            "Wir haben Kisten getragen.",
-            practice=[
-                ("Ayla ___ nach Köln gefahren.", ["ist", "hat", "wird"], "Yer değiştirme: sein."),
-                ("Wir ___ eine Pause gemacht.", ["haben", "sind", "werden"]),
-            ],
-        ),
-        grammar(
-            "Ayrılabilen fiiller",
-            "Partizip II'de „ge“, ön ek ile kök arasına girer.",
-            "ön ek + ge + kök",
-            "auspacken → ausgepackt",
-            "umziehen → umgezogen",
-            practice=[
-                ("auspacken → Ich habe die Kiste ___.", ["ausgepackt", "geauspackt", "auspackt"]),
-                ("einziehen → Sie ist gestern ___.", ["eingezogen", "geeinzogen", "einzogen"]),
-            ],
-        ),
-    ],
+    "grammar": UMZUG,
     "words": [
         word("umziehen", "Verb", "taşınmak", "in eine andere Wohnung oder Stadt gehen, um dort zu wohnen",
              [("Wir ziehen im Mai um.", "Mayısta taşınıyoruz."),
@@ -251,7 +219,7 @@ U2 = {
     "title": "Düğün için kıyafet",
     "theme_tag": "clothes-and-shopping",
     "story": """
-Im Juni heiratet Aylas Kollegin Sarah, und Ayla ist zur [[Hochzeit]] eingeladen. Sie öffnet ihren Kleiderschrank und seufzt: Sie hat nur Jeans, T-Shirts und einen alten schwarzen [[Rock]]. Am Samstag geht sie mit ihrer Nachbarin Frau Schulz, die früher Schneiderin war, in die Stadt.
+Im Juni heiratet Aylas Kollegin Sarah, und Ayla ist zur [[Hochzeit]] eingeladen. Sie öffnet ihren Kleiderschrank und seufzt: Sie hat nur Jeans, T-Shirts und einen alten schwarzen [[Rock]]. Am Samstag geht sie mit ihrer Nachbarin Frau Schulz in die Stadt. Frau Schulz ist Schneiderin.
 
 Im ersten [[Geschäft]] ist alles sehr modern. Ayla probiert ein kurzes, rotes [[Kleid]] an. „Hm“, sagt Frau Schulz. „Die [[Farbe]] steht Ihnen gut, aber für eine Hochzeit ist es ein bisschen zu kurz.“
 
@@ -259,7 +227,7 @@ Im zweiten Geschäft findet Ayla ein langes, blaues Kleid aus [[Seide]]. Es ist 
 
 Im dritten Geschäft gibt es gerade einen [[Ausverkauf]]: Alles ist 40 Prozent [[reduziert|reduzieren]]. Ayla sieht ein grünes Kleid mit kleinen weißen Blumen.
 
-„Welches Kleid gefällt Ihnen besser — dieses grüne oder das gelbe da drüben?“, fragt sie Frau Schulz.
+„Welches Kleid gefällt Ihnen: dieses grüne oder das gelbe da drüben?“, fragt sie Frau Schulz.
 
 „Dieses grüne Kleid. Grün [[passt|passen]] zu Ihren dunklen Haaren. Probieren Sie es an!“
 
@@ -271,45 +239,11 @@ Das Kleid kostet nur 69 Euro. Dazu kauft Ayla noch eine kleine weiße [[Handtasc
 
 An der Kasse fragt die Verkäuferin: „Möchten Sie die [[Quittung]] in die Tüte?“
 
-„Ja, bitte. Falls ich es [[umtauschen]] muss.“
+„Ja, bitte. Ich möchte es vielleicht [[umtauschen]].“
 
-Aber sie muss nichts umtauschen. Auf der Hochzeit sagen drei Leute, dass ihr Kleid wunderschön ist. Und Ayla tanzt bis Mitternacht — in sehr bequemen Schuhen.
+Aber sie muss nichts umtauschen. Auf der Hochzeit sagen drei Leute: „Das Kleid ist wunderschön!“ Und Ayla tanzt bis Mitternacht — in sehr bequemen Schuhen.
 """,
-    "grammar": [
-        grammar(
-            "Sıfat çekimi: belirli artikelden sonra",
-            "Belirli artikelden (der, die, das) sonra sıfat Nominativ'de -e, Akkusativ eril ve çoğulda -en alır.",
-            "der blaue Rock · die grüne Farbe · das rote Kleid · den blauen Rock · die neuen Schuhe",
-            "Dieses grüne Kleid gefällt mir.",
-            "Ayla kauft die weiße Handtasche.",
-            practice=[
-                ("Das ___ Kleid ist zu kurz.", ["rote", "roten", "roter"]),
-                ("Ich nehme den ___ Rock.", ["schwarzen", "schwarze", "schwarzer"], "Akkusativ eril → -en."),
-            ],
-        ),
-        grammar(
-            "Sıfat çekimi: belirsiz artikelden sonra",
-            "Belirsiz artikelden sonra sıfat, artikelin göstermediği cinsiyeti kendisi gösterir: ein blauer Rock, ein rotes Kleid.",
-            "ein blauer Rock · eine grüne Bluse · ein rotes Kleid · einen blauen Rock",
-            "Ayla probiert ein kurzes, rotes Kleid an.",
-            "Sie hat einen alten schwarzen Rock.",
-            practice=[
-                ("Sie trägt ein ___ Kleid.", ["grünes", "grüne", "grünen"]),
-                ("Ich suche einen ___ Mantel.", ["warmen", "warmer", "warme"]),
-            ],
-        ),
-        grammar(
-            "welcher? – dieser",
-            "Seçim sorusu welcher ile sorulur, cevap dieser ile verilir. İkisi de der gibi çekimlenir.",
-            "welcher/welche/welches · dieser/diese/dieses · welchen/diesen (Akk. eril)",
-            "Welches Kleid gefällt Ihnen besser?",
-            "Dieses grüne Kleid.",
-            practice=[
-                ("___ Schuhe möchtest du?", ["Welche", "Welcher", "Welches"]),
-                ("Ich nehme ___ Rock.", ["diesen", "dieser", "dieses"]),
-            ],
-        ),
-    ],
+    "grammar": KLEIDUNG,
     "words": [
         word("Hochzeit", F, "düğün", "das Fest, wenn zwei Menschen heiraten",
              [("Wir sind zur Hochzeit eingeladen.", "Düğüne davetliyiz."),
@@ -378,7 +312,7 @@ Aber sie muss nichts umtauschen. Auf der Hochzeit sagen drei Leute, dass ihr Kle
              "İngilizcedeki „fast“ (hızlı) ile karıştırma."),
         word("Ärmel", M, "kol (giysi)", "der Teil eines Kleidungsstücks, der den Arm bedeckt",
              [("Die Ärmel sind zu lang.", "Kollar çok uzun."),
-              ("ein T-Shirt mit kurzen Ärmeln", "kısa kollu bir tişört")],
+              ("Das T-Shirt hat kurze Ärmel.", "Tişörtün kolları kısa.")],
              [],
              article="der", plural="die Ärmel"),
         word("kürzen", "Verb", "kısaltmak", "kürzer machen",
@@ -458,7 +392,7 @@ Ayla ist [[einverstanden]]. Am Abend suchen sie im Internet eine [[Unterkunft]].
 
 „Und wie fahren wir hin?“, fragt Emre. „Mit dem Auto?“
 
-„Mit dem Zug ist es besser für die [[Umwelt]]. Wir fahren bis München, dann über die Alpen nach Verona, und von dort nehmen wir den Bus.“
+„Der Zug ist gut für die [[Umwelt]]. Wir fahren bis München, dann über die Alpen nach Verona, und von dort nehmen wir den Bus.“
 
 Emre stöhnt. „Das dauert zehn Stunden!“
 
@@ -466,47 +400,13 @@ Emre stöhnt. „Das dauert zehn Stunden!“
 
 Das ist ein gutes [[Argument]]. Sie [[buchen]] die Zugtickets und die Wohnung.
 
-Dann beginnt das Packen. Ayla legt ihre [[Wanderschuhe]] in den [[Koffer]], Emre seine Badehose. Den [[Reisepass]] steckt Ayla in die [[Seitentasche]] ihres Rucksacks — sie hat ihn letztes Jahr fast vergessen. Die [[Sonnencreme]] legt Emre auf den Tisch neben die Tür, damit er sie morgen nicht vergisst.
+Dann beginnt das Packen. Ayla legt ihre [[Wanderschuhe]] in den [[Koffer]], Emre seine Badehose. Den [[Reisepass]] steckt Ayla in die [[Seitentasche]] von ihrem Rucksack — sie hat ihn letztes Jahr fast vergessen. Die [[Sonnencreme]] legt Emre auf den Tisch neben die Tür.
 
 Am nächsten Morgen um sechs stehen sie am Bahnhof. Ayla hat alles dabei. Emre auch — fast alles. Die Sonnencreme liegt noch zu Hause auf dem Tisch neben der Tür.
 
 „Kein Problem“, sagt er. „In Italien gibt es auch [[Drogerien|Drogerie]].“
 """,
-    "grammar": [
-        grammar(
-            "Wechselpräpositionen: wo? → Dativ",
-            "in, an, auf, neben, über, unter, vor, hinter, zwischen bir konumu (wo?) bildiriyorsa Dativ alır.",
-            "Wo? → in dem (im) Koffer · auf dem Tisch · an der Wand",
-            "Die Sonnencreme liegt auf dem Tisch neben der Tür.",
-            "Zwischen ihnen liegt eine große Landkarte.",
-            practice=[
-                ("Der Pass ist in ___ Tasche.", ["der", "die", "den"], "Wo? → Dativ."),
-                ("Das Buch liegt auf ___ Tisch.", ["dem", "den", "der"]),
-            ],
-        ),
-        grammar(
-            "Wechselpräpositionen: wohin? → Akkusativ",
-            "Aynı edatlar bir hareketin yönünü (wohin?) bildiriyorsa Akkusativ alır.",
-            "Wohin? → in den Koffer · auf den Tisch · an die Wand · ans Meer",
-            "Ayla legt die Wanderschuhe in den Koffer.",
-            "Emre legt die Sonnencreme auf den Tisch.",
-            practice=[
-                ("Ich lege das Handy auf ___ Tisch.", ["den", "dem", "der"], "Wohin? → Akkusativ."),
-                ("Wir fahren an ___ Meer.", ["das", "dem", "der"]),
-            ],
-        ),
-        grammar(
-            "liegen/legen, stehen/stellen, hängen",
-            "Konum fiilleri (liegen, stehen, hängen) Dativ ile, yerleştirme fiilleri (legen, stellen, hängen) Akkusativ ile kullanılır.",
-            "Der Pass liegt im Rucksack. · Ich lege den Pass in den Rucksack.",
-            "Die Sonnencreme liegt noch auf dem Tisch.",
-            "Emre legt die Sonnencreme auf den Tisch.",
-            practice=[
-                ("Ich ___ die Flasche in den Kühlschrank.", ["stelle", "stehe", "liege"]),
-                ("Das Bild ___ an der Wand.", ["hängt", "hängst", "legt"]),
-            ],
-        ),
-    ],
+    "grammar": REISE,
     "words": [
         word("Urlaub", M, "tatil, izin", "freie Tage, an denen man nicht arbeitet",
              [("Ich habe im Juli Urlaub.", "Temmuzda izindeyim."),
@@ -646,7 +546,7 @@ Eines Abends klingelt Frau Schulz an der Tür. Sie bringt ein Stück Apfelkuchen
 
 „Das klingt nach [[Stress]]. Sie sollten zum Arzt gehen.“
 
-Ein paar Tage später sitzt Ayla bei Dr. Brandt. Die Ärztin hört ihr zu und untersucht ihren Rücken. „Organisch ist alles in Ordnung“, sagt sie. „Aber Ihre Muskeln sind sehr [[verspannt]]. Das kommt vom vielen Sitzen. Bewegen Sie sich genug?“
+Ein paar Tage später sitzt Ayla bei Dr. Brandt. Die Ärztin hört ihr zu und untersucht ihren Rücken. „Organisch ist alles in Ordnung“, sagt sie. „Aber Ihre Muskeln sind sehr [[verspannt]]. Das kommt von der Arbeit am Computer. Bewegen Sie sich genug?“
 
 Ayla wird rot. „Nicht wirklich. Ich habe keine Zeit.“
 
@@ -656,51 +556,17 @@ Ayla wird rot. „Nicht wirklich. Ich habe keine Zeit.“
 
 „Sie sollten sich abends [[entspannen]]. Kein Handy im Bett, kein Kaffee nach drei Uhr. Und Sie könnten einen [[Yogakurs]] machen. Ich verschreibe Ihnen außerdem [[Krankengymnastik]] für Ihren Rücken.“
 
-Ayla folgt dem [[Rat]] der Ärztin. Sie [[meldet|anmelden]] sich für einen Yogakurs [[an|anmelden]], der dienstags und donnerstags stattfindet. Mittags isst sie mit ihren Kollegen in einem kleinen Restaurant um die Ecke. Abends liest sie ein Buch statt aufs Handy zu schauen.
+Ayla folgt dem [[Rat]] von Dr. Brandt. Sie [[meldet|anmelden]] sich für einen Yogakurs [[an|anmelden]], der dienstags und donnerstags stattfindet. Mittags isst sie mit ihren Kollegen in einem kleinen Restaurant um die Ecke. Abends liest sie ein Buch.
 
-Am Anfang ist es schwer. Beim Yoga kann sie kaum ihre Füße [[erreichen]]. Aber nach vier Wochen merkt sie einen [[Unterschied]]: Der Rücken tut weniger weh, und sie schläft besser. Sie [[ärgert|ärgern]] sich nicht mehr so schnell über kleine Probleme bei der Arbeit.
+Am Anfang ist es schwer. Beim Yoga kann sie kaum ihre Füße [[erreichen]]. Aber nach vier Wochen merkt sie einen [[Unterschied]]: Der Rücken tut nicht mehr so weh, und sie schläft gut. Sie [[ärgert|ärgern]] sich nicht mehr so schnell über kleine Probleme bei der Arbeit.
 
-„Sie sehen viel besser aus!“, sagt Frau Schulz, als sie sich im Treppenhaus treffen. „Haben Sie sich [[erholt|erholen]]?“
+Frau Schulz und Ayla treffen sich im Treppenhaus. „Sie sehen gut aus!“, sagt Frau Schulz. „Haben Sie sich [[erholt|erholen]]?“
 
-„Ja“, lacht Ayla. „Ich habe gelernt, dass man sich um sich selbst [[kümmern]] muss. Die Arbeit [[wartet|warten]] auch morgen noch.“
+„Ja“, lacht Ayla. „Ich habe gelernt: Man muss sich um sich selbst [[kümmern]]. Die Arbeit [[wartet|warten]] auch morgen noch.“
 
 Frau Schulz nickt [[zufrieden]]. „Das hat meine Mutter auch immer gesagt.“
 """,
-    "grammar": [
-        grammar(
-            "Dönüşlü fiiller",
-            "Bazı fiiller dönüşlü zamirle kullanılır. Zamir özneye göre değişir: mich, dich, sich, uns, euch, sich.",
-            "ich fühle mich · du entspannst dich · sie ärgert sich · wir erholen uns",
-            "Fühlen Sie sich nicht wohl?",
-            "Sie sollten sich abends entspannen.",
-            practice=[
-                ("Ich fühle ___ heute nicht gut.", ["mich", "mir", "sich"]),
-                ("Wir müssen ___ beeilen.", ["uns", "sich", "euch"]),
-            ],
-        ),
-        grammar(
-            "sollte ile tavsiye",
-            "Tavsiye vermek için sollen fiilinin Konjunktiv II biçimi sollte kullanılır. Asıl fiil mastar hâlinde sona gider.",
-            "ich/er sollte · du solltest · Sie/wir sollten",
-            "Sie sollten zum Arzt gehen.",
-            "Sie sollten nicht mittags am Schreibtisch essen.",
-            practice=[
-                ("Du ___ mehr Wasser trinken.", ["solltest", "sollte", "sollten"]),
-                ("Sie ___ nicht so viel arbeiten.", ["sollten", "solltet", "sollst"]),
-            ],
-        ),
-        grammar(
-            "sich ärgern über / sich kümmern um",
-            "Bazı dönüşlü fiiller sabit bir edatla kullanılır: sich ärgern über + Akk., sich kümmern um + Akk., sich freuen auf + Akk.",
-            "Ich ärgere mich über den Stress. · Sie kümmert sich um ihre Gesundheit.",
-            "Sie ärgert sich nicht mehr über kleine Probleme.",
-            "Man muss sich um sich selbst kümmern.",
-            practice=[
-                ("Er ärgert sich ___ seinen Chef.", ["über", "auf", "um"]),
-                ("Wer kümmert sich ___ die Kinder?", ["um", "über", "für"]),
-            ],
-        ),
-    ],
+    "grammar": STRESS,
     "words": [
         word("Agentur", F, "ajans", "eine Firma, die Dienstleistungen anbietet, z. B. Werbung oder Design",
              [("Sie arbeitet in einer Werbeagentur.", "Bir reklam ajansında çalışıyor."),
@@ -1600,4 +1466,5 @@ Ayla lacht. „Dann [[stell|stellen]] dir morgen den Wecker auf sechs Uhr. Und v
     ],
 }
 
-UNITS = [U1, U2, U3, U4, U5, U6, U7, U8]
+# Sıra: sıfat çekimi → Perfekt → dönüşlü fiiller → Wechselpräpositionen (kimlik theme_tag'dir).
+UNITS = [{**unit, "order": order} for order, unit in enumerate([U2, U1, U4, U3, U5, U6, U7, U8], 1)]
