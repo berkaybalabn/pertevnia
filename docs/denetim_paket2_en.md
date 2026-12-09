@@ -36,3 +36,11 @@ Kod: `core/curriculum/en/b1_grammar1.py`.
 - B1 2: present perfect continuous, durum fiilleri istisnası, simple/continuous farkı (sayı ≠ süre).
 - B1 3: past perfect, anlatı zamanları, by the time / after / before; art arda olaylarda past perfect gerekmez.
 - B1 4: ikinci koşul, if + would yok, were, birinci/ikinci koşul farkı, I wish + past.
+
+# 5. paket (EN B1 5–8)
+Kod: `core/curriculum/en/b1_grammar2.py`.
+- B1 5: edilgen (tüm zamanlar, modal), geçişsiz fiiller edilgen olmaz, by ile yapan, is said to.
+- B1 6: zaman kayması ve istisnaları, soru/emir aktarma, say/tell/ask ayrımı.
+- B1 7: who/which/that/where/whose, tanımlamayan cümle (virgül, that yok), zamirin düşmesi.
+- B1 8: used to / would / be-get used to ayrımı, didn't use to, bir kerelik olay.
+Not: noktalama-yalnızca farklı "düzelt" cümleleri kabul edilmediği için kaldırıldı (normalize noktalamayı yok sayar).

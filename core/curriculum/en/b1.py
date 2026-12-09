@@ -14,6 +14,7 @@ from .. import (
     word,
 )
 from .b1_grammar1 import CAREER, CITY, TRAVEL_STORY, WORK_LIFE
+from .b1_grammar2 import MEMORIES, NEIGHBOURS, NEWS, VOLUNTEER
 
 U1 = {
     "order": 1,
@@ -666,41 +667,7 @@ Later, Selin sent him a message: “Welcome to the world of [[fact-checking]]. M
 
 Can thought about how often he had shared headlines without reading the article. He didn't feel [[superior]] to the people in the comments. He felt a bit [[guilty]]. From then on, he made himself a simple rule: if a headline made him very angry, he waited ten minutes and read the whole thing before sharing it. Usually, by then, he didn't want to share it at all.
 """,
-    "grammar": [
-        grammar(
-            "Passive: present ve past simple",
-            "Eylemi kimin yaptığı önemli değilse ya da bilinmiyorsa edilgen yapı kullanılır. be + 3. hâl.",
-            "is/are + 3. hâl · was/were + 3. hâl · by + yapan (gerekirse)",
-            "The article was published by a website he'd never heard of.",
-            "It had been shared over two thousand times.",
-            practice=[
-                ("The newspaper ___ every morning.", ["is printed", "prints", "is print"]),
-                ("The story ___ by a local journalist.", ["was written", "wrote", "is writing"]),
-            ],
-        ),
-        grammar(
-            "Passive: continuous ve perfect",
-            "Süren ya da tamamlanmış edilgen eylemler için be being + 3. hâl ve have been + 3. hâl kullanılır.",
-            "is being + 3. hâl · has been + 3. hâl",
-            "The speed limit is being reduced.",
-            "The plan has been published on the council website.",
-            practice=[
-                ("The road ___ repaired at the moment.", ["is being", "is been", "has being"]),
-                ("Two thousand copies ___ sold so far.", ["have been", "have being", "are been"]),
-            ],
-        ),
-        grammar(
-            "Haber dili: is said to / it is reported that",
-            "Haberlerde kaynağı belirtmeden bilgi aktarmak için edilgen bildirme kalıpları kullanılır.",
-            "It is said/reported that … · He is said to be …",
-            "It is reported that several shops will close.",
-            "The mayor is said to be unhappy with the plan.",
-            practice=[
-                ("It ___ that the minister will resign.", ["is reported", "reports", "is reporting"]),
-                ("The actor is said ___ in London.", ["to live", "living", "that he lives"]),
-            ],
-        ),
-    ],
+    "grammar": NEWS,
     "words": [
         word("alert", "noun", "uyarı, bildirim", "a warning or message about something important",
              [("I got a news alert on my phone.", "Telefonuma bir haber uyarısı geldi."),
@@ -848,41 +815,7 @@ Since then, the two of them have reached a kind of [[agreement]]. Jamie sends a 
 
 He'd learned something, too. If he had sent an angry note in the first week, as he'd [[been tempted to|be tempted to]], things might have gone very differently. Most problems between neighbours, he decided, are really problems of [[communication]]. People usually don't know they're the problem — until someone tells them [[politely]].
 """,
-    "grammar": [
-        grammar(
-            "Reported speech: zaman kayması",
-            "Birinin söylediğini aktarırken fiil genellikle bir adım geçmişe kayar. Zamir ve zaman ifadeleri de değişir.",
-            "am/is → was · will → would · can → could · present perfect → past perfect",
-            "He said he had no idea the floors were so thin.",
-            "He said he would put a rug down.",
-            practice=[
-                ("“I'm tired.” → She said she ___ tired.", ["was", "is", "has been"]),
-                ("“I'll call you.” → He said he ___ call me.", ["would", "will", "can"]),
-            ],
-        ),
-        grammar(
-            "Soruları aktarmak: if / whether ve soru kelimeleri",
-            "Aktarılan sorularda soru düzeni kaybolur, cümle düz sırayla yazılır. Evet/hayır soruları için if ya da whether kullanılır.",
-            "He asked if / whether … · She asked where I lived.",
-            "I asked him if he could keep it down after eleven.",
-            "He asked whether I wanted to come to his next party.",
-            practice=[
-                ("“Do you live here?” → She asked me ___ there.", ["if I lived", "do I live", "if did I live"]),
-                ("“Where is the station?” → He asked where the station ___.", ["was", "is it", "was it"]),
-            ],
-        ),
-        grammar(
-            "say / tell / ask ve rica-emir aktarımı",
-            "say'den sonra kişi gelmez (say to sb), tell'den sonra kişi gelir. Rica ve emirler ask/tell + kişi + (not) to + fiil ile aktarılır.",
-            "He said (that) … · He told me (that) … · She asked me to … · He told them not to …",
-            "He told me he'd moved from a house in the countryside.",
-            "He had told his friends to leave at midnight.",
-            practice=[
-                ("She ___ me that she was busy.", ["told", "said", "asked"]),
-                ("“Don't be late.” → He told us ___ late.", ["not to be", "don't be", "to not being"]),
-            ],
-        ),
-    ],
+    "grammar": NEIGHBOURS,
     "words": [
         word("earplugs", "noun", "kulak tıkacı", "small pieces of soft material you put in your ears to block noise",
              [("I can't sleep without earplugs.", "Kulak tıkacı olmadan uyuyamıyorum."),
@@ -1020,41 +953,7 @@ In June, the club held a small [[ceremony]] at the end of the school year. The c
 
 Can put the card on his desk, next to his laptop, where he could see it every day.
 """,
-    "grammar": [
-        grammar(
-            "Tanımlayıcı relative clauses: who / which / that / where / whose",
-            "Bir ismi tanımlamak için kullanılır: kişiler için who, şeyler için which, ikisi için that, yerler için where, sahiplik için whose.",
-            "the man who … · the club which/that … · the room where … · kids whose parents …",
-            "It's for kids whose parents work late.",
-            "The room where they met was a small library.",
-            practice=[
-                ("That's the teacher ___ helped me.", ["who", "which", "whose"]),
-                ("This is the school ___ I studied.", ["where", "which", "who"]),
-            ],
-        ),
-        grammar(
-            "Tanımlamayan relative clauses",
-            "İsim hakkında ek bilgi verir; virgülle ayrılır. Bu tür cümlelerde that kullanılmaz.",
-            "X, who …, … · X, which …, …",
-            "Amira, who was ten, told him it was wrong.",
-            "Westbrook Primary, which serves a poor area, runs a homework club.",
-            practice=[
-                ("My brother, ___ lives in Leeds, is a nurse.", ["who", "that", "which"]),
-                ("Bristol, ___ is in the west of England, is a lively city.", ["which", "that", "where"]),
-            ],
-        ),
-        grammar(
-            "Relative zamirin düşmesi",
-            "Relative zamir fiilin nesnesiyse (öznesi değilse) tanımlayıcı cümlelerde düşürülebilir.",
-            "the card (that) she made · the book (which) I'm reading",
-            "Amira gave Can a card she had made herself.",
-            "The skills I learned there were very useful.",
-            practice=[
-                ("Hangisinde who düşürülebilir?", ["The woman who I met was kind.", "The woman who lives here is kind.", "The woman who helped me is kind."], "who nesne konumundaysa düşebilir."),
-                ("Hangisi doğru?", ["The film we saw was great.", "The film we saw it was great.", "The film saw we was great."]),
-            ],
-        ),
-    ],
+    "grammar": VOLUNTEER,
     "words": [
         word("volunteer", "noun", "gönüllü", "a person who does work without being paid",
              [("The festival needs fifty volunteers.", "Festivalin elli gönüllüye ihtiyacı var."),
@@ -1200,41 +1099,7 @@ When they got up to leave, she took his arm. “You know,” she said, “you so
 
 On the flight home, Can wrote down everything she had told him, so he wouldn't forget. He had a feeling that one day he would want to tell these stories to someone else — the way his grandmother had told them to him, in a tea garden, under a tree that had been there [[longer|long]] than either of them.
 """,
-    "grammar": [
-        grammar(
-            "used to",
-            "Geçmişte düzenli olarak yapılan ama artık yapılmayan alışkanlıklar ve artık geçerli olmayan durumlar için used to + yalın fiil kullanılır.",
-            "used to + fiil · didn't use to · Did you use to …?",
-            "Your grandfather used to buy me ice cream.",
-            "I didn't use to like school very much.",
-            practice=[
-                ("I ___ play football every day when I was a child.", ["used to", "use to", "was used to"]),
-                ("___ you use to live near the sea?", ["Did", "Were", "Used"]),
-            ],
-        ),
-        grammar(
-            "would ile geçmiş alışkanlıklar",
-            "Geçmişte tekrarlanan eylemler için would de kullanılabilir. Ancak durum fiilleriyle (be, have, live, like) yalnızca used to kullanılır.",
-            "would + fiil (yalnızca tekrarlanan eylemler)",
-            "Every morning a man would come round selling simit.",
-            "We would sit at the back and write notes.",
-            practice=[
-                ("Hangisi doğru?", ["I used to have a dog.", "I would have a dog.", "I was used to have a dog."], "have (sahip olmak) durum fiilidir."),
-                ("Every summer we ___ swim in the sea.", ["would", "were", "use"]),
-            ],
-        ),
-        grammar(
-            "used to mu, be/get used to mu?",
-            "used to + fiil geçmiş alışkanlıktır. be used to + isim/-ing bir şeye alışkın olmak, get used to ise alışmaktır.",
-            "used to do · be used to doing · get used to doing",
-            "She used to live in Alsancak.",
-            "Can is used to working from home now.",
-            practice=[
-                ("I'm not ___ getting up so early.", ["used to", "use to", "using to"]),
-                ("It took me a year to get used to ___ on the left.", ["driving", "drive", "drove"]),
-            ],
-        ),
-    ],
+    "grammar": MEMORIES,
     "words": [
         word("gym", "noun", "spor salonu", "a room or building with equipment for doing exercise",
              [("I go to the gym three times a week.", "Haftada üç kez spor salonuna gidiyorum."),

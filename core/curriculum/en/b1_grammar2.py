@@ -1,0 +1,340 @@
+"""EN B1 5–8 dilbilgisi (yeni standart, 4. paket devamı)."""
+
+from .. import dialogue, examples, exercises, fix, gap, reorder, rule
+
+# --- B1 Ünite 5: edilgen (passive) ---
+NEWS = [
+    dialogue(
+        "Can ve gazeteci kuzeni Selin, bir haber başlığını konuşuyor.",
+        ("Can", "This headline says the street is being closed. It isn't true.", "Bu başlık sokağın kapatıldığını söylüyor. Doğru değil."),
+        ("Selin", "Where was the story published?", "Haber nerede yayımlandı?"),
+        ("Can", "It was published on a website I've never heard of.", "Hiç duymadığım bir sitede yayımlandı."),
+        ("Selin", "Has the original plan been read by the writer?", "Orijinal planı yazar okumuş mu?"),
+        ("Can", "I doubt it. The plan was written by the council last month.", "Sanmıyorum. Plan geçen ay belediye tarafından yazıldı."),
+        ("Selin", "Many stories are shared before they are checked.", "Birçok haber kontrol edilmeden paylaşılıyor."),
+        ("Can", "I know. The article has been shared two thousand times.", "Biliyorum. Makale iki bin kez paylaşıldı."),
+        ("Selin", "It is said that angry readers click more.", "Öfkeli okurların daha çok tıkladığı söyleniyor."),
+    ),
+    rule(
+        "Edilgen: be + üçüncü hâl",
+        "Eylemi yapan önemli değilse ya da bilinmiyorsa kullanılır. Nesne özne olur.",
+        ("Zaman", "Biçim", "Örnek"),
+        [
+            ("present simple", "am/is/are + 3. hâl", "English is spoken here."),
+            ("past simple", "was/were + 3. hâl", "The bridge was built in 1890."),
+            ("present continuous", "am/is/are being + 3. hâl", "The road is being repaired."),
+            ("present perfect", "has/have been + 3. hâl", "The book has been sold."),
+            ("will", "will be + 3. hâl", "The result will be announced."),
+            ("can / must / should", "modal + be + 3. hâl", "It can be done."),
+        ],
+        [
+            "Yapan kişi önemliyse by ile eklenir: The bridge was designed by a famous architect.",
+            "Edilgen yapılabilen fiiller geçişli olmalı: A car hit him → He was hit by a car. Geçişsiz fiiller (happen, arrive, die) edilgen yapılmaz: The accident was happened (yanlış).",
+            "İstisna: get + 3. hâl günlük dilde, çoğunlukla bir olay için: He got fired.",
+        ],
+    ),
+    rule(
+        "Etken cümleyi edilgene çevirmek",
+        "",
+        ("Adım", "Etken", "Edilgen"),
+        [
+            ("1. Nesneyi özne yap", "Someone stole my bike.", "My bike …"),
+            ("2. be fiilini zamana göre çekimle", "stole → past", "My bike was …"),
+            ("3. Asıl fiil 3. hâl", "stole → stolen", "My bike was stolen."),
+            ("4. Yapan gerekirse by ile", "A thief stole it.", "It was stolen by a thief."),
+        ],
+        [
+            "someone, people, they gibi belirsiz özneler çoğu zaman düşer.",
+            "İki nesneli fiillerde (give, send, tell) iki edilgen cümle kurulabilir: I was given a ticket. / A ticket was given to me.",
+        ],
+    ),
+    rule(
+        "Haber dili: It is said that … / He is said to …",
+        "",
+        ("Kalıp", "Anlamı", "Örnek"),
+        [
+            ("It is said / reported / believed that …", "…-diliyor", "It is reported that the road will close."),
+            ("özne + is said / believed + to + fiil", "…-diği söyleniyor", "He is said to be rich."),
+            ("özne + is said to have + 3. hâl", "geçmişte olduğu söyleniyor", "She is believed to have left."),
+        ],
+        [
+            "Kaynak belirsizse ya da önemli değilse bu kalıplar haberlerde sık kullanılır.",
+            "that cümlesi geçmiş ise: It was said that the plan had failed.",
+        ],
+    ),
+    examples(
+        ("This bridge was built in 1890.", "Bu köprü 1890'da yapıldı."),
+        ("The museum is being renovated at the moment.", "Müze şu anda yenileniyor."),
+        ("Over a million copies have been sold.", "Bir milyondan fazla kopya satıldı."),
+        ("The plan will be announced tomorrow.", "Plan yarın duyurulacak."),
+        ("My bike was stolen last night.", "Bisikletim dün gece çalındı."),
+        ("It is said that he is very rich.", "Onun çok zengin olduğu söyleniyor."),
+    ),
+    exercises(
+        gap("The bridge ___ (build) in 1890.", "was built", why="Past simple edilgen."),
+        gap("English ___ (speak) in many countries.", "is spoken", why="Present simple edilgen."),
+        gap("The road ___ (repair) at the moment.", "is being repaired", why="Present continuous edilgen."),
+        gap("Over a million copies ___ (sell).", "have been sold", why="Present perfect edilgen."),
+        gap("The results ___ (announce) tomorrow.", "will be announced", why="will + be + 3. hâl."),
+        gap("This form must ___ (sign) before Friday.", "be signed", why="modal + be + 3. hâl."),
+        fix("My bike stolen yesterday.", "My bike was stolen yesterday.", why="be fiili eksik."),
+        fix("The accident was happened at six.", "The accident happened at six.", why="happen geçişsiz; edilgen olmaz."),
+        fix("The car was hit of a bus.", "The car was hit by a bus.", why="Yapan: by."),
+        fix("The museum is renovated now. (şu an yenileniyor)", "The museum is being renovated now.", why="Süren iş: being."),
+        fix("The letter has written by Tom.", "The letter has been written by Tom.", why="has + been + 3. hâl."),
+        fix("They was invited to the party.", "They were invited to the party.", why="they → were."),
+        reorder("painted / by / a / famous / artist / was / the / picture", "The picture was painted by a famous artist."),
+        reorder("is / being / the / built / bridge", "The bridge is being built."),
+    ),
+]
+
+# --- B1 Ünite 6: dolaylı anlatım (reported speech) ---
+NEIGHBOURS = [
+    dialogue(
+        "Can, komşusuyla yaptığı konuşmayı arkadaşı Emre'ye anlatıyor.",
+        ("Emre", "What did you say to your neighbour?", "Komşuna ne dedin?"),
+        ("Can", "I told him that the noise was keeping me awake.", "Ona gürültünün beni uyutmadığını söyledim."),
+        ("Emre", "And what did he say?", "O ne dedi?"),
+        ("Can", "He said he had no idea the floors were so thin.", "Zeminlerin bu kadar ince olduğunu bilmediğini söyledi."),
+        ("Emre", "Did he apologise?", "Özür diledi mi?"),
+        ("Can", "Yes. He promised that he would put a rug down.", "Evet. Halı sereceğine söz verdi."),
+        ("Emre", "Did you ask him to turn the music down?", "Müziği kısmasını istedin mi?"),
+        ("Can", "I asked him if he could keep it down after eleven. He said he would try.", "Saat on birden sonra sesi kısıp kısamayacağını sordum. Deneyeceğini söyledi."),
+    ),
+    rule(
+        "Zaman kayması",
+        "Aktarma fiili geçmişteyse aktarılan cümlenin zamanı bir adım geriye kayar.",
+        ("Doğrudan", "Dolaylı", "Örnek"),
+        [
+            ("present simple", "past simple", "“I live here.” → He said he lived here."),
+            ("present continuous", "past continuous", "“I'm working.” → She said she was working."),
+            ("past simple", "past perfect", "“I left.” → He said he had left."),
+            ("present perfect", "past perfect", "“I've finished.” → She said she had finished."),
+            ("will", "would", "“I'll call.” → He said he would call."),
+            ("can", "could", "“I can swim.” → She said she could swim."),
+        ],
+        [
+            "Zamir ve zaman ifadeleri de değişir: I → he/she, my → his/her, here → there, now → then, today → that day, tomorrow → the next day, yesterday → the day before.",
+            "İstisna: aktarılan bilgi hâlâ doğruysa kayma zorunlu değildir: He said he lives in Bristol. (hâlâ orada yaşıyor)",
+            "İstisna: must → had to; should, might, would, could değişmez.",
+        ],
+    ),
+    rule(
+        "Soruları ve emirleri aktarmak",
+        "",
+        ("Tür", "Kalıp", "Örnek"),
+        [
+            ("evet/hayır sorusu", "asked + if / whether + düz cümle", "“Are you ready?” → He asked if I was ready."),
+            ("soru kelimeli soru", "asked + soru kelimesi + düz cümle", "“Where do you live?” → She asked where I lived."),
+            ("rica / emir", "asked / told + kişi + (not) to + fiil", "“Please sit down.” → He asked me to sit down."),
+            ("olumsuz emir", "told + kişi + not to + fiil", "“Don't park here.” → He told us not to park there."),
+        ],
+        [
+            "Aktarılan soruda soru düzeni kaybolur: He asked where I lived. (yanlış: He asked where did I live)",
+            "Aktarılan soruda soru işareti ve do/does/did kullanılmaz.",
+        ],
+    ),
+    rule(
+        "say, tell, ask",
+        "",
+        ("Fiil", "Yapı", "Örnek"),
+        [
+            ("say", "say (to somebody) + (that) …", "He said (that) he was tired."),
+            ("tell", "tell + kişi + (that) …", "He told me (that) he was tired."),
+            ("ask", "ask + kişi + if/soru kelimesi …", "She asked me if I was ready."),
+        ],
+        [
+            "tell'den sonra kişi zorunludur: He told me. (yanlış: He told that …)",
+            "say'den sonra kişi doğrudan gelmez: He said to me that … (ya da He said that …)",
+        ],
+    ),
+    examples(
+        ("He said he lived in Bristol.", "Bristol'de yaşadığını söyledi."),
+        ("She told me that the party was cancelled.", "Bana partinin iptal edildiğini söyledi."),
+        ("They asked if we wanted tea or coffee.", "Çay mı kahve mi istediğimizi sordular."),
+        ("He asked me where I worked.", "Nerede çalıştığımı sordu."),
+        ("She asked me to turn the music down.", "Müziği kısmamı rica etti."),
+        ("He told us not to park there.", "Bize oraya park etmememizi söyledi."),
+    ),
+    exercises(
+        gap("“I live in Bristol.” → He said he ___ in Bristol.", "lived", why="Present simple → past simple."),
+        gap("“I'll call you.” → She said she ___ call me.", "would", why="will → would."),
+        gap("He ___ me that the party was cancelled.", "told", why="tell + kişi."),
+        gap("“Are you ready?” → She asked me ___ I was ready.", "if", "whether", why="Evet/hayır sorusu: if / whether."),
+        gap("“Please sit down.” → He asked me ___ down.", "to sit", why="ask + kişi + to + fiil."),
+        gap("“Don't touch it.” → She told us ___ it.", "not to touch", why="told + kişi + not to."),
+        fix("He said me that he was tired.", "He told me that he was tired.", "He said that he was tired.", why="say'den sonra kişi gelmez."),
+        fix("She asked where did I live.", "She asked where I lived.", why="Aktarılan soruda düz sıra."),
+        fix("He told that he was late.", "He told me that he was late.", "He said that he was late.", why="tell + kişi."),
+        fix("He said he will come tomorrow.", "He said he would come the next day.", "He said he would come tomorrow.", why="will → would."),
+        fix("She asked me did I like coffee.", "She asked me if I liked coffee.", why="if / whether + düz sıra."),
+        fix("I asked him to not park here.", "I asked him not to park here.", why="not to + fiil."),
+        reorder("asked / me / he / if / was / I / ready", "He asked me if I was ready."),
+        reorder("her / told / not / I / to / late / be", "I told her not to be late."),
+    ),
+]
+
+# --- B1 Ünite 7: relative clauses ---
+VOLUNTEER = [
+    dialogue(
+        "Can, gönüllü olduğu ödev kulübünü arkadaşına anlatıyor.",
+        ("Priya", "Who do you help at the club?", "Kulüpte kime yardım ediyorsun?"),
+        ("Can", "I help children whose parents work late.", "Ebeveynleri geç saatlere kadar çalışan çocuklara yardım ediyorum."),
+        ("Priya", "Is it the school where you did the induction?", "Tanıtım eğitimini aldığın okul mu?"),
+        ("Can", "Yes. It's the one that is next to the library.", "Evet. Kütüphanenin yanındaki okul."),
+        ("Priya", "Who runs the club?", "Kulübü kim yönetiyor?"),
+        ("Can", "A retired teacher, who is amazing with the kids.", "Emekli bir öğretmen, çocuklarla çok iyi."),
+        ("Priya", "Is that the whiteboard which you mentioned?", "Bahsettiğin yazı tahtası bu mu?"),
+        ("Can", "Yes, the one that doesn't wipe clean!", "Evet, tam silinmeyen!"),
+    ),
+    rule(
+        "Tanımlayıcı relative clause: who / which / that / where / whose",
+        "Bir ismi tanımlar; cümleden çıkarılırsa anlam eksik kalır. Virgül kullanılmaz.",
+        ("Zamir", "Kullanım", "Örnek"),
+        [
+            ("who / that", "kişi", "the woman who runs the club"),
+            ("which / that", "şey", "the book which / that I borrowed"),
+            ("where", "yer", "the school where I study"),
+            ("whose", "sahiplik", "children whose parents work late"),
+            ("when", "zaman", "the day when we met"),
+        ],
+        [
+            "who kişi, which şey içindir; that ikisi için de kullanılabilir (günlük dilde sık).",
+            "whose + isim: that'ten sonra isim gelmez; whose ile kullanılır: the man whose car was stolen.",
+            "İstisna: nesne durumundaki zamir düşebilir: the card (that) she made.",
+        ],
+    ),
+    rule(
+        "Tanımlamayan relative clause",
+        "İsim hakkında ek bilgi verir; virgülle ayrılır; that kullanılmaz.",
+        ("Biçim", "Örnek", "Not"),
+        [
+            ("kişi + , who …,", "My sister, who is a doctor, lives in Leeds.", "ek bilgi"),
+            ("şey + , which …,", "The club, which meets on Wednesdays, is free.", "ek bilgi"),
+            ("yer + , where …,", "Bristol, where I live, is hilly.", "ek bilgi"),
+        ],
+        [
+            "Virgüller iki yanda gerekir. Cümleden çıkarıldığında ana cümle yine anlamlıdır.",
+            "İstisna: tanımlamayan cümlede that kullanılmaz, zamir düşmez: My car, which is red, is old. (yanlış: My car, that is red)",
+        ],
+    ),
+    rule(
+        "Zamirin düşmesi",
+        "",
+        ("Durum", "Düşer mi?", "Örnek"),
+        [
+            ("nesne durumunda (tanımlayıcı)", "evet", "the book (that) I read"),
+            ("özne durumunda", "hayır", "the man who lives next door"),
+            ("tanımlamayan cümle", "hayır", "My teacher, who was kind, left."),
+        ],
+        [
+            "Zamirden sonra özne geliyorsa zamir düşürülebilir: the card she made. Zamirden sonra fiil geliyorsa düşürülemez: the person who called.",
+        ],
+    ),
+    examples(
+        ("She's the woman who runs the club.", "Kulübü yöneten kadın o."),
+        ("That's the man whose car was stolen.", "Arabası çalınan adam bu."),
+        ("The café where we met has closed.", "Buluştuğumuz kafe kapandı."),
+        ("This is the book that I told you about.", "Sana bahsettiğim kitap bu."),
+        ("My sister, who is a doctor, lives in Leeds.", "Doktor olan ablam Leeds'te yaşıyor."),
+        ("The club, which meets on Wednesdays, is free.", "Çarşamba günleri toplanan kulüp ücretsiz."),
+    ),
+    exercises(
+        gap("That's the man ___ car was stolen.", "whose", why="Sahiplik: whose."),
+        gap("The café ___ we met has closed.", "where", why="Yer: where."),
+        gap("My sister, ___ is a doctor, lives in Leeds.", "who", why="Tanımlamayan, kişi: who."),
+        gap("The film ___ we saw last night was great.", "that", "which", why="Şey: which / that."),
+        gap("She's the teacher ___ helped me with maths.", "who", "that", why="Kişi: who / that."),
+        gap("The book, ___ was published in 2010, is a bestseller.", "which", why="Tanımlamayan, şey: which."),
+        fix("My car, that is red, is old.", "My car, which is red, is old.", why="Tanımlamayanda that olmaz."),
+        fix("The man who his car was stolen called the police.", "The man whose car was stolen called the police.", why="Sahiplik: whose."),
+        fix("That's the place which we met.", "That's the place where we met.", "That's the place that we met at.", why="Yer: where."),
+        fix("The woman who she lives next door is kind.", "The woman who lives next door is kind.", why="Zamirden sonra özne tekrar edilmez."),
+        fix("My house, who is very old, needs repairs.", "My house, which is very old, needs repairs.", why="Şey: which."),
+        fix("The people which I met were friendly.", "The people who I met were friendly.", "The people I met were friendly.", why="Kişi: who."),
+        reorder("whose / the / was / car / man / stolen / I / know", "I know the man whose car was stolen."),
+        reorder("is / big / studied / school / where / the / I", "The school where I studied is big.", why="Yer: where."),
+    ),
+]
+
+# --- B1 Ünite 8: used to, would, be/get used to ---
+MEMORIES = [
+    dialogue(
+        "Can ve büyükannesi, Alsancak'ta eski günleri konuşuyor.",
+        ("Can", "Did you use to live in this street?", "Bu sokakta mı otururdun?"),
+        ("Nine", "Yes, I used to live here for sixty years.", "Evet, altmış yıl burada yaşadım."),
+        ("Can", "What did you use to do in the evenings?", "Akşamları ne yapardın?"),
+        ("Nine", "We would walk along the promenade. Your grandfather used to buy me ice cream.", "Sahilde yürürdük. Dedem bana dondurma alırdı."),
+        ("Can", "I didn't use to like walking, but now I love it.", "Eskiden yürümeyi sevmezdim ama şimdi çok seviyorum."),
+        ("Nine", "You'll get used to the city, you know.", "Şehre alışırsın."),
+        ("Can", "I'm used to living in a big city. I've lived in Bristol for years.", "Büyük şehirde yaşamaya alışkınım. Yıllardır Bristol'de yaşıyorum."),
+        ("Nine", "Then you're not used to the quiet here!", "O zaman buradaki sessizliğe alışkın değilsin!"),
+    ),
+    rule(
+        "used to + yalın fiil: geçmişteki alışkanlık ve durum",
+        "Geçmişte düzenli yapılan ama artık yapılmayan işleri ve artık geçerli olmayan durumları anlatır.",
+        ("", "Biçim", "Örnek"),
+        [
+            ("Olumlu", "özne + used to + fiil", "I used to play football."),
+            ("Olumsuz", "özne + didn't use to + fiil", "She didn't use to like coffee."),
+            ("Soru", "Did + özne + use to + fiil?", "Did you use to live here?"),
+        ],
+        [
+            "Olumsuz ve soruda -d düşer: didn't use to (yanlış: didn't used to).",
+            "Şimdiki alışkanlık için kullanılmaz: I usually walk to work. (yanlış: I use to walk to work.)",
+            "Bir kerelik olay için kullanılmaz: I went to Rome in 2010. (yanlış: I used to go to Rome in 2010.)",
+        ],
+    ),
+    rule(
+        "would: geçmişteki tekrarlanan eylem",
+        "",
+        ("", "would", "used to"),
+        [
+            ("Tekrar eden eylem", "evet", "evet"),
+            ("Durum fiilleri (be, have, live, like)", "hayır", "evet"),
+            ("Örnek", "Every summer we would go to the sea.", "I used to have long hair."),
+        ],
+        [
+            "İstisna: would yalnızca eylemler içindir; durumlar için used to: I used to live there. (yanlış: I would live there.)",
+            "İlk cümlede used to ile bağlam kur, sonra would kullanılabilir.",
+        ],
+    ),
+    rule(
+        "be used to / get used to + -ing",
+        "",
+        ("Kalıp", "Anlamı", "Örnek"),
+        [
+            ("be used to + -ing / isim", "alışkın olmak", "I'm used to getting up early."),
+            ("get used to + -ing / isim", "alışmak", "I'm getting used to the cold."),
+            ("used to + fiil", "eskiden …-erdi", "I used to get up late."),
+        ],
+        [
+            "be used to ve get used to'dan sonra fiil -ing alır; used to'dan sonra yalın fiil gelir.",
+            "Zamanı değiştirmek mümkündür: I wasn't used to it. / I'll get used to it.",
+        ],
+    ),
+    examples(
+        ("I used to play in the street every day.", "Eskiden her gün sokakta oynardım."),
+        ("She didn't use to like vegetables.", "Eskiden sebzeleri sevmezdi."),
+        ("Did you use to have long hair?", "Eskiden uzun saçın var mıydı?"),
+        ("Every Sunday my dad would make pancakes.", "Her pazar babam krep yapardı."),
+        ("I'm not used to the cold weather yet.", "Soğuk havaya henüz alışkın değilim."),
+        ("After a few months, I got used to living in a big city.", "Birkaç ay sonra büyük bir şehirde yaşamaya alıştım."),
+    ),
+    exercises(
+        gap("I ___ like vegetables, but now I love them.", "didn't use to", why="Olumsuz: didn't use to."),
+        gap("Every Sunday my dad ___ make pancakes.", "would", "used to", why="Tekrar eden eylem: would."),
+        gap("After a few months, I got used to ___ in a big city.", "living", why="get used to + -ing."),
+        gap("Did you ___ to have a dog?", "use", why="Did + use to."),
+        gap("I'm used to ___ (get up) early.", "getting up", why="be used to + -ing."),
+        gap("When I was young, I ___ have long hair.", "used to", why="Durum: used to."),
+        fix("I didn't used to like coffee.", "I didn't use to like coffee.", why="didn't + use to."),
+        fix("I would have a dog when I was a child.", "I used to have a dog when I was a child.", why="Durum fiili: used to."),
+        fix("She is used to get up early.", "She is used to getting up early.", why="be used to + -ing."),
+        fix("I use to walk to work every day now.", "I walk to work every day now.", why="Şimdiki alışkanlık: present simple."),
+        fix("I used to go to Rome in 2010.", "I went to Rome in 2010.", why="Bir kerelik olay: past simple."),
+        fix("Did you used to live here?", "Did you use to live here?", why="Did + use to."),
+        reorder("did / use / you / have / to / long hair / ?", "Did you use to have long hair?"),
+        reorder("to / getting / used / I'm / up / early", "I'm used to getting up early."),
+    ),
+]
