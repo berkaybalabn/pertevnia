@@ -14,6 +14,7 @@ from .. import (
     word,
 )
 from .b1_grammar1 import BUERO, SCHULE, UMWELT, WOHNUNG
+from .b1_grammar2 import BESCHWERDE, DIGITAL, EHRENAMT, ZUKUNFT
 
 U1 = {
     "order": 1,
@@ -749,41 +750,7 @@ Am Samstag lud Selin Tobias auf einen Cappuccino ein. „Auf das Verbraucherrech
 
 „Und auf schriftliche Beschwerden“, sagte Tobias. „Die Leute, die nur am Telefon schimpfen, warten meistens am längsten.“
 """,
-    "grammar": [
-        grammar(
-            "Relativsätze: Nominativ ve Akkusativ",
-            "Relatif zamir, atıfta bulunduğu ismin cinsini ve yan cümledeki görevini (hâlini) alır. Fiil sona gider.",
-            "der/die/das (Nom.) · den/die/das (Akk.) · Plural: die",
-            "Es war eine Maschine, die sie drei Monate lang verglichen hatte.",
-            "Es war der beste Cappuccino, den Selin je getrunken hatte.",
-            practice=[
-                ("Das ist der Mann, ___ mir geholfen hat.", ["der", "den", "dem"]),
-                ("Das ist die Maschine, ___ ich gekauft habe.", ["die", "der", "den"]),
-            ],
-        ),
-        grammar(
-            "Relativsätze: Dativ ve edatla",
-            "Relatif zamir Dativ olabilir (dem, der, dem, denen) ya da bir edattan sonra gelebilir.",
-            "dem/der/dem · Plural: denen · mit dem, von der, auf das …",
-            "Tobias, dem sie alles erzählte, wusste viel über Verbraucherrechte.",
-            "Das ist der Shop, bei dem ich bestellt habe.",
-            practice=[
-                ("Das ist die Kollegin, mit ___ ich arbeite.", ["der", "die", "dem"]),
-                ("Die Kunden, ___ wir geholfen haben, sind zufrieden.", ["denen", "die", "den"]),
-            ],
-        ),
-        grammar(
-            "Resmî mektup kalıpları",
-            "Resmî şikâyette sabit giriş ve kapanış kalıpları kullanılır; istek açık ve kibar ifade edilir.",
-            "Sehr geehrte Damen und Herren, … · Ich bitte Sie um … · Mit freundlichen Grüßen",
-            "Ich bitte Sie um die Lieferung eines neuen Geräts.",
-            "Fotos finden Sie im Anhang.",
-            practice=[
-                ("Resmî mektup girişi hangisi?", ["Sehr geehrte Damen und Herren,", "Hallo Leute,", "Liebe Firma,"]),
-                ("Resmî kapanış hangisi?", ["Mit freundlichen Grüßen", "Tschüss", "Bis bald"]),
-            ],
-        ),
-    ],
+    "grammar": BESCHWERDE,
     "words": [
         word("Kaffeemaschine", F, "kahve makinesi", "ein Gerät, das Kaffee macht",
              [("Die Kaffeemaschine ist kaputt.", "Kahve makinesi bozuk."),
@@ -944,41 +911,7 @@ Auf dem Heimweg dachte sie darüber nach, warum ihr das so wichtig geworden war.
 
 Im September [[verlängerte|verlängern]] sie ihr [[Engagement]] für ein weiteres Jahr. Amir hatte schon eine Bedingung gestellt: „Diesmal will ich einen Dinosaurier zeichnen. Du musst es mir [[beibringen]].“
 """,
-    "grammar": [
-        grammar(
-            "zu + Infinitiv",
-            "Bazı fiil, sıfat ve kalıplardan sonra ikinci fiil zu + mastar ile gelir: versuchen, vergessen, Lust haben, es ist wichtig …",
-            "Ich habe Lust, … zu + Infinitiv · Es ist wichtig, … zu sein",
-            "Es ist wichtig, pünktlich zu sein.",
-            "Versuchen Sie nicht, Lehrerin zu spielen.",
-            practice=[
-                ("Ich habe keine Zeit, das Buch ___.", ["zu lesen", "lesen", "zu lese"]),
-                ("Es ist schön, dich ___.", ["zu sehen", "sehen", "zu siehst"]),
-            ],
-        ),
-        grammar(
-            "um … zu",
-            "Amaç bildirir (… -mek için). İki cümlenin öznesi aynıysa kullanılır.",
-            "…, um + … + zu + Infinitiv",
-            "Erwachsene lesen mit Kindern, um ihre Lesefähigkeit zu fördern.",
-            "Amir las, um eine Zeichnung zu bekommen.",
-            practice=[
-                ("Ich lerne Deutsch, ___ in Deutschland zu arbeiten.", ["um", "damit", "dass"]),
-                ("Sie spart Geld, um ein Auto ___.", ["zu kaufen", "kaufen", "kauft"]),
-            ],
-        ),
-        grammar(
-            "damit",
-            "Amaç bildirir; özneler farklıysa (ya da aynıyken de) damit + yan cümle kullanılır. Fiil sona gider.",
-            "…, damit + özne + … + fiil",
-            "Sie sind da, damit das Kind Freude am Lesen bekommt.",
-            "Selin zeichnete, damit er weiterlas.",
-            practice=[
-                ("Ich erkläre es langsam, ___ du es verstehst.", ["damit", "um", "weil"]),
-                ("Sie spricht laut, damit alle sie ___.", ["hören", "zu hören", "hören können zu"]),
-            ],
-        ),
-    ],
+    "grammar": EHRENAMT,
     "words": [
         word("engagieren", "Verb", "(sich) bir işe gönüllü katılmak", "sich aktiv für eine Sache einsetzen",
              [("Sie engagiert sich für Kinder.", "Çocuklar için gönüllü çalışıyor."),
@@ -1129,41 +1062,7 @@ Sie installierte die Netzwerke wieder — aber nur auf dem Laptop, und mit einem
 
 „Die Ironie des Ganzen“, schrieb sie später in einem Blogbeitrag, den erstaunlich viele Leute lasen, „ist, dass ich das Internet zu schätzen gelernt habe, seit ich weniger Zeit darin verbringe. Die Technik ist nicht das Problem. Das Problem ist die [[Gewohnheit]], sie ohne Nachdenken zu benutzen.“
 """,
-    "grammar": [
-        grammar(
-            "Genitiv",
-            "Sahiplik ve aidiyet için Genitiv kullanılır: des/eines (eril, nötr; isim -s/-es alır), der/einer (dişil, çoğul).",
-            "des Monats · der Woche · eines Kindes · der Freunde",
-            "Am Ende der Woche zeigte das Handy ihre Bildschirmzeit.",
-            "Die Ironie des Ganzen ist …",
-            practice=[
-                ("Am Ende ___ Monats zog sie Bilanz.", ["des", "dem", "der"]),
-                ("Das ist das Auto ___ Nachbarin.", ["der", "des", "die"]),
-            ],
-        ),
-        grammar(
-            "wegen ve trotz + Genitiv",
-            "wegen (… yüzünden) sebep, trotz (… -e rağmen) karşıtlık bildirir. Yazı dilinde ikisi de Genitiv alır; konuşmada sık sık Dativ duyulur.",
-            "wegen des Wetters · trotz des Regens · wegen der Arbeit",
-            "Das war wegen der Arbeit unmöglich.",
-            "Trotz ihres guten Vorsatzes griff sie ständig nach dem Handy.",
-            practice=[
-                ("___ des Regens gingen wir spazieren.", ["Trotz", "Wegen", "Während"]),
-                ("Wegen ___ Staus kam ich zu spät.", ["des", "dem", "den"]),
-            ],
-        ),
-        grammar(
-            "innerhalb, außerhalb, während + Genitiv",
-            "Zaman ve yer bildiren bu edatlar da Genitiv alır.",
-            "innerhalb eines Monats · außerhalb der Arbeit · während des Essens",
-            "Innerhalb eines Monats las sie vier Bücher.",
-            "Außerhalb der Arbeit war sie fünf Stunden online.",
-            practice=[
-                ("___ des Essens ist das Handy tabu.", ["Während", "Trotz", "Wegen"]),
-                ("Innerhalb ___ Woche bekommen Sie eine Antwort.", ["einer", "eine", "einem"]),
-            ],
-        ),
-    ],
+    "grammar": DIGITAL,
     "words": [
         word("Bildschirmzeit", F, "ekran süresi", "die Zeit, die man am Handy oder Computer verbringt",
              [("Meine Bildschirmzeit ist zu hoch.", "Ekran sürem çok yüksek."),
@@ -1329,41 +1228,7 @@ Selin nahm ihr Handy, öffnete den Kalender und trug einen Termin ein: „Montag
 
 Dann, nach kurzem Zögern, schrieb sie darunter: „Der [[Anfang]] von etwas.“
 """,
-    "grammar": [
-        grammar(
-            "Konjunktiv II ile gerçek dışı koşul",
-            "Gerçek olmayan ya da hayalî durumlar için wenn + Konjunktiv II, ana cümlede würde + mastar (ya da wäre/hätte) kullanılır.",
-            "Wenn ich … wäre/hätte, würde ich …",
-            "Wenn ich mutiger wäre, würde ich mich selbstständig machen.",
-            "Was wäre, wenn keine Aufträge kämen?",
-            practice=[
-                ("Wenn ich Zeit ___, würde ich reisen.", ["hätte", "habe", "hatte"]),
-                ("Wenn ich reich wäre, ___ ich ein Haus kaufen.", ["würde", "werde", "wurde"]),
-            ],
-        ),
-        grammar(
-            "Dilek bildirmek: Ich wünschte …",
-            "Gerçek olmayan dilekler Ich wünschte, … ya da Wenn … nur … ile Konjunktiv II kullanılarak anlatılır.",
-            "Ich wünschte, ich wäre/hätte … · Wenn ich nur … hätte!",
-            "Ich wünschte, ich wäre so zuversichtlich wie du.",
-            "Wenn ich nur mehr Mut hätte!",
-            practice=[
-                ("Ich wünschte, ich ___ mehr Zeit.", ["hätte", "habe", "würde"]),
-                ("Ich wünschte, er ___ hier.", ["wäre", "ist", "war"]),
-            ],
-        ),
-        grammar(
-            "Futur I",
-            "Gelecek için plan, tahmin ve kesin beklenti bildirir: werden + mastar. Günlük dilde çoğu zaman Präsens + zaman ifadesi yeterlidir.",
-            "ich werde · du wirst · er/sie wird · wir werden + Infinitiv",
-            "In zwei Jahren wirst du dein eigenes Studio haben.",
-            "Wenn du es nicht versuchst, wirst du es immer bereuen.",
-            practice=[
-                ("Nächstes Jahr ___ ich nach Wien ziehen.", ["werde", "würde", "wird"]),
-                ("Du ___ es schaffen!", ["wirst", "wird", "werdest"]),
-            ],
-        ),
-    ],
+    "grammar": ZUKUNFT,
     "words": [
         word("verzweifelt", "Adjektiv", "çaresiz, umutsuz", "ohne Hoffnung; sehr unglücklich, weil man keine Lösung findet",
              [("Letzten Sommer war ich verzweifelt.", "Geçen yaz çaresizdim."),
